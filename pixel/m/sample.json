@@ -1,0 +1,23 @@
+[
+ {
+  "id": "s1",
+  "date": "SAMPLE 1",
+  "tag": "Weird fact",
+  "headline": "An octopus has three hearts.",
+  "body": "Two push blood through the gills. The third handles the rest of the body. The blood is blue, too. (o_O)"
+ },
+ {
+  "id": "s2",
+  "date": "SAMPLE 2",
+  "tag": "Weird fact",
+  "headline": "A day on Venus outlasts its year.",
+  "body": "One full spin takes 243 Earth days. One lap of the Sun takes only 225. Worst Monday ever. (-_-) zzz"
+ },
+ {
+  "id": "s3",
+  "date": "SAMPLE 3",
+  "tag": "Quote",
+  "headline": "“May the odds be ever in your favor.”",
+  "body": "The Hunger Games, Suzanne Collins"
+ }
+]
