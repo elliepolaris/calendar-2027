@@ -6,13 +6,13 @@
 // The row is measured from the right edge, so a wrong guess of the widget's size moves the parts very little.
 const SLOTS = {
   small: { key: "s", size: [170, 170], bottom: 11, row: [null, "clock", null], clock: [94, 32], font: 17 },
-  medium: { key: "m", size: [364, 170], top: 19, row: [null, "prev", 5, "next", 24], arrow: 36 },
+  medium: { key: "m", size: [364, 170], arrow: 36, prev: [263, 19], next: [304, 19], split: [242, 301.5, 62] },
   large: { key: "l", size: [364, 382], top: 12, row: [12, "prev", null, "clock", 18, "next", 12], arrow: 42, clock: [94, 34], font: 16 },
 };
 // Widget sizes by iPhone screen height, from Apple's Human Interface Guidelines (874 measured on a Home Screen): [small, medium width, large height].
 const PHONES = { 874: [161, 345, 360], 932: [170, 364, 382], 926: [170, 364, 382], 896: [169, 360, 379], 736: [159, 348, 357], 852: [158, 338, 354], 844: [158, 338, 354], 812: [155, 329, 345], 780: [155, 329, 345], 667: [148, 321, 324], 568: [141, 292, 311] };
 const DAY = 86400000;
-const CODE = 6; // raise together with "code" in info.json, so phones fetch the new version by themselves
+const CODE = 7; // raise together with "code" in info.json, so phones fetch the new version by themselves
 
 const files = FileManager.local();
 const folder = files.joinPath(files.documentsDirectory(), "pixel-calendar");
@@ -111,10 +111,37 @@ const pageUrl = (base, id) => `${base}?d=${id}&v=${CODE}`;
 function addArrow(row, name, size, image, day, base) {
   const box = row.addStack();
   box.size = new Size(size, size);
-  if (image) box.addImage(image).imageSize = new Size(size, size);
+  if (image) box.backgroundImage = image; // as a background, the way the Small widget's working tap area is made
+  box.addSpacer();
   if (!day[name]) return;
   if (typeof box.setAction === "function") box.setAction(name === "prev" ? "Previous day" : "Next day", { id: name });
   else box.url = pageUrl(base, day[name]); // older Scriptable: opens that day's page instead
+}
+
+// Medium is four solid tiles that cover the whole widget, each its own button: the two arrows, and "back to today" around them.
+// An action around the arrows does not work: on the phone it is ignored when there are other actions inside it.
+function addTiles(widget, picture, arrows, day, slots, scale, width, height) {
+  const [pw, ph] = slots.size, dx = (width - pw * scale) / 2, dy = (height - ph * scale) / 2;
+  const [x1, x2] = slots.split.slice(0, 2).map(x => Math.round(x * scale + dx)), y1 = Math.round(slots.split[2] * scale + dy);
+  const addTile = (row, x, y, w, h, arrow) => {
+    const pen = new DrawContext();
+    pen.size = new Size(w, h);
+    pen.opaque = true;
+    pen.respectScreenScale = true;
+    pen.drawImageInRect(picture, new Rect(dx - x, dy - y, pw * scale, ph * scale));
+    if (arrow && arrows[arrow]) pen.drawImageInRect(arrows[arrow], new Rect(slots[arrow][0] * scale + dx - x, slots[arrow][1] * scale + dy - y, slots.arrow * scale, slots.arrow * scale));
+    const tile = row.addStack();
+    tile.size = new Size(w, h);
+    tile.backgroundImage = pen.getImage();
+    tile.addSpacer();
+    const action = arrow && day[arrow] ? arrow : "today";
+    if (typeof tile.setAction === "function") tile.setAction({ prev: "Previous day", next: "Next day", today: "Back to today" }[action], { id: action });
+  };
+  const top = widget.addStack();
+  addTile(top, 0, 0, x1, y1);
+  addTile(top, x1, 0, x2 - x1, y1, "prev");
+  addTile(top, x2, 0, width - x2, y1, "next");
+  addTile(widget, 0, y1, width, height - y1);
 }
 
 function build(family, picture, arrows, day, base) {
@@ -137,9 +164,13 @@ function build(family, picture, arrows, day, base) {
   // The picture fills the widget, so it can be cut off a little at the edges.
   const [pw, ph] = slots.size, scale = Math.max(width / pw, height / ph);
   const cut = (height - ph * scale) / 2;
+  if (family === "medium") {
+    addTiles(widget, picture, arrows, day, slots, scale, width, height);
+    return widget;
+  }
   let body = widget;
-  if (family !== "large") {
-    // On Small and Medium a tap beside the arrows goes back to today and stays on the Home Screen.
+  if (family === "small") {
+    // A tap on Small stays on the Home Screen.
     body = widget.addStack();
     body.layoutVertically();
     body.backgroundImage = picture; // solid, so a tap anywhere lands on this stack and not on the widget behind it
