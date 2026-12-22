@@ -26,7 +26,10 @@ function widgetSize(family) {
   return { small: [small, small], medium: [wide, small], large: [wide, tall] }[family];
 }
 
-const recent = (path, minutes) => files.fileExists(path) && Date.now() - files.modificationDate(path).getTime() < minutes * 60000;
+const recent = (path, minutes) => {
+  const age = files.fileExists(path) ? Date.now() - files.modificationDate(path).getTime() : -1;
+  return age >= 0 && age < minutes * 60000; // a date in the future (clock set back) does not count
+};
 
 async function getInfo(base, quick) {
   const path = saved("info.json");
