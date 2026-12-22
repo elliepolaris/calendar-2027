@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#2B2350">
 <title>Pixel calendar</title>
-<link rel="icon" href="a/s1.png">
+<link rel="icon" href="a/icon.png">
 <link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
 :root { --u: calc(min(100vw, 480px) / 390); --ink: #2B2350; --paper: #FFE6F3; --aqua: #8FE6E0; }
@@ -16,23 +16,33 @@ body { margin: 0 auto; width: min(100vw, 480px); height: 100dvh; display: flex; 
 img { image-rendering: pixelated; }
 button { appearance: none; -webkit-appearance: none; font: inherit; color: inherit; margin: 0; padding: 0; border: 0; border-radius: 0; background: transparent; cursor: pointer; -webkit-tap-highlight-color: transparent; }
 .tap { position: absolute; inset: 0; z-index: 1; display: block; width: 100%; height: 100%; }
-h1 { flex: none; margin: 0; padding: calc(env(safe-area-inset-top) + 12px) 19px 12px; background: var(--ink); color: var(--aqua); font-size: 26px; line-height: 40px; font-weight: 600; }
+header { flex: none; display: flex; align-items: center; gap: 12px; padding: calc(env(safe-area-inset-top) + 12px) 19px 12px; background: var(--ink); color: var(--aqua); }
+h1 { flex: 1; margin: 0; font-size: 26px; line-height: 40px; font-weight: 600; white-space: nowrap; }
+@media (max-width: 374px) { header { gap: 8px; padding-left: 14px; padding-right: 14px; } h1 { font-size: 22px; } }
+.month { flex: none; width: 44px; height: 40px; display: grid; place-items: center; background: #FFB3DA; }
+.month svg { width: 16px; fill: var(--ink); }
 #stage { flex: none; position: relative; width: 100%; height: calc(260 * var(--u)); overflow: hidden; background: #3A2C7A; }
-#scene { position: absolute; inset: 0; width: 100%; height: 100%; image-rendering: pixelated; }
+#stage canvas, #night { position: absolute; inset: 0; width: 100%; height: 100%; image-rendering: pixelated; }
+#night { background: #1B1640; opacity: 0.6; }
+#say { position: absolute; right: 14px; top: 64px; max-width: calc(104 * var(--u)); padding: 7px 9px; background: var(--paper); --c: var(--ink); font-size: 17px; line-height: 1.1; font-weight: 600; text-align: center; }
+#bar { flex: none; display: flex; gap: 14px; padding: 15px 19px; background: #D6CBFA; }
+#bar button { flex: 1; height: 58px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 5px; background: var(--paper); --c: var(--ink); font-size: 15px; line-height: 1; font-weight: 600; touch-action: manipulation; }
+#bar svg { width: 27px; height: 27px; }
+#bar button:active, .month:active { transform: translateY(3px); }
+@media (max-height: 600px) { #bar { padding: 9px 19px; } #bar button { height: 48px; gap: 3px; } #bar svg { width: 22px; height: 22px; } }
 /* plain font: 5 and 6 look alike in Pixelify Sans */
 #version { margin: 6px 0 0; text-align: center; font: 500 15px system-ui, sans-serif; color: #5B35B0; }
 .chip { position: absolute; top: 15px; height: 34px; display: flex; align-items: center; justify-content: center; font-size: 18px; line-height: 1; font-weight: 600; white-space: nowrap; --c: var(--ink); }
-.chip, .card { box-shadow: 0 -3px 0 var(--c), 0 3px 0 var(--c), -3px 0 0 var(--c), 3px 0 0 var(--c); }
+.chip, .card, #say, #bar button { box-shadow: 0 -3px 0 var(--c), 0 3px 0 var(--c), -3px 0 0 var(--c), 3px 0 0 var(--c); }
 #date { left: 18px; padding: 0 10px; background: var(--paper); }
 #clock { right: 18px; width: 94px; background: var(--ink); color: var(--aqua); --c: var(--aqua); }
-#hearts { position: absolute; inset: 0; }
-#hearts svg { position: absolute; width: calc(28 * var(--u)); fill: #E05FA5; }
 #list { position: relative; flex: 1; min-height: 0; overflow-y: auto; margin: 0; padding: 19px 16px calc(env(safe-area-inset-bottom) + 40px); list-style: none; display: flex; flex-direction: column; gap: 18px; }
 #list li { flex: none; }
-.card { --c: var(--ink); position: relative; min-height: 102px; padding-left: 114px; background: var(--paper); }
+.card { --c: var(--ink); position: relative; min-height: 102px; padding-left: 111px; background: var(--paper); }
 .card.on { --c: #E05FA5; }
-/* The picture always fills the left side of the box, however tall the text makes it. */
-.card img { position: absolute; left: 0; top: 0; width: 102px; height: 100%; object-fit: cover; object-position: center; }
+/* The picture is taller than any card, and the middle of the character sits in the middle of the box. */
+.pic { position: absolute; left: 0; top: 0; width: 99px; height: 100%; overflow: hidden; }
+.pic img { position: absolute; width: 111px; height: 192px; }
 .card > div { padding: 9px 10px 8px 0; display: flex; flex-direction: column; gap: 4px; }
 .top { display: flex; justify-content: space-between; gap: 8px; font-size: 14px; line-height: 1.1; font-weight: 600; color: #5B35B0; }
 .tag { color: #A92F6D; text-transform: uppercase; }
@@ -44,30 +54,40 @@ h1 { flex: none; margin: 0; padding: calc(env(safe-area-inset-top) + 12px) 19px 
 </style>
 </head>
 <body>
-<h1 id="title">CALENDAR</h1>
+<header>
+  <button id="back" class="month" type="button" aria-label="Month before" hidden><svg viewBox="0 0 6 7" shape-rendering="crispEdges" aria-hidden="true"><path d="M3 0h2v1h-2zM2 1h2v1h-2zM1 2h2v1h-2zM0 3h2v1h-2zM1 4h2v1h-2zM2 5h2v1h-2zM3 6h2v1h-2z"/></svg></button>
+  <h1 id="title">CALENDAR</h1>
+  <button id="forward" class="month" type="button" aria-label="Month after" hidden><svg viewBox="0 0 6 7" shape-rendering="crispEdges" aria-hidden="true"><path d="M1 0h2v1h-2zM2 1h2v1h-2zM3 2h2v1h-2zM4 3h2v1h-2zM3 4h2v1h-2zM2 5h2v1h-2zM1 6h2v1h-2z"/></svg></button>
+</header>
 <div id="stage">
-  <canvas id="scene" width="39" height="26"></canvas>
-  <span id="hearts" hidden></span>
+  <canvas id="scene" width="48" height="32"></canvas>
+  <div id="night" hidden></div>
+  <canvas id="pet" width="48" height="32"></canvas>
   <span id="date" class="chip"></span>
   <span id="clock" class="chip"></span>
+  <span id="say" role="status" hidden></span>
   <button id="poke" class="tap" type="button" aria-label="Poke the character"></button>
 </div>
+<div id="bar">
+  <button type="button" data-do="snack"><svg viewBox="0 0 9 9" shape-rendering="crispEdges" aria-hidden="true"><path fill="#2B2350" d="M2 0h1v1h-1zM3 0h1v1h-1zM4 0h1v1h-1zM5 0h1v1h-1zM6 0h1v1h-1zM1 1h1v1h-1zM7 1h1v1h-1zM0 2h1v1h-1zM8 2h1v1h-1zM0 3h1v1h-1zM3 3h1v1h-1zM4 3h1v1h-1zM5 3h1v1h-1zM8 3h1v1h-1zM0 4h1v1h-1zM3 4h1v1h-1zM5 4h1v1h-1zM8 4h1v1h-1zM0 5h1v1h-1zM3 5h1v1h-1zM4 5h1v1h-1zM5 5h1v1h-1zM8 5h1v1h-1zM0 6h1v1h-1zM8 6h1v1h-1zM1 7h1v1h-1zM7 7h1v1h-1zM2 8h1v1h-1zM3 8h1v1h-1zM4 8h1v1h-1zM5 8h1v1h-1zM6 8h1v1h-1z"/><path fill="#FFB3DA" d="M2 1h1v1h-1zM3 1h1v1h-1zM4 1h1v1h-1zM5 1h1v1h-1zM6 1h1v1h-1zM1 2h1v1h-1zM3 2h1v1h-1zM4 2h1v1h-1zM5 2h1v1h-1zM7 2h1v1h-1zM1 3h1v1h-1zM2 3h1v1h-1zM6 3h1v1h-1zM7 3h1v1h-1zM1 4h1v1h-1zM6 4h1v1h-1zM7 4h1v1h-1zM1 5h1v1h-1zM2 5h1v1h-1zM7 5h1v1h-1zM1 6h1v1h-1zM2 6h1v1h-1zM3 6h1v1h-1zM4 6h1v1h-1zM5 6h1v1h-1zM6 6h1v1h-1zM7 6h1v1h-1zM2 7h1v1h-1zM4 7h1v1h-1zM5 7h1v1h-1zM6 7h1v1h-1z"/><path fill="#8FE6E0" d="M2 2h1v1h-1zM6 5h1v1h-1z"/><path fill="#FFFFFF" d="M6 2h1v1h-1zM2 4h1v1h-1zM3 7h1v1h-1z"/></svg><span>Snack</span></button>
+  <button type="button" data-do="play"><svg viewBox="0 0 9 9" shape-rendering="crispEdges" aria-hidden="true"><path fill="#2B2350" d="M2 0h1v1h-1zM3 0h1v1h-1zM4 0h1v1h-1zM5 0h1v1h-1zM6 0h1v1h-1zM1 1h1v1h-1zM7 1h1v1h-1zM0 2h1v1h-1zM8 2h1v1h-1zM0 3h1v1h-1zM8 3h1v1h-1zM0 4h1v1h-1zM8 4h1v1h-1zM0 5h1v1h-1zM8 5h1v1h-1zM0 6h1v1h-1zM7 6h1v1h-1zM8 6h1v1h-1zM1 7h1v1h-1zM6 7h1v1h-1zM7 7h1v1h-1zM2 8h1v1h-1zM3 8h1v1h-1zM4 8h1v1h-1zM5 8h1v1h-1zM6 8h1v1h-1z"/><path fill="#FFB3DA" d="M7 3h1v1h-1zM6 4h1v1h-1zM7 4h1v1h-1zM5 5h1v1h-1zM6 5h1v1h-1zM7 5h1v1h-1zM3 6h1v1h-1zM4 6h1v1h-1zM5 6h1v1h-1zM6 6h1v1h-1zM3 7h1v1h-1zM4 7h1v1h-1zM5 7h1v1h-1z"/><path fill="#8FE6E0" d="M2 1h1v1h-1zM3 1h1v1h-1zM4 1h1v1h-1zM5 1h1v1h-1zM6 1h1v1h-1zM1 2h1v1h-1zM3 2h1v1h-1zM4 2h1v1h-1zM5 2h1v1h-1zM1 3h1v1h-1zM2 3h1v1h-1zM3 3h1v1h-1zM4 3h1v1h-1zM1 4h1v1h-1zM2 4h1v1h-1zM3 4h1v1h-1zM1 5h1v1h-1zM2 5h1v1h-1z"/><path fill="#FFFFFF" d="M2 2h1v1h-1z"/><path fill="#1FA6A8" d="M6 2h1v1h-1zM7 2h1v1h-1zM5 3h1v1h-1zM6 3h1v1h-1zM4 4h1v1h-1zM5 4h1v1h-1zM3 5h1v1h-1zM4 5h1v1h-1zM1 6h1v1h-1zM2 6h1v1h-1zM2 7h1v1h-1z"/></svg><span>Play</span></button>
+  <button type="button" data-do="trick"><svg viewBox="0 0 9 9" shape-rendering="crispEdges" aria-hidden="true"><path fill="#2B2350" d="M4 0h1v1h-1zM3 1h1v1h-1zM5 1h1v1h-1zM3 2h1v1h-1zM5 2h1v1h-1zM0 3h1v1h-1zM1 3h1v1h-1zM2 3h1v1h-1zM6 3h1v1h-1zM7 3h1v1h-1zM8 3h1v1h-1zM0 4h1v1h-1zM8 4h1v1h-1zM1 5h1v1h-1zM7 5h1v1h-1zM1 6h1v1h-1zM4 6h1v1h-1zM7 6h1v1h-1zM0 7h1v1h-1zM3 7h1v1h-1zM5 7h1v1h-1zM8 7h1v1h-1zM0 8h1v1h-1zM1 8h1v1h-1zM2 8h1v1h-1zM6 8h1v1h-1zM7 8h1v1h-1zM8 8h1v1h-1z"/><path fill="#FFB3DA" d="M4 1h1v1h-1zM4 2h1v1h-1zM3 3h1v1h-1zM4 3h1v1h-1zM5 3h1v1h-1zM1 4h1v1h-1zM2 4h1v1h-1zM3 4h1v1h-1zM4 4h1v1h-1zM5 4h1v1h-1zM6 4h1v1h-1zM7 4h1v1h-1zM2 5h1v1h-1zM3 5h1v1h-1zM4 5h1v1h-1zM5 5h1v1h-1zM6 5h1v1h-1zM2 6h1v1h-1zM3 6h1v1h-1zM5 6h1v1h-1zM6 6h1v1h-1zM1 7h1v1h-1zM2 7h1v1h-1zM6 7h1v1h-1zM7 7h1v1h-1z"/></svg><span>Trick</span></button>
+  <button type="button" id="lamp"><svg viewBox="0 0 9 9" shape-rendering="crispEdges" aria-hidden="true"><path fill="#2B2350" d="M2 0h1v1h-1zM3 0h1v1h-1zM4 0h1v1h-1zM5 0h1v1h-1zM1 1h1v1h-1zM4 1h1v1h-1zM0 2h1v1h-1zM3 2h1v1h-1zM0 3h1v1h-1zM3 3h1v1h-1zM0 4h1v1h-1zM3 4h1v1h-1zM7 4h1v1h-1zM8 4h1v1h-1zM0 5h1v1h-1zM4 5h1v1h-1zM5 5h1v1h-1zM6 5h1v1h-1zM8 5h1v1h-1zM1 6h1v1h-1zM7 6h1v1h-1zM2 7h1v1h-1zM3 7h1v1h-1zM4 7h1v1h-1zM5 7h1v1h-1zM6 7h1v1h-1z"/><path fill="#C9B6FF" d="M2 1h1v1h-1zM3 1h1v1h-1zM1 2h1v1h-1zM2 2h1v1h-1zM1 3h1v1h-1zM2 3h1v1h-1zM1 4h1v1h-1zM2 4h1v1h-1zM1 5h1v1h-1zM2 5h1v1h-1zM3 5h1v1h-1zM7 5h1v1h-1zM2 6h1v1h-1zM3 6h1v1h-1zM4 6h1v1h-1zM5 6h1v1h-1zM6 6h1v1h-1z"/></svg><span>Sleep</span></button>
+</div>
 <ul id="list" aria-label="All days"></ul>
+<script src="pet.js?v=1"></script>
 <script>
 const $ = id => document.getElementById(id), two = n => String(n).padStart(2, '0');
-const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-const WALK = [0, 10, 20, 30, 20, 10, 0, -10, -20, -30, -20, -10], JUMP = [0, -20, -30, -20, 0, -20, -30, -20, 0, 0];
-const heart = '<svg viewBox="0 0 7 6" shape-rendering="crispEdges" style="left:X%;top:Y%"><path d="M1 0h2v1h1V0h2v1h1v2H6v1H5v1H4v1H3V5H2V4H1V3H0V1h1z"/></svg>';
-$('hearts').innerHTML = [[18, 46], [75, 50], [79, 34]].map(([x, y]) => heart.replace('X', x).replace('Y', y)).join('');
-const pen = $('scene').getContext('2d'), art = new Map();
-let tick = 0, poked = -99, days = [], today, timer;
+const pen = $('scene').getContext('2d'), art = new Map(), ART = 2; // raise ART if a/ pictures change
+const pet = new Pet($('pet'), text => { $('say').textContent = text; $('say').hidden = !text; });
+let days = [], today;
 
 // Every character is loaded once and kept, so switching day is instant.
 function load(id) {
   if (!art.has(id)) {
     const get = async src => { const i = new Image(); i.src = src; await i.decode(); return i; };
     const entry = { ready: false };
-    entry.done = Promise.all([get(`a/${id}g.png`), get(`a/${id}p.png`)]).then(([scene, pet]) => Object.assign(entry, { scene, pet, ready: true }), () => art.delete(id));
+    entry.done = Promise.all([get(`a/${id}g.png?v=${ART}`), get(`a/${id}p.png?v=${ART}`)]).then(([scene, pet]) => Object.assign(entry, { scene, pet, ready: true }), () => art.delete(id));
     art.set(id, entry);
   }
   return art.get(id);
@@ -76,7 +96,7 @@ function load(id) {
 function show(id, scroll) {
   const day = days.find(d => d.id === id) ?? days[0];
   today = day;
-  const swap = () => { if (today === day) { $('date').textContent = day.date; poke(); } };
+  const swap = () => { if (today === day) { $('date').textContent = day.date; pen.drawImage(entry.scene, 0, 0); pet.show(day, entry.pet); } };
   const entry = load(day.id);
   if (entry.ready) swap(); else entry.done.then(swap);
   [...$('list').querySelectorAll('.card')].forEach((li, i) => {
@@ -86,50 +106,30 @@ function show(id, scroll) {
     if (on && scroll) $('list').scrollTop = li.offsetTop - 19;
   });
 }
-function poke() {
-  clearInterval(timer);
-  poked = tick;
-  draw();
-  timer = setInterval(draw, 250);
-}
-function draw() {
-  const now = new Date(), k = tick - poked, love = k >= 0 && k < 10, step = still ? 0 : Math.floor(tick / 2);
+function clock() {
+  const now = new Date();
   $('clock').textContent = [now.getHours(), now.getMinutes(), now.getSeconds()].map(two).join(':');
-  const frame = love ? 3 : step % 7 === 6 ? 2 : step % 2;
-  const { scene, pet, ready } = load(today.id);
-  if (ready) {
-    pen.drawImage(scene, 0, 0);
-    pen.drawImage(pet, frame * 17, 0, 17, 17, 11 + WALK[step % 12] / 10, 6 + (love && !still ? JUMP[k] / 10 : 0), 17, 17);
-  }
-  $('hearts').hidden = !love;
-  $('hearts').style.transform = `translateY(calc(${still ? 0 : -6 * k} * var(--u)))`;
-  tick++;
 }
 function card(day) {
   const li = document.createElement('li'), b = document.createElement('button'), img = new Image(), box = document.createElement('div');
   const add = (to, cls, text) => { const s = document.createElement('span'); s.className = cls; s.textContent = text; to.append(s); return s; };
   b.type = 'button'; b.className = 'tap'; b.setAttribute('aria-label', 'Show ' + day.date); b.onclick = () => show(day.id);
-  img.src = `a/${day.id}.png`; img.alt = ''; img.width = img.height = 34;
+  img.src = `a/${day.id}c.png?v=${ART}`; img.alt = '';
+  img.style.left = `calc(50% - ${day.mid[0] * 3}px)`; img.style.top = `calc(50% - ${day.mid[1] * 3}px)`;
+  const pic = document.createElement('span'); pic.className = 'pic'; pic.append(img);
   const top = add(box, 'top', ''); add(top, '', day.date); add(top, 'tag' + (day.tag === 'Quote' ? ' quote' : ''), day.tag);
   add(box, 'head', day.headline); add(box, 'body', day.body);
-  li.className = 'card'; li.append(img, box, b); return li;
+  li.className = 'card'; li.append(pic, box, b); return li;
 }
-async function start() {
-  const get = async path => { const r = await fetch(path, { cache: 'no-cache' }); if (!r.ok) throw new Error(path); return r.json(); };
-  const info = await get('info.json'), now = new Date(), today = `${now.getFullYear()}-${two(now.getMonth() + 1)}-${two(now.getDate())}`;
-  const asked = new URLSearchParams(location.search).get('d') ?? '';
-  let id = 's1';
-  if (today < info.first) {
-    if (/^s\d$/.test(asked)) id = asked;
-    days = await get('m/sample.json');
-    $('title').textContent = 'SAMPLE DAYS';
-  } else {
-    const year = info.first.slice(0, 4), iso = /^\d{4}$/.test(asked) ? `${year}-${asked.slice(0, 2)}-${asked.slice(2)}` : today;
-    const day = iso < info.first ? info.first : iso > info.last ? info.last : iso;
-    id = day.slice(5, 7) + day.slice(8);
-    days = await get(`m/${day.slice(0, 7)}.json`);
-    $('title').textContent = 'JANUARY FEBRUARY MARCH APRIL MAY JUNE JULY AUGUST SEPTEMBER OCTOBER NOVEMBER DECEMBER'.split(' ')[+day.slice(5, 7) - 1] + ' ' + year;
-  }
+const get = async path => { const r = await fetch(path, { cache: 'no-cache' }); if (!r.ok) throw new Error(path); return r.json(); };
+const MONTHS = 'JANUARY FEBRUARY MARCH APRIL MAY JUNE JULY AUGUST SEPTEMBER OCTOBER NOVEMBER DECEMBER'.split(' ');
+const step = (month, by) => { const [y, m] = month.split('-').map(Number), d = new Date(y, m - 1 + by, 1); return `${d.getFullYear()}-${two(d.getMonth() + 1)}`; };
+
+// Fills the page with one month and shows the day with this id, or the first day.
+function fill(title, list, id) {
+  days = list;
+  id = days.some(d => d.id === id) ? id : days[0].id;
+  $('title').textContent = title;
   $('list').replaceChildren(...days.map(card));
   const query = new URLSearchParams(location.search);
   if (query.has('v')) {
@@ -138,12 +138,35 @@ async function start() {
     note.textContent = `Widget version ${parseInt(query.get('v'))}` + (query.has('b') ? `, buttons ${query.get('b') === '1' ? 'yes' : 'no'}` : '');
     $('list').append(note);
   }
+  $('list').scrollTop = 0;
   show(id, true);
-  const at = days.findIndex(d => d.id === id);
-  await load(id).done;
-  [...days].sort((a, b) => Math.abs(days.indexOf(a) - at) - Math.abs(days.indexOf(b) - at)).forEach(d => load(d.id));
+  const at = days.findIndex(d => d.id === id), mine = days;
+  load(id).done.then(() => { if (days === mine) [...days].sort((a, b) => Math.abs(days.indexOf(a) - at) - Math.abs(days.indexOf(b) - at)).forEach(d => load(d.id)); });
 }
-$('poke').onclick = () => { if (today) poke(); };
+// Past months stay open. The forward arrow stops at the current month, so later ones are not given away.
+let asking = 0;
+async function openMonth(month, id, first, newest) {
+  const mine = ++asking, list = await get(`m/${month}.json`);
+  if (mine !== asking) return;
+  fill(MONTHS[+month.slice(5) - 1] + ' ' + month.slice(0, 4), list, id);
+  for (const [name, by, end] of [['back', -1, first], ['forward', 1, newest]]) {
+    $(name).hidden = month === end;
+    $(name).onclick = () => openMonth(step(month, by), '', first, newest).catch(() => {});
+  }
+}
+async function start() {
+  const info = await get('info.json'), now = new Date(), today = `${now.getFullYear()}-${two(now.getMonth() + 1)}-${two(now.getDate())}`;
+  const asked = new URLSearchParams(location.search).get('d') ?? '';
+  if (today < info.first) return fill('SAMPLE DAYS', await get('m/sample.json'), asked);
+  const newest = today > info.last ? info.last : today, year = info.first.slice(0, 4);
+  let day = /^\d{4}$/.test(asked) ? `${year}-${asked.slice(0, 2)}-${asked.slice(2)}` : newest;
+  if (day < info.first || day.slice(0, 7) > newest.slice(0, 7)) day = newest;
+  await openMonth(day.slice(0, 7), day.slice(5, 7) + day.slice(8), info.first.slice(0, 7), newest.slice(0, 7));
+}
+$('poke').onclick = () => pet.poke();
+for (const b of document.querySelectorAll('[data-do]')) b.onclick = () => pet.start(b.dataset.do);
+$('lamp').onclick = () => { pet.sleep(!pet.night); $('night').hidden = !pet.night; $('lamp').lastChild.textContent = pet.night ? 'Wake' : 'Sleep'; };
+clock(); setInterval(clock, 250);
 start().catch(() => { $('title').textContent = 'NO INTERNET'; $('date').textContent = 'Try again later'; });
 </script>
 </body>

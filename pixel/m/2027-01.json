@@ -4,216 +4,1082 @@
   "date": "FRI 1 JAN",
   "tag": "Wildlife",
   "headline": "This jellyfish can respawn",
-  "body": "When hurt or starving, the immortal jellyfish can turn back into a baby polyp and start over."
+  "body": "When hurt or starving, the immortal jellyfish can turn back into a baby polyp and start over.",
+  "pet": {
+   "move": "swim",
+   "trick": "poof",
+   "say": "Respawned!",
+   "cut": [
+    4,
+    3,
+    13,
+    14
+   ],
+   "dup": [
+    4,
+    3
+   ],
+   "cols": [
+    7,
+    9
+   ],
+   "mouth": 64,
+   "mx": 0,
+   "tall": 15,
+   "sea": 1,
+   "shade": 0
+  },
+  "mid": [
+   18.5,
+   31.5
+  ]
  },
  {
   "id": "0102",
   "date": "SAT 2 JAN",
   "tag": "Sci-fi",
   "headline": "The mystery birthday",
-  "body": "Sci-fi legend Isaac Asimov never knew his real one. 2 January was just the latest it could be."
+  "body": "Sci-fi legend Isaac Asimov never knew his real one. 2 January was just the latest it could be.",
+  "pet": {
+   "move": "hop",
+   "trick": "zap",
+   "say": "Beep boop!",
+   "cut": [
+    2,
+    13,
+    3,
+    15
+   ],
+   "dup": [
+    2,
+    13
+   ],
+   "cols": [
+    2,
+    9
+   ],
+   "mouth": 56,
+   "mx": 0,
+   "tall": 16,
+   "sea": 0,
+   "shade": 0
+  },
+  "mid": [
+   18.5,
+   32.0
+  ]
  },
  {
   "id": "0103",
   "date": "SUN 3 JAN",
   "tag": "Space",
   "headline": "Closest to the Sun today",
-  "body": "Earth is about 5 million km nearer to the Sun today than it will be in July."
+  "body": "Earth is about 5 million km nearer to the Sun today than it will be in July.",
+  "pet": {
+   "move": "float",
+   "trick": "spin",
+   "say": "Whee!",
+   "cut": [
+    5,
+    13,
+    4,
+    14
+   ],
+   "dup": [
+    5,
+    13
+   ],
+   "cols": [
+    7,
+    9
+   ],
+   "mouth": 56,
+   "mx": 0,
+   "tall": 15,
+   "sea": 0,
+   "shade": 1
+  },
+  "mid": [
+   18.5,
+   31.5
+  ]
  },
  {
   "id": "0104",
   "date": "MON 4 JAN",
   "tag": "Fantasy",
   "headline": "A hobbit on an exam paper",
-  "body": "Bored of marking exams, Tolkien scrawled The Hobbit's first line on a blank page. No idea why."
+  "body": "Bored of marking exams, Tolkien scrawled The Hobbit's first line on a blank page. No idea why.",
+  "pet": {
+   "move": "hop",
+   "trick": "poof",
+   "say": "Knock knock!",
+   "cut": [
+    15,
+    3,
+    11,
+    2
+   ],
+   "dup": [
+    15,
+    3
+   ],
+   "cols": [
+    7,
+    9
+   ],
+   "mouth": 72,
+   "mx": 0,
+   "tall": 17,
+   "sea": 0,
+   "shade": 0
+  },
+  "mid": [
+   18.5,
+   32.5
+  ]
  },
  {
   "id": "0105",
   "date": "TUE 5 JAN",
   "tag": "Pokémon",
   "headline": "Pikachu began as a squirrel",
-  "body": "Those cheeks came from squirrels, not mice. The designer was really into squirrels at the time."
+  "body": "Those cheeks came from squirrels, not mice. The designer was really into squirrels at the time.",
+  "pet": {
+   "move": "hop",
+   "trick": "zap",
+   "say": "Zap!",
+   "cut": [
+    12,
+    13,
+    4,
+    14
+   ],
+   "dup": [
+    12,
+    13
+   ],
+   "cols": [
+    5
+   ],
+   "mouth": 64,
+   "mx": -24,
+   "tall": 15,
+   "sea": 0,
+   "shade": 0
+  },
+  "mid": [
+   18.5,
+   31.5
+  ]
  },
  {
   "id": "0106",
   "date": "WED 6 JAN",
   "tag": "Quote",
   "headline": "Brat green is ugly on purpose",
-  "body": "Charli XCX told Vogue Singapore it was meant to be \"an offensive, off-trend shade of green\"."
+  "body": "Charli XCX told Vogue Singapore it was meant to be \"an offensive, off-trend shade of green\".",
+  "pet": {
+   "move": "hop",
+   "trick": "clone",
+   "say": "Squish!",
+   "cut": [
+    6,
+    5,
+    14,
+    15
+   ],
+   "dup": [
+    6,
+    5
+   ],
+   "cols": [
+    7,
+    9
+   ],
+   "mouth": 48,
+   "mx": 0,
+   "tall": 13,
+   "sea": 0,
+   "shade": 1
+  },
+  "mid": [
+   18.5,
+   32.5
+  ]
  },
  {
   "id": "0107",
   "date": "THU 7 JAN",
   "tag": "Space",
   "headline": "Those aren't stars, Galileo",
-  "body": "On 7 January 1610 he saw three \"stars\" beside Jupiter. They turned out to be moons."
+  "body": "On 7 January 1610 he saw three \"stars\" beside Jupiter. They turned out to be moons.",
+  "pet": {
+   "move": "float",
+   "trick": "spin",
+   "say": "So dizzy!",
+   "cut": [
+    14,
+    3,
+    12,
+    4
+   ],
+   "dup": [
+    14,
+    3
+   ],
+   "cols": [
+    7,
+    9
+   ],
+   "mouth": 64,
+   "mx": 0,
+   "tall": 15,
+   "sea": 0,
+   "shade": 1
+  },
+  "mid": [
+   18.5,
+   31.5
+  ]
  },
  {
   "id": "0108",
   "date": "FRI 8 JAN",
   "tag": "Science",
   "headline": "The party nobody came to",
-  "body": "Born today: Stephen Hawking, who threw a time traveller party and sent the invites afterwards."
+  "body": "Born today: Stephen Hawking, who threw a time traveller party and sent the invites afterwards.",
+  "pet": {
+   "move": "float",
+   "trick": "rocket",
+   "say": "Up, up!",
+   "cut": [
+    14,
+    15,
+    12,
+    13
+   ],
+   "dup": [
+    14,
+    15
+   ],
+   "cols": [
+    7,
+    9
+   ],
+   "mouth": 80,
+   "mx": 0,
+   "tall": 17,
+   "sea": 0,
+   "shade": 0
+  },
+  "mid": [
+   18.5,
+   32.5
+  ]
  },
  {
   "id": "0109",
   "date": "SAT 9 JAN",
   "tag": "Quote",
   "headline": "\"It's the quenchiest!\"",
-  "body": "Sokka reviews cactus juice. Do not trust this review. (Avatar: The Last Airbender)"
+  "body": "Sokka reviews cactus juice. Do not trust this review. (Avatar: The Last Airbender)",
+  "pet": {
+   "move": "hop",
+   "trick": "spin",
+   "say": "Spiky!",
+   "cut": [
+    3,
+    11,
+    15,
+    12
+   ],
+   "dup": [
+    3,
+    11
+   ],
+   "cols": [
+    1,
+    8
+   ],
+   "mouth": 72,
+   "mx": -8,
+   "tall": 15,
+   "sea": 0,
+   "shade": 0
+  },
+  "mid": [
+   18.5,
+   31.5
+  ]
  },
  {
   "id": "0110",
   "date": "SUN 10 JAN",
   "tag": "Pokémon",
   "headline": "Wooper's real-life twin",
-  "body": "Wooper takes after the axolotl, which can regrow its limbs, its tail and even parts of its brain."
+  "body": "Wooper takes after the axolotl, which can regrow its limbs, its tail and even parts of its brain.",
+  "pet": {
+   "move": "swim",
+   "trick": "bubble",
+   "say": "Blub blub",
+   "cut": [
+    14,
+    12,
+    13,
+    11
+   ],
+   "dup": [
+    14,
+    12
+   ],
+   "cols": [
+    7,
+    9
+   ],
+   "mouth": 72,
+   "mx": 0,
+   "tall": 16,
+   "sea": 1,
+   "shade": 0
+  },
+  "mid": [
+   18.5,
+   32.0
+  ]
  },
  {
   "id": "0111",
   "date": "MON 11 JAN",
   "tag": "Hamilton",
   "headline": "Hamilton's birthday plot hole",
-  "body": "Alexander Hamilton said he was born on 11 January 1757. Old court papers point to 1755."
+  "body": "Alexander Hamilton said he was born on 11 January 1757. Old court papers point to 1755.",
+  "pet": {
+   "move": "hop",
+   "trick": "ink",
+   "say": "Splat!",
+   "cut": [
+    13,
+    14,
+    15,
+    1
+   ],
+   "dup": [
+    13,
+    14
+   ],
+   "cols": [
+    1,
+    14
+   ],
+   "mouth": 72,
+   "mx": 0,
+   "tall": 17,
+   "sea": 0,
+   "shade": 0
+  },
+  "mid": [
+   18.5,
+   32.5
+  ]
  },
  {
   "id": "0112",
   "date": "TUE 12 JAN",
   "tag": "Quote",
   "headline": "Percy Jackson, chapter 2",
-  "body": "The actual title in The Lightning Thief: \"Three Old Ladies Knit the Socks of Death\"."
+  "body": "The actual title in The Lightning Thief: \"Three Old Ladies Knit the Socks of Death\".",
+  "pet": {
+   "move": "hop",
+   "trick": "sneeze",
+   "say": "Achoo!",
+   "cut": [
+    12,
+    14,
+    13,
+    3
+   ],
+   "dup": [
+    12,
+    14
+   ],
+   "cols": [
+    1,
+    13
+   ],
+   "mouth": 64,
+   "mx": 0,
+   "tall": 15,
+   "sea": 0,
+   "shade": 0
+  },
+  "mid": [
+   18.0,
+   31.5
+  ]
  },
  {
   "id": "0113",
   "date": "WED 13 JAN",
   "tag": "Wildlife",
   "headline": "Swim now, heartbeat later",
-  "body": "An octopus has three hearts, but its heartbeat can stop for a moment mid-swim. Nobody is sure why."
+  "body": "An octopus has three hearts, but its heartbeat can stop for a moment mid-swim. Nobody is sure why.",
+  "pet": {
+   "move": "swim",
+   "trick": "ink",
+   "say": "Splat!",
+   "cut": [
+    5,
+    4,
+    3,
+    13
+   ],
+   "dup": [
+    5,
+    4
+   ],
+   "cols": [
+    7,
+    9
+   ],
+   "mouth": 56,
+   "mx": 0,
+   "tall": 15,
+   "sea": 1,
+   "shade": 0
+  },
+  "mid": [
+   18.5,
+   31.5
+  ]
  },
  {
   "id": "0114",
   "date": "THU 14 JAN",
   "tag": "Space",
   "headline": "It rains methane on Titan",
-  "body": "On 14 January 2005, a probe landed on this moon of Saturn and sent back data for over an hour."
+  "body": "On 14 January 2005, a probe landed on this moon of Saturn and sent back data for over an hour.",
+  "pet": {
+   "move": "float",
+   "trick": "rocket",
+   "say": "Blast off!",
+   "cut": [
+    4,
+    15,
+    5,
+    14
+   ],
+   "dup": [
+    4,
+    15
+   ],
+   "cols": [
+    2,
+    9
+   ],
+   "mouth": 48,
+   "mx": 0,
+   "tall": 14,
+   "sea": 0,
+   "shade": 0
+  },
+  "mid": [
+   18.5,
+   32.0
+  ]
  },
  {
   "id": "0115",
   "date": "FRI 15 JAN",
   "tag": "Avatar",
   "headline": "Toph was nearly a jock",
-  "body": "Avatar's creators first pictured a muscular teenage boy. The head writer talked them out of it."
+  "body": "Avatar's creators first pictured a muscular teenage boy. The head writer talked them out of it.",
+  "pet": {
+   "move": "tumble",
+   "trick": "dig",
+   "say": "Peekaboo!",
+   "cut": [
+    8,
+    6,
+    7
+   ],
+   "dup": [
+    8,
+    6
+   ],
+   "cols": [
+    2,
+    9
+   ],
+   "mouth": 32,
+   "mx": 0,
+   "tall": 12,
+   "sea": 0,
+   "shade": 0
+  },
+  "mid": [
+   18.5,
+   32.0
+  ]
  },
  {
   "id": "0116",
   "date": "SAT 16 JAN",
   "tag": "Quote",
   "headline": "\"OK, that's a goddess.\"",
-  "body": "Mitski in Rolling Stone, on a goddess whose chariot is pulled by two cats."
+  "body": "Mitski in Rolling Stone, on a goddess whose chariot is pulled by two cats.",
+  "pet": {
+   "move": "hop",
+   "trick": "sing",
+   "say": "Meow meow",
+   "cut": [
+    14,
+    5,
+    2,
+    15
+   ],
+   "dup": [
+    14,
+    5
+   ],
+   "cols": [
+    1,
+    9
+   ],
+   "mouth": 56,
+   "mx": 0,
+   "tall": 16,
+   "sea": 0,
+   "shade": 1
+  },
+  "mid": [
+   18.5,
+   32.0
+  ]
  },
  {
   "id": "0117",
   "date": "SUN 17 JAN",
   "tag": "Wildlife",
   "headline": "Wombat poo is cube-shaped",
-  "body": "Wombats leave the cubes on rocks and logs as messages for other wombats. Basically texting."
+  "body": "Wombats leave the cubes on rocks and logs as messages for other wombats. Basically texting.",
+  "pet": {
+   "move": "hop",
+   "trick": "dig",
+   "say": "Peekaboo!",
+   "cut": [
+    13,
+    5,
+    14,
+    15
+   ],
+   "dup": [
+    13,
+    5
+   ],
+   "cols": [
+    7,
+    8
+   ],
+   "mouth": 56,
+   "mx": 0,
+   "tall": 14,
+   "sea": 0,
+   "shade": 0
+  },
+  "mid": [
+   18.5,
+   32.0
+  ]
  },
  {
   "id": "0118",
   "date": "MON 18 JAN",
   "tag": "Arcane",
   "headline": "Arcane went full charcoal",
-  "body": "One Season 2 scene was hand-drawn in charcoal. Its co-creator said that one was really hard."
+  "body": "One Season 2 scene was hand-drawn in charcoal. Its co-creator said that one was really hard.",
+  "pet": {
+   "move": "hop",
+   "trick": "ink",
+   "say": "Smudge!",
+   "cut": [
+    4,
+    12,
+    3,
+    13
+   ],
+   "dup": [
+    4,
+    12
+   ],
+   "cols": [
+    7,
+    9
+   ],
+   "mouth": 64,
+   "mx": 0,
+   "tall": 15,
+   "sea": 0,
+   "shade": 0
+  },
+  "mid": [
+   18.5,
+   31.5
+  ]
  },
  {
   "id": "0119",
   "date": "TUE 19 JAN",
   "tag": "Space",
   "headline": "Pluto was demoted mid-trip",
-  "body": "New Horizons took off in 2006 with ashes of Pluto's finder. Seven months later, it wasn't a planet."
+  "body": "New Horizons took off in 2006 with ashes of Pluto's finder. Seven months later, it wasn't a planet.",
+  "pet": {
+   "move": "float",
+   "trick": "sneeze",
+   "say": "Brrr-choo!",
+   "cut": [
+    12,
+    4,
+    13,
+    3
+   ],
+   "dup": [
+    12,
+    4
+   ],
+   "cols": [
+    7,
+    9
+   ],
+   "mouth": 64,
+   "mx": 0,
+   "tall": 15,
+   "sea": 0,
+   "shade": 1
+  },
+  "mid": [
+   18.5,
+   31.5
+  ]
  },
  {
   "id": "0120",
   "date": "WED 20 JAN",
   "tag": "Wildlife",
   "headline": "10,000 naps a day",
-  "body": "Nesting chinstrap penguins sleep about 4 seconds at a time, over 10,000 times a day. (-_-) zzz"
+  "body": "Nesting chinstrap penguins sleep about 4 seconds at a time, over 10,000 times a day. (-_-) zzz",
+  "pet": {
+   "move": "sleep",
+   "trick": "bubble",
+   "say": "Five more naps",
+   "cut": [
+    11,
+    12,
+    13,
+    3
+   ],
+   "dup": [
+    11,
+    12
+   ],
+   "cols": [
+    7,
+    8
+   ],
+   "mouth": 72,
+   "mx": 0,
+   "tall": 16,
+   "sea": 0,
+   "shade": 0
+  },
+  "mid": [
+   18.5,
+   32.0
+  ]
  },
  {
   "id": "0121",
   "date": "THU 21 JAN",
   "tag": "Quote",
   "headline": "Haymitch's top survival tip",
-  "body": "\"Stay alive.\" Then he laughs. Very helpful. (The Hunger Games)"
+  "body": "\"Stay alive.\" Then he laughs. Very helpful. (The Hunger Games)",
+  "pet": {
+   "move": "hop",
+   "trick": "rocket",
+   "say": "Whoosh!",
+   "cut": [
+    2,
+    1,
+    3,
+    13
+   ],
+   "dup": [
+    2,
+    1
+   ],
+   "cols": [
+    1,
+    6
+   ],
+   "mouth": 56,
+   "mx": -16,
+   "tall": 17,
+   "sea": 0,
+   "shade": 0
+  },
+  "mid": [
+   19.0,
+   32.5
+  ]
  },
  {
   "id": "0122",
   "date": "FRI 22 JAN",
   "tag": "Wicked",
   "headline": "Elphaba is a secret code",
-  "body": "Wicked's author built the name from the initials of L. Frank Baum, who wrote the first Oz book."
+  "body": "Wicked's author built the name from the initials of L. Frank Baum, who wrote the first Oz book.",
+  "pet": {
+   "move": "hop",
+   "trick": "poof",
+   "say": "Abraca-poof!",
+   "cut": [
+    14,
+    5,
+    4,
+    3
+   ],
+   "dup": [
+    14,
+    5
+   ],
+   "cols": [
+    1,
+    15
+   ],
+   "mouth": 56,
+   "mx": 0,
+   "tall": 15,
+   "sea": 0,
+   "shade": 0
+  },
+  "mid": [
+   18.5,
+   31.5
+  ]
  },
  {
   "id": "0123",
   "date": "SAT 23 JAN",
   "tag": "Alien Stage",
   "headline": "Alien Stage is tiny",
-  "body": "The whole singing-contest nightmare fits in 12 short episodes, released over nearly three years."
+  "body": "The whole singing-contest nightmare fits in 12 short episodes, released over nearly three years.",
+  "pet": {
+   "move": "float",
+   "trick": "sing",
+   "say": "Zorp zorp",
+   "cut": [
+    14,
+    5,
+    3,
+    15
+   ],
+   "dup": [
+    14,
+    5
+   ],
+   "cols": [
+    7,
+    9
+   ],
+   "mouth": 56,
+   "mx": 0,
+   "tall": 15,
+   "sea": 0,
+   "shade": 1
+  },
+  "mid": [
+   18.5,
+   31.5
+  ]
  },
  {
   "id": "0124",
   "date": "SUN 24 JAN",
   "tag": "K/DA",
   "headline": "Fake band, real number one",
-  "body": "K/DA are League of Legends characters, yet they topped Billboard's World Digital Song Sales."
+  "body": "K/DA are League of Legends characters, yet they topped Billboard's World Digital Song Sales.",
+  "pet": {
+   "move": "hop",
+   "trick": "clone",
+   "say": "Triple fox!",
+   "cut": [
+    4,
+    5,
+    13,
+    3
+   ],
+   "dup": [
+    4,
+    5
+   ],
+   "cols": [
+    7,
+    8
+   ],
+   "mouth": 56,
+   "mx": 0,
+   "tall": 16,
+   "sea": 0,
+   "shade": 1
+  },
+  "mid": [
+   18.5,
+   32.0
+  ]
  },
  {
   "id": "0125",
   "date": "MON 25 JAN",
   "tag": "Space",
   "headline": "The rover that wouldn't quit",
-  "body": "Opportunity landed on Mars in January 2004 for a 90-day mission. It lasted over 14 years."
+  "body": "Opportunity landed on Mars in January 2004 for a 90-day mission. It lasted over 14 years.",
+  "pet": {
+   "move": "hop",
+   "trick": "dig",
+   "say": "Peekaboo!",
+   "cut": [
+    14,
+    15,
+    13,
+    8
+   ],
+   "dup": [
+    14,
+    15
+   ],
+   "cols": [
+    2,
+    8
+   ],
+   "mouth": 96,
+   "mx": 0,
+   "tall": 16,
+   "sea": 0,
+   "shade": 0
+  },
+  "mid": [
+   18.5,
+   32.0
+  ]
  },
  {
   "id": "0126",
   "date": "TUE 26 JAN",
   "tag": "Quote",
   "headline": "Grammys, made in a bedroom",
-  "body": "Billie Eilish on the room behind her big 2020 wins: \"There isn't even any sound-proofing in here!\""
+  "body": "Billie Eilish on the room behind her big 2020 wins: \"There isn't even any sound-proofing in here!\"",
+  "pet": {
+   "move": "hop",
+   "trick": "bubble",
+   "say": "So comfy",
+   "cut": [
+    15,
+    11,
+    9,
+    10
+   ],
+   "dup": [
+    15,
+    11
+   ],
+   "cols": [
+    1,
+    8
+   ],
+   "mouth": 88,
+   "mx": 0,
+   "tall": 17,
+   "sea": 0,
+   "shade": 0
+  },
+  "mid": [
+   18.5,
+   32.5
+  ]
  },
  {
   "id": "0127",
   "date": "WED 27 JAN",
   "tag": "Steven Universe",
   "headline": "The Gems are basic shapes",
-  "body": "Steven Universe borrowed from Bauhaus art: Garnet is a square, Amethyst a circle, Pearl a cone."
+  "body": "Steven Universe borrowed from Bauhaus art: Garnet is a square, Amethyst a circle, Pearl a cone.",
+  "pet": {
+   "move": "hop",
+   "trick": "clone",
+   "say": "Sparkle!",
+   "cut": [
+    7,
+    8,
+    2,
+    3
+   ],
+   "dup": [
+    7,
+    8
+   ],
+   "cols": [
+    7,
+    15
+   ],
+   "mouth": 24,
+   "mx": 0,
+   "tall": 16,
+   "sea": 1,
+   "shade": 0
+  },
+  "mid": [
+   18.5,
+   32.0
+  ]
  },
  {
   "id": "0128",
   "date": "THU 28 JAN",
   "tag": "Heathers",
   "headline": "Heathers runs on fake slang",
-  "body": "The film's writer made up his own slang so it would feel timeless. The musical came later."
+  "body": "The film's writer made up his own slang so it would feel timeless. The musical came later.",
+  "pet": {
+   "move": "tumble",
+   "trick": "spin",
+   "say": "Whirl!",
+   "cut": [
+    6,
+    5,
+    2,
+    7
+   ],
+   "dup": [
+    6,
+    5
+   ],
+   "cols": [
+    2,
+    9
+   ],
+   "mouth": 40,
+   "mx": 0,
+   "tall": 16,
+   "sea": 0,
+   "shade": 0
+  },
+  "mid": [
+   18.5,
+   32.0
+  ]
  },
  {
   "id": "0129",
   "date": "FRI 29 JAN",
   "tag": "Miraculous",
   "headline": "Miraculous began with a T-shirt",
-  "body": "A co-worker wore a ladybug top, sticky-note jokes followed, and a superhero was born."
+  "body": "A co-worker wore a ladybug top, sticky-note jokes followed, and a superhero was born.",
+  "pet": {
+   "move": "hop",
+   "trick": "poof",
+   "say": "Lucky!",
+   "cut": [
+    6,
+    4,
+    5,
+    2
+   ],
+   "dup": [
+    6,
+    4
+   ],
+   "cols": [
+    1,
+    9
+   ],
+   "mouth": 32,
+   "mx": 0,
+   "tall": 16,
+   "sea": 0,
+   "shade": 0
+  },
+  "mid": [
+   18.5,
+   32.0
+  ]
  },
  {
   "id": "0130",
   "date": "SAT 30 JAN",
   "tag": "Greek myth",
   "headline": "Pegasus has a forgotten brother",
-  "body": "When Perseus beheaded Medusa, out sprang Pegasus the winged horse and his brother, Chrysaor."
+  "body": "When Perseus beheaded Medusa, out sprang Pegasus the winged horse and his brother, Chrysaor.",
+  "pet": {
+   "move": "hop",
+   "trick": "rocket",
+   "say": "Fly!",
+   "cut": [
+    13,
+    3,
+    14,
+    15
+   ],
+   "dup": [
+    13,
+    3
+   ],
+   "cols": [
+    2,
+    8
+   ],
+   "mouth": 72,
+   "mx": 0,
+   "tall": 17,
+   "sea": 0,
+   "shade": 0
+  },
+  "mid": [
+   18.5,
+   32.5
+  ]
  },
  {
   "id": "0131",
   "date": "SUN 31 JAN",
   "tag": "Pokémon",
   "headline": "Mew was a last-minute secret",
-  "body": "It was squeezed into about 300 bytes at the very end, after the team was told not to touch a thing."
+  "body": "It was squeezed into about 300 bytes at the very end, after the team was told not to touch a thing.",
+  "pet": {
+   "move": "hop",
+   "trick": "zap",
+   "say": "Glitch!",
+   "cut": [
+    13,
+    15,
+    3,
+    4
+   ],
+   "dup": [
+    13,
+    15
+   ],
+   "cols": [
+    3,
+    8
+   ],
+   "mouth": 56,
+   "mx": 0,
+   "tall": 15,
+   "sea": 0,
+   "shade": 1
+  },
+  "mid": [
+   18.5,
+   31.5
+  ]
  }
 ]
