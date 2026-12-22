@@ -19,7 +19,8 @@ button { appearance: none; -webkit-appearance: none; font: inherit; color: inher
 h1 { flex: none; margin: 0; padding: calc(env(safe-area-inset-top) + 12px) 19px 12px; background: var(--ink); color: var(--aqua); font-size: 26px; line-height: 40px; font-weight: 600; }
 #stage { flex: none; position: relative; width: 100%; height: calc(260 * var(--u)); overflow: hidden; background: #3A2C7A; }
 #scene { position: absolute; inset: 0; width: 100%; height: 100%; image-rendering: pixelated; }
-#version { margin: 6px 0 0; text-align: center; font-size: 13px; font-weight: 500; color: #5B35B0; }
+/* plain font: 5 and 6 look alike in Pixelify Sans */
+#version { margin: 6px 0 0; text-align: center; font: 500 15px system-ui, sans-serif; color: #5B35B0; }
 .chip { position: absolute; top: 15px; height: 34px; display: flex; align-items: center; justify-content: center; font-size: 18px; line-height: 1; font-weight: 600; white-space: nowrap; --c: var(--ink); }
 .chip, .card { box-shadow: 0 -3px 0 var(--c), 0 3px 0 var(--c), -3px 0 0 var(--c), 3px 0 0 var(--c); }
 #date { left: 18px; padding: 0 10px; background: var(--paper); }
