@@ -14,9 +14,10 @@
 html { background: var(--ink); }
 body { margin: 0 auto; width: min(100vw, 480px); height: 100dvh; display: flex; flex-direction: column; background: #E6DFFF; color: var(--ink); font-family: 'Pixelify Sans', sans-serif; font-variant-ligatures: none; -webkit-text-size-adjust: 100%; }
 img { image-rendering: pixelated; }
-button { font: inherit; color: inherit; text-align: left; padding: 0; border: 0; border-radius: 0; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+button { appearance: none; -webkit-appearance: none; font: inherit; color: inherit; margin: 0; padding: 0; border: 0; border-radius: 0; background: transparent; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.tap { position: absolute; inset: 0; z-index: 1; display: block; width: 100%; height: 100%; }
 h1 { flex: none; margin: 0; padding: calc(env(safe-area-inset-top) + 12px) 19px 12px; background: var(--ink); color: var(--aqua); font-size: 26px; line-height: 40px; font-weight: 600; }
-#stage { flex: none; position: relative; display: block; width: 100%; height: calc(260 * var(--u)); overflow: hidden; background: #3A2C7A; }
+#stage { flex: none; position: relative; width: 100%; height: calc(260 * var(--u)); overflow: hidden; background: #3A2C7A; }
 #scene { position: absolute; inset: 0; width: 100%; height: 100%; }
 #pet { position: absolute; left: calc(110 * var(--u)); top: calc(60 * var(--u)); width: calc(170 * var(--u)); height: calc(170 * var(--u)); background-size: 400% 100%; image-rendering: pixelated; }
 .chip { position: absolute; top: 15px; height: 34px; display: flex; align-items: center; justify-content: center; font-size: 18px; line-height: 1; font-weight: 600; white-space: nowrap; --c: var(--ink); }
@@ -27,10 +28,11 @@ h1 { flex: none; margin: 0; padding: calc(env(safe-area-inset-top) + 12px) 19px 
 #hearts svg { position: absolute; width: calc(28 * var(--u)); fill: #E05FA5; }
 #list { position: relative; flex: 1; min-height: 0; overflow-y: auto; margin: 0; padding: 19px 16px calc(env(safe-area-inset-bottom) + 40px); list-style: none; display: flex; flex-direction: column; gap: 18px; }
 #list li { flex: none; }
-.card { --c: var(--ink); width: 100%; min-height: 102px; display: flex; gap: 12px; background: var(--paper); }
-.card[aria-pressed=true] { --c: #E05FA5; }
-.card img { flex: none; width: 102px; height: 102px; }
-.card > span { flex: 1; min-width: 0; padding: 9px 10px 8px 0; display: flex; flex-direction: column; gap: 4px; }
+.card { --c: var(--ink); position: relative; min-height: 102px; padding-left: 114px; background: var(--paper); }
+.card.on { --c: #E05FA5; }
+/* The picture always fills the left side of the box, however tall the text makes it. */
+.card img { position: absolute; left: 0; top: 0; width: 102px; height: 100%; object-fit: cover; object-position: center; }
+.card > div { padding: 9px 10px 8px 0; display: flex; flex-direction: column; gap: 4px; }
 .top { display: flex; justify-content: space-between; gap: 8px; font-size: 14px; line-height: 1.1; font-weight: 600; color: #5B35B0; }
 .tag { color: #A92F6D; text-transform: uppercase; }
 .quote { color: #0F6E73; }
@@ -42,13 +44,14 @@ h1 { flex: none; margin: 0; padding: calc(env(safe-area-inset-top) + 12px) 19px 
 </head>
 <body>
 <h1 id="title">CALENDAR</h1>
-<button id="stage" type="button" aria-label="Poke the character">
+<div id="stage">
   <img id="scene" alt="">
   <span id="pet"></span>
   <span id="hearts" hidden></span>
   <span id="date" class="chip"></span>
   <span id="clock" class="chip"></span>
-</button>
+  <button id="poke" class="tap" type="button" aria-label="Poke the character"></button>
+</div>
 <ul id="list" aria-label="All days"></ul>
 <script>
 const $ = id => document.getElementById(id), two = n => String(n).padStart(2, '0');
@@ -66,7 +69,8 @@ function show(id, scroll) {
   poked = tick;
   [...$('list').children].forEach((li, i) => {
     const on = days[i] === day;
-    li.firstChild.setAttribute('aria-pressed', on);
+    li.className = on ? 'card on' : 'card';
+    li.lastChild.setAttribute('aria-pressed', on);
     if (on && scroll) $('list').scrollTop = li.offsetTop - 19;
   });
 }
@@ -81,13 +85,13 @@ function draw() {
   tick++;
 }
 function card(day) {
-  const li = document.createElement('li'), b = document.createElement('button'), img = new Image(), box = document.createElement('span');
+  const li = document.createElement('li'), b = document.createElement('button'), img = new Image(), box = document.createElement('div');
   const add = (to, cls, text) => { const s = document.createElement('span'); s.className = cls; s.textContent = text; to.append(s); return s; };
-  b.type = 'button'; b.className = 'card'; b.onclick = () => show(day.id);
+  b.type = 'button'; b.className = 'tap'; b.setAttribute('aria-label', 'Show ' + day.date); b.onclick = () => show(day.id);
   img.src = `a/${day.id}.png`; img.alt = ''; img.loading = 'lazy';
   const top = add(box, 'top', ''); add(top, '', day.date); add(top, 'tag' + (day.tag === 'Quote' ? ' quote' : ''), day.tag);
   add(box, 'head', day.headline); add(box, 'body', day.body);
-  b.append(img, box); li.append(b); return li;
+  li.append(img, box, b); return li;
 }
 async function start() {
   const get = async path => { const r = await fetch(path, { cache: 'no-cache' }); if (!r.ok) throw new Error(path); return r.json(); };
@@ -108,7 +112,7 @@ async function start() {
   $('list').replaceChildren(...days.map(card));
   show(id, true); draw(); setInterval(draw, 250);
 }
-$('stage').onclick = () => { poked = tick; };
+$('poke').onclick = () => { poked = tick; };
 start().catch(() => { $('title').textContent = 'NO INTERNET'; $('date').textContent = 'Try again later'; });
 </script>
 </body>
