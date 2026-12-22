@@ -18,8 +18,8 @@ button { appearance: none; -webkit-appearance: none; font: inherit; color: inher
 .tap { position: absolute; inset: 0; z-index: 1; display: block; width: 100%; height: 100%; }
 h1 { flex: none; margin: 0; padding: calc(env(safe-area-inset-top) + 12px) 19px 12px; background: var(--ink); color: var(--aqua); font-size: 26px; line-height: 40px; font-weight: 600; }
 #stage { flex: none; position: relative; width: 100%; height: calc(260 * var(--u)); overflow: hidden; background: #3A2C7A; }
-#scene { position: absolute; inset: 0; width: 100%; height: 100%; }
-#pet { position: absolute; left: calc(110 * var(--u)); top: calc(60 * var(--u)); width: calc(170 * var(--u)); height: calc(170 * var(--u)); background-size: 400% 100%; image-rendering: pixelated; }
+#scene { position: absolute; inset: 0; width: 100%; height: 100%; image-rendering: pixelated; }
+#version { margin: 6px 0 0; text-align: center; font-size: 13px; font-weight: 500; color: #5B35B0; }
 .chip { position: absolute; top: 15px; height: 34px; display: flex; align-items: center; justify-content: center; font-size: 18px; line-height: 1; font-weight: 600; white-space: nowrap; --c: var(--ink); }
 .chip, .card { box-shadow: 0 -3px 0 var(--c), 0 3px 0 var(--c), -3px 0 0 var(--c), 3px 0 0 var(--c); }
 #date { left: 18px; padding: 0 10px; background: var(--paper); }
@@ -45,8 +45,7 @@ h1 { flex: none; margin: 0; padding: calc(env(safe-area-inset-top) + 12px) 19px 
 <body>
 <h1 id="title">CALENDAR</h1>
 <div id="stage">
-  <img id="scene" alt="">
-  <span id="pet"></span>
+  <canvas id="scene" width="39" height="26"></canvas>
   <span id="hearts" hidden></span>
   <span id="date" class="chip"></span>
   <span id="clock" class="chip"></span>
@@ -59,27 +58,48 @@ const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const WALK = [0, 10, 20, 30, 20, 10, 0, -10, -20, -30, -20, -10], JUMP = [0, -20, -30, -20, 0, -20, -30, -20, 0, 0];
 const heart = '<svg viewBox="0 0 7 6" shape-rendering="crispEdges" style="left:X%;top:Y%"><path d="M1 0h2v1h1V0h2v1h1v2H6v1H5v1H4v1H3V5H2V4H1V3H0V1h1z"/></svg>';
 $('hearts').innerHTML = [[18, 46], [75, 50], [79, 34]].map(([x, y]) => heart.replace('X', x).replace('Y', y)).join('');
-let tick = 0, poked = -99, days = [];
+const pen = $('scene').getContext('2d'), art = new Map();
+let tick = 0, poked = -99, days = [], today, timer;
+
+// Every character is loaded once and kept, so switching day is instant.
+function load(id) {
+  if (!art.has(id)) {
+    const get = async src => { const i = new Image(); i.src = src; await i.decode(); return i; };
+    const entry = { ready: false };
+    entry.done = Promise.all([get(`a/${id}g.png`), get(`a/${id}p.png`)]).then(([scene, pet]) => Object.assign(entry, { scene, pet, ready: true }), () => art.delete(id));
+    art.set(id, entry);
+  }
+  return art.get(id);
+}
 
 function show(id, scroll) {
   const day = days.find(d => d.id === id) ?? days[0];
-  $('scene').src = `a/${day.id}g.png`;
-  $('pet').style.backgroundImage = `url(a/${day.id}p.png)`;
-  $('date').textContent = day.date;
-  poked = tick;
-  [...$('list').children].forEach((li, i) => {
+  today = day;
+  const swap = () => { if (today === day) { $('date').textContent = day.date; poke(); } };
+  const entry = load(day.id);
+  if (entry.ready) swap(); else entry.done.then(swap);
+  [...$('list').querySelectorAll('.card')].forEach((li, i) => {
     const on = days[i] === day;
     li.className = on ? 'card on' : 'card';
     li.lastChild.setAttribute('aria-pressed', on);
     if (on && scroll) $('list').scrollTop = li.offsetTop - 19;
   });
 }
+function poke() {
+  clearInterval(timer);
+  poked = tick;
+  draw();
+  timer = setInterval(draw, 250);
+}
 function draw() {
   const now = new Date(), k = tick - poked, love = k >= 0 && k < 10, step = still ? 0 : Math.floor(tick / 2);
   $('clock').textContent = [now.getHours(), now.getMinutes(), now.getSeconds()].map(two).join(':');
   const frame = love ? 3 : step % 7 === 6 ? 2 : step % 2;
-  $('pet').style.backgroundPosition = `${frame * 100 / 3}% 0`;
-  $('pet').style.transform = `translate(calc(${WALK[step % 12]} * var(--u)), calc(${love && !still ? JUMP[k] : 0} * var(--u)))`;
+  const { scene, pet, ready } = load(today.id);
+  if (ready) {
+    pen.drawImage(scene, 0, 0);
+    pen.drawImage(pet, frame * 17, 0, 17, 17, 11 + WALK[step % 12] / 10, 6 + (love && !still ? JUMP[k] / 10 : 0), 17, 17);
+  }
   $('hearts').hidden = !love;
   $('hearts').style.transform = `translateY(calc(${still ? 0 : -6 * k} * var(--u)))`;
   tick++;
@@ -88,10 +108,10 @@ function card(day) {
   const li = document.createElement('li'), b = document.createElement('button'), img = new Image(), box = document.createElement('div');
   const add = (to, cls, text) => { const s = document.createElement('span'); s.className = cls; s.textContent = text; to.append(s); return s; };
   b.type = 'button'; b.className = 'tap'; b.setAttribute('aria-label', 'Show ' + day.date); b.onclick = () => show(day.id);
-  img.src = `a/${day.id}.png`; img.alt = ''; img.loading = 'lazy';
+  img.src = `a/${day.id}.png`; img.alt = ''; img.width = img.height = 34;
   const top = add(box, 'top', ''); add(top, '', day.date); add(top, 'tag' + (day.tag === 'Quote' ? ' quote' : ''), day.tag);
   add(box, 'head', day.headline); add(box, 'body', day.body);
-  li.append(img, box, b); return li;
+  li.className = 'card'; li.append(img, box, b); return li;
 }
 async function start() {
   const get = async path => { const r = await fetch(path, { cache: 'no-cache' }); if (!r.ok) throw new Error(path); return r.json(); };
@@ -110,9 +130,19 @@ async function start() {
     $('title').textContent = 'JANUARY FEBRUARY MARCH APRIL MAY JUNE JULY AUGUST SEPTEMBER OCTOBER NOVEMBER DECEMBER'.split(' ')[+day.slice(5, 7) - 1] + ' ' + year;
   }
   $('list').replaceChildren(...days.map(card));
-  show(id, true); draw(); setInterval(draw, 250);
+  const query = new URLSearchParams(location.search);
+  if (query.has('v')) {
+    const note = document.createElement('li');
+    note.id = 'version';
+    note.textContent = `Widget version ${parseInt(query.get('v'))}` + (query.has('b') ? `, buttons ${query.get('b') === '1' ? 'yes' : 'no'}` : '');
+    $('list').append(note);
+  }
+  show(id, true);
+  const at = days.findIndex(d => d.id === id);
+  await load(id).done;
+  [...days].sort((a, b) => Math.abs(days.indexOf(a) - at) - Math.abs(days.indexOf(b) - at)).forEach(d => load(d.id));
 }
-$('poke').onclick = () => { poked = tick; };
+$('poke').onclick = () => { if (today) poke(); };
 start().catch(() => { $('title').textContent = 'NO INTERNET'; $('date').textContent = 'Try again later'; });
 </script>
 </body>
