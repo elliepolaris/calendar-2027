@@ -54,6 +54,10 @@ h1 { flex: 1; margin: 0; font-size: 26px; line-height: 40px; font-weight: 600; w
 #list li { flex: none; }
 .card { --c: var(--ink); position: relative; min-height: 102px; padding-left: 111px; background: var(--paper); }
 .card.on { --c: #E05FA5; }
+/* days after today: closed until their date */
+.closed .pic { display: grid; place-items: center; background: #C9B6FF; }
+.closed .pic svg { width: 42px; fill: #5A3FAE; }
+.closed .head { font-weight: 500; color: #5A5580; }
 /* The picture is taller than any card, and the middle of the character sits in the middle of the box. */
 .pic { position: absolute; left: 0; top: 0; width: 99px; height: 100%; overflow: hidden; }
 .pic img { position: absolute; width: 111px; height: 192px; }
@@ -441,7 +445,7 @@ const SAMPLES = [{"id":"s1","date":"SAMPLE 1","tag":"Weird fact","headline":"An 
 const $ = id => document.getElementById(id), two = n => String(n).padStart(2, '0');
 const pen = $('scene').getContext('2d');
 const pet = new Pet($('pet'), text => { $('say').textContent = text; $('say').hidden = !text; });
-let days = [], today;
+let days = [], today, opened;
 
 // The pictures come with the month's data. Each is made ready once and kept, so switching day is instant.
 function load(day) {
@@ -453,7 +457,7 @@ function show(id, scroll) {
   today = day;
   const swap = () => { if (today === day) { $('date').textContent = day.date; $('date').className = 'chip ' + (day.kind ?? ''); $('off').textContent = day.label ?? ''; $('off').className = 'off ' + (day.kind ?? ''); $('off').hidden = !day.label; pen.drawImage(day.images[0], 0, 0); pet.show(day, day.images[1]); } };
   if (day.images) swap(); else load(day).then(swap);
-  [...$('list').querySelectorAll('.card')].forEach((li, i) => {
+  [...$('list').querySelectorAll('.card:not(.closed)')].forEach((li, i) => {
     const on = days[i] === day;
     li.className = on ? 'card on' : 'card';
     li.lastChild.setAttribute('aria-pressed', on);
@@ -463,6 +467,18 @@ function show(id, scroll) {
 function clock() {
   const now = new Date();
   $('clock').textContent = [now.getHours(), now.getMinutes(), now.getSeconds()].map(two).join(':');
+}
+const dateOf = d => `${d.getFullYear()}-${two(d.getMonth() + 1)}-${two(d.getDate())}`;
+// A day after today shows only its date and day off, and can't be tapped.
+function closedCard(day) {
+  const li = document.createElement('li'), pic = document.createElement('span'), box = document.createElement('div');
+  const add = (to, cls, text) => { const s = document.createElement('span'); s.className = cls; s.textContent = text; to.append(s); return s; };
+  li.className = 'card closed'; pic.className = 'pic';
+  pic.innerHTML = '<svg viewBox="0 0 7 7" shape-rendering="crispEdges" aria-hidden="true"><path d="M2 0h3v1h-3zM1 1h1v1h-1zM5 1h1v2h-1zM4 3h1v1h-1zM3 4h1v1h-1zM3 6h1v1h-1z"/></svg>';
+  add(add(box, 'top', ''), '', day.date);
+  if (day.label) add(box, 'off ' + (day.kind ?? ''), day.label);
+  add(box, 'head', 'Opens on this day');
+  li.append(pic, box); return li;
 }
 function card(day) {
   const li = document.createElement('li'), b = document.createElement('button'), img = new Image(), box = document.createElement('div');
@@ -481,10 +497,11 @@ const step = (month, by) => { const [y, m] = month.split('-').map(Number), d = n
 
 // Fills the page with one month and shows the day with this id, or the first day.
 function fill(title, list, id) {
-  days = list;
+  days = list.filter(d => d.id[0] === 's' || `${INFO.first.slice(0, 4)}${d.id}` <= opened.replaceAll('-', ''));
+  if (!days.length) return;
   id = days.some(d => d.id === id) ? id : days[0].id;
   $('title').textContent = title;
-  $('list').replaceChildren(...days.map(card));
+  $('list').replaceChildren(...list.map(d => days.includes(d) ? card(d) : closedCard(d)));
   const query = new URLSearchParams(location.search);
   if (query.has('v')) {
     const note = document.createElement('li');
@@ -520,19 +537,19 @@ async function openMonth(month, id, newest) {
     if (!kept && open === month) { $('title').textContent = 'NO INTERNET'; $('date').textContent = 'Try again later'; }
   }
 }
-function start() {
-  const now = new Date(), date = `${now.getFullYear()}-${two(now.getMonth() + 1)}-${two(now.getDate())}`;
-  const asked = new URLSearchParams(location.search).get('d') ?? '';
+function start(again) {
+  const date = opened = dateOf(new Date());
+  const asked = again ? '' : new URLSearchParams(location.search).get('d') ?? '';
   if (date < INFO.first) return fill('SAMPLE DAYS', SAMPLES, asked);
   const newest = date > INFO.last ? INFO.last : date, year = INFO.first.slice(0, 4);
   let day = /^\d{4}$/.test(asked) ? `${year}-${asked.slice(0, 2)}-${asked.slice(2)}` : newest;
-  if (day < INFO.first || day.slice(0, 7) > newest.slice(0, 7)) day = newest;
+  if (day < INFO.first || day > newest) day = newest; // never ahead of today
   openMonth(day.slice(0, 7), day.slice(5, 7) + day.slice(8), newest.slice(0, 7));
 }
 const sound = new Sound(), muted = () => $('mute').setAttribute('aria-pressed', !sound.on);
 pet.heard = name => sound.play(name);
 addEventListener('click', () => sound.wake(), true);
-document.addEventListener('visibilitychange', () => { if (document.hidden) sound.hush(); });
+document.addEventListener('visibilitychange', () => { if (document.hidden) sound.hush(); else if (opened !== dateOf(new Date())) start(true); }); // a page left open overnight opens the new day
 $('mute').onclick = () => { sound.set(!sound.on); muted(); };
 muted();
 $('poke').onclick = () => pet.poke();
