@@ -26,8 +26,11 @@ function widgetSize(family) {
   return { small: [small, small], medium: [wide, small], large: [wide, tall] }[family];
 }
 
-async function getInfo(base) {
+const recent = (path, minutes) => files.fileExists(path) && Date.now() - files.modificationDate(path).getTime() < minutes * 60000;
+
+async function getInfo(base, quick) {
   const path = saved("info.json");
+  if (quick && files.fileExists(path)) return JSON.parse(files.readString(path));
   try {
     const request = new Request(`${base}info.json?t=${Date.now()}`);
     request.timeoutInterval = 8;
@@ -41,13 +44,17 @@ async function getInfo(base) {
 
 // Saves a newer version of this file for the next run. Returns true if there was one.
 async function updateCode(base, version) {
-  if (!(version > CODE)) return false;
+  const path = files.joinPath(files.documentsDirectory(), "pixel-calendar-code.js");
+  if (!(version > CODE)) {
+    if (files.fileExists(path)) files.writeString(path, files.readString(path)); // marks it as checked, so loader.js does not download it during a tap
+    return false;
+  }
   try {
     const request = new Request(`${base}widget.js?v=${version}`);
     request.timeoutInterval = 10;
     const text = await request.loadString();
     if (request.response.statusCode !== 200 || !text.includes(`const CODE = ${version};`)) return false;
-    files.writeString(files.joinPath(files.documentsDirectory(), "pixel-calendar-code.js"), text);
+    files.writeString(path, text);
     return true;
   } catch (error) {
     console.log("No update: " + error);
@@ -55,20 +62,25 @@ async function updateCode(base, version) {
   }
 }
 
-async function getPicture(base, name, version) {
+// Downloads a picture unless the phone already has it. Returns its path, or null.
+async function savePicture(base, name, version) {
   const path = saved(`${version}-${name}`);
-  if (files.fileExists(path)) return files.readImage(path);
+  if (files.fileExists(path)) return path;
   try {
     const request = new Request(`${base}w/${name}?v=${version}`);
     request.timeoutInterval = 10;
-    const image = await request.loadImage();
+    const data = await request.load();
     if (request.response.statusCode !== 200) return null;
-    files.writeImage(path, image);
-    return image;
+    files.write(path, data);
+    return path;
   } catch (error) {
     console.log("No picture: " + error);
     return null;
   }
+}
+async function getPicture(base, name, version) {
+  const path = await savePicture(base, name, version);
+  return path && files.readImage(path);
 }
 
 // The day to show: today, moved by the arrows. A move lasts until midnight.
@@ -88,7 +100,9 @@ function pickDay(info, family, action) {
     const date = new Date(n * DAY);
     return sample ? "s" + (n + 1) : two(date.getUTCMonth() + 1) + two(date.getUTCDate());
   };
-  return { id: idOf(day), prev: day > min ? idOf(day - 1) : null, next: day < max ? idOf(day + 1) : null };
+  const near = [];
+  for (let n = Math.max(min, day - 7); n <= Math.min(max, day + 7); n++) near.push(idOf(n));
+  return { id: idOf(day), near, prev: day > min ? idOf(day - 1) : null, next: day < max ? idOf(day + 1) : null };
 }
 
 function addClock(row, width, height, font) {
@@ -202,14 +216,25 @@ module.exports.run = async base => {
     return;
   }
   const family = SLOTS[config.widgetFamily] ? config.widgetFamily : "large";
-  const info = await getInfo(base);
-  const day = info ? pickDay(info, family, args.widgetAction?.id) : { id: "s1" };
+  // An arrow tap, and the redraw right after it, use only what is saved on the phone, so nothing waits for the internet.
+  const action = args.widgetAction?.id;
+  const quick = Boolean(action) || recent(saved(`moved-${family}.json`), 1) || recent(saved("info.json"), 5);
+  const info = await getInfo(base, quick);
+  const day = info ? pickDay(info, family, action) : { id: "s1" };
   const picture = info && await getPicture(base, day.id + SLOTS[family].key + ".png", info.pictures);
   const arrows = {};
   if (picture && SLOTS[family].arrow) {
     for (const name of ["prev", "next"]) arrows[name] = await getPicture(base, `${name}${day[name] ? "" : "-off"}-${SLOTS[family].key}.png`, info.pictures);
   }
   const widget = build(family, picture, arrows, day, base);
-  if (info && await updateCode(base, info.code)) widget.refreshAfterDate = new Date(Date.now() + 60000);
   Script.setWidget(widget);
+  if (!info || action || recent(saved(`moved-${family}.json`), 1)) return;
+  if (!quick && await updateCode(base, info.code)) {
+    widget.refreshAfterDate = new Date(Date.now() + 60000);
+    Script.setWidget(widget);
+  }
+  // Save the days around this one, so the arrows have them ready.
+  const names = day.near.map(id => id + SLOTS[family].key + ".png");
+  if (SLOTS[family].arrow) for (const name of ["prev", "next", "prev-off", "next-off"]) names.push(`${name}-${SLOTS[family].key}.png`);
+  await Promise.all(names.map(name => savePicture(base, name, info.pictures)));
 };
