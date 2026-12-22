@@ -12,7 +12,7 @@ const SLOTS = {
 // Widget sizes by iPhone screen height, from Apple's Human Interface Guidelines (874 measured on a Home Screen): [small, medium width, large height].
 const PHONES = { 874: [161, 345, 360], 932: [170, 364, 382], 926: [170, 364, 382], 896: [169, 360, 379], 736: [159, 348, 357], 852: [158, 338, 354], 844: [158, 338, 354], 812: [155, 329, 345], 780: [155, 329, 345], 667: [148, 321, 324], 568: [141, 292, 311] };
 const DAY = 86400000;
-const CODE = 5; // raise together with "code" in info.json, so phones fetch the new version by themselves
+const CODE = 6; // raise together with "code" in info.json, so phones fetch the new version by themselves
 
 const files = FileManager.local();
 const folder = files.joinPath(files.documentsDirectory(), "pixel-calendar");
@@ -142,7 +142,7 @@ function build(family, picture, arrows, day, base) {
     // On Small and Medium a tap beside the arrows goes back to today and stays on the Home Screen.
     body = widget.addStack();
     body.layoutVertically();
-    body.backgroundColor = new Color("#3A2C7A", 0.01); // almost clear, so the whole area can be tapped
+    body.backgroundImage = picture; // solid, so a tap anywhere lands on this stack and not on the widget behind it
     if (typeof body.setAction === "function") body.setAction("Back to today", { id: "today" });
   }
   if (slots.bottom) body.addSpacer();
