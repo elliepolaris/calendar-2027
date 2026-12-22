@@ -12,6 +12,7 @@ const SLOTS = {
 // Widget sizes by iPhone screen height, from Apple's Human Interface Guidelines (874 measured on a Home Screen): [small, medium width, large height].
 const PHONES = { 874: [161, 345, 360], 932: [170, 364, 382], 926: [170, 364, 382], 896: [169, 360, 379], 736: [159, 348, 357], 852: [158, 338, 354], 844: [158, 338, 354], 812: [155, 329, 345], 780: [155, 329, 345], 667: [148, 321, 324], 568: [141, 292, 311] };
 const DAY = 86400000;
+const CODE = 5; // raise together with "code" in info.json, so phones fetch the new version by themselves
 
 const files = FileManager.local();
 const folder = files.joinPath(files.documentsDirectory(), "pixel-calendar");
@@ -28,7 +29,7 @@ function widgetSize(family) {
 async function getInfo(base) {
   const path = saved("info.json");
   try {
-    const request = new Request(base + "info.json");
+    const request = new Request(`${base}info.json?t=${Date.now()}`);
     request.timeoutInterval = 8;
     const info = await request.loadJSON();
     if (info.first && info.last) { files.writeString(path, JSON.stringify(info)); return info; }
@@ -36,6 +37,22 @@ async function getInfo(base) {
     console.log("Offline: " + error);
   }
   return files.fileExists(path) ? JSON.parse(files.readString(path)) : null;
+}
+
+// Saves a newer version of this file for the next run. Returns true if there was one.
+async function updateCode(base, version) {
+  if (!(version > CODE)) return false;
+  try {
+    const request = new Request(`${base}widget.js?v=${version}`);
+    request.timeoutInterval = 10;
+    const text = await request.loadString();
+    if (request.response.statusCode !== 200 || !text.includes(`const CODE = ${version};`)) return false;
+    files.writeString(files.joinPath(files.documentsDirectory(), "pixel-calendar-code.js"), text);
+    return true;
+  } catch (error) {
+    console.log("No update: " + error);
+    return false;
+  }
 }
 
 async function getPicture(base, name, version) {
@@ -88,7 +105,7 @@ function addClock(row, width, height, font) {
   clock.minimumScaleFactor = 0.6;
 }
 
-const pageUrl = (base, id) => `${base}?d=${id}`;
+const pageUrl = (base, id) => `${base}?d=${id}&v=${CODE}`;
 
 // The drawn arrow itself is the button, so the iPhone's own grey button style never shows.
 function addArrow(row, name, size, image, day, base) {
@@ -148,7 +165,9 @@ module.exports.run = async base => {
   if (!config.runsInWidget) {
     // Opened in Scriptable itself, by a tap or by hand: go straight on to the page.
     const path = saved("info.json");
-    Safari.open(files.fileExists(path) ? pageUrl(base, pickDay(JSON.parse(files.readString(path)), "large").id) : base);
+    const id = files.fileExists(path) ? pickDay(JSON.parse(files.readString(path)), "large").id : "";
+    const buttons = typeof new ListWidget().addStack().setAction === "function" ? 1 : 0;
+    Safari.open(`${pageUrl(base, id)}&b=${buttons}`);
     return;
   }
   const family = SLOTS[config.widgetFamily] ? config.widgetFamily : "large";
@@ -160,5 +179,6 @@ module.exports.run = async base => {
     for (const name of ["prev", "next"]) arrows[name] = await getPicture(base, `${name}${day[name] ? "" : "-off"}-${SLOTS[family].key}.png`, info.pictures);
   }
   const widget = build(family, picture, arrows, day, base);
+  if (info && await updateCode(base, info.code)) widget.refreshAfterDate = new Date(Date.now() + 60000);
   Script.setWidget(widget);
 };
