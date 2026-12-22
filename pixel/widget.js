@@ -6,13 +6,13 @@
 // The row is measured from the right edge, so a wrong guess of the widget's size moves the parts very little.
 const SLOTS = {
   small: { key: "s", size: [170, 170], bottom: 11, row: [null, "clock", null], clock: [94, 32], font: 17 },
-  medium: { key: "m", size: [364, 170], top: 19, row: [null, "prev", 5, "next", 24], arrow: 36 },
+  medium: { key: "m", size: [364, 170], arrow: 36, prev: [263, 19], next: [304, 19], split: [242, 301.5, 62] },
   large: { key: "l", size: [364, 382], top: 12, row: [12, "prev", null, "clock", 18, "next", 12], arrow: 42, clock: [94, 34], font: 16 },
 };
 // Widget sizes by iPhone screen height, from Apple's Human Interface Guidelines (874 measured on a Home Screen): [small, medium width, large height].
 const PHONES = { 874: [161, 345, 360], 932: [170, 364, 382], 926: [170, 364, 382], 896: [169, 360, 379], 736: [159, 348, 357], 852: [158, 338, 354], 844: [158, 338, 354], 812: [155, 329, 345], 780: [155, 329, 345], 667: [148, 321, 324], 568: [141, 292, 311] };
 const DAY = 86400000;
-const CODE = 6; // raise together with "code" in info.json, so phones fetch the new version by themselves
+const CODE = 7; // raise together with "code" in info.json, so phones fetch the new version by themselves
 
 const files = FileManager.local();
 const folder = files.joinPath(files.documentsDirectory(), "pixel-calendar");
@@ -26,8 +26,14 @@ function widgetSize(family) {
   return { small: [small, small], medium: [wide, small], large: [wide, tall] }[family];
 }
 
-async function getInfo(base) {
+const recent = (path, minutes) => {
+  const age = files.fileExists(path) ? Date.now() - files.modificationDate(path).getTime() : -1;
+  return age >= 0 && age < minutes * 60000; // a date in the future (clock set back) does not count
+};
+
+async function getInfo(base, quick) {
   const path = saved("info.json");
+  if (quick && files.fileExists(path)) return JSON.parse(files.readString(path));
   try {
     const request = new Request(`${base}info.json?t=${Date.now()}`);
     request.timeoutInterval = 8;
@@ -41,13 +47,17 @@ async function getInfo(base) {
 
 // Saves a newer version of this file for the next run. Returns true if there was one.
 async function updateCode(base, version) {
-  if (!(version > CODE)) return false;
+  const path = files.joinPath(files.documentsDirectory(), "pixel-calendar-code.js");
+  if (!(version > CODE)) {
+    if (files.fileExists(path)) files.writeString(path, files.readString(path)); // marks it as checked, so loader.js does not download it during a tap
+    return false;
+  }
   try {
     const request = new Request(`${base}widget.js?v=${version}`);
     request.timeoutInterval = 10;
     const text = await request.loadString();
     if (request.response.statusCode !== 200 || !text.includes(`const CODE = ${version};`)) return false;
-    files.writeString(files.joinPath(files.documentsDirectory(), "pixel-calendar-code.js"), text);
+    files.writeString(path, text);
     return true;
   } catch (error) {
     console.log("No update: " + error);
@@ -55,20 +65,25 @@ async function updateCode(base, version) {
   }
 }
 
-async function getPicture(base, name, version) {
+// Downloads a picture unless the phone already has it. Returns its path, or null.
+async function savePicture(base, name, version) {
   const path = saved(`${version}-${name}`);
-  if (files.fileExists(path)) return files.readImage(path);
+  if (files.fileExists(path)) return path;
   try {
     const request = new Request(`${base}w/${name}?v=${version}`);
     request.timeoutInterval = 10;
-    const image = await request.loadImage();
+    const data = await request.load();
     if (request.response.statusCode !== 200) return null;
-    files.writeImage(path, image);
-    return image;
+    files.write(path, data);
+    return path;
   } catch (error) {
     console.log("No picture: " + error);
     return null;
   }
+}
+async function getPicture(base, name, version) {
+  const path = await savePicture(base, name, version);
+  return path && files.readImage(path);
 }
 
 // The day to show: today, moved by the arrows. A move lasts until midnight.
@@ -88,7 +103,9 @@ function pickDay(info, family, action) {
     const date = new Date(n * DAY);
     return sample ? "s" + (n + 1) : two(date.getUTCMonth() + 1) + two(date.getUTCDate());
   };
-  return { id: idOf(day), prev: day > min ? idOf(day - 1) : null, next: day < max ? idOf(day + 1) : null };
+  const near = [];
+  for (let n = Math.max(min, day - 7); n <= Math.min(max, day + 7); n++) near.push(idOf(n));
+  return { id: idOf(day), near, prev: day > min ? idOf(day - 1) : null, next: day < max ? idOf(day + 1) : null };
 }
 
 function addClock(row, width, height, font) {
@@ -111,10 +128,37 @@ const pageUrl = (base, id) => `${base}?d=${id}&v=${CODE}`;
 function addArrow(row, name, size, image, day, base) {
   const box = row.addStack();
   box.size = new Size(size, size);
-  if (image) box.addImage(image).imageSize = new Size(size, size);
+  if (image) box.backgroundImage = image; // as a background, the way the Small widget's working tap area is made
+  box.addSpacer();
   if (!day[name]) return;
   if (typeof box.setAction === "function") box.setAction(name === "prev" ? "Previous day" : "Next day", { id: name });
   else box.url = pageUrl(base, day[name]); // older Scriptable: opens that day's page instead
+}
+
+// Medium is four solid tiles that cover the whole widget, each its own button: the two arrows, and "back to today" around them.
+// An action around the arrows does not work: on the phone it is ignored when there are other actions inside it.
+function addTiles(widget, picture, arrows, day, slots, scale, width, height) {
+  const [pw, ph] = slots.size, dx = (width - pw * scale) / 2, dy = (height - ph * scale) / 2;
+  const [x1, x2] = slots.split.slice(0, 2).map(x => Math.round(x * scale + dx)), y1 = Math.round(slots.split[2] * scale + dy);
+  const addTile = (row, x, y, w, h, arrow) => {
+    const pen = new DrawContext();
+    pen.size = new Size(w, h);
+    pen.opaque = true;
+    pen.respectScreenScale = true;
+    pen.drawImageInRect(picture, new Rect(dx - x, dy - y, pw * scale, ph * scale));
+    if (arrow && arrows[arrow]) pen.drawImageInRect(arrows[arrow], new Rect(slots[arrow][0] * scale + dx - x, slots[arrow][1] * scale + dy - y, slots.arrow * scale, slots.arrow * scale));
+    const tile = row.addStack();
+    tile.size = new Size(w, h);
+    tile.backgroundImage = pen.getImage();
+    tile.addSpacer();
+    const action = arrow && day[arrow] ? arrow : "today";
+    if (typeof tile.setAction === "function") tile.setAction({ prev: "Previous day", next: "Next day", today: "Back to today" }[action], { id: action });
+  };
+  const top = widget.addStack();
+  addTile(top, 0, 0, x1, y1);
+  addTile(top, x1, 0, x2 - x1, y1, "prev");
+  addTile(top, x2, 0, width - x2, y1, "next");
+  addTile(widget, 0, y1, width, height - y1);
 }
 
 function build(family, picture, arrows, day, base) {
@@ -137,9 +181,13 @@ function build(family, picture, arrows, day, base) {
   // The picture fills the widget, so it can be cut off a little at the edges.
   const [pw, ph] = slots.size, scale = Math.max(width / pw, height / ph);
   const cut = (height - ph * scale) / 2;
+  if (family === "medium") {
+    addTiles(widget, picture, arrows, day, slots, scale, width, height);
+    return widget;
+  }
   let body = widget;
-  if (family !== "large") {
-    // On Small and Medium a tap beside the arrows goes back to today and stays on the Home Screen.
+  if (family === "small") {
+    // A tap on Small stays on the Home Screen.
     body = widget.addStack();
     body.layoutVertically();
     body.backgroundImage = picture; // solid, so a tap anywhere lands on this stack and not on the widget behind it
@@ -171,14 +219,25 @@ module.exports.run = async base => {
     return;
   }
   const family = SLOTS[config.widgetFamily] ? config.widgetFamily : "large";
-  const info = await getInfo(base);
-  const day = info ? pickDay(info, family, args.widgetAction?.id) : { id: "s1" };
+  // An arrow tap, and the redraw right after it, use only what is saved on the phone, so nothing waits for the internet.
+  const action = args.widgetAction?.id;
+  const quick = Boolean(action) || recent(saved(`moved-${family}.json`), 1) || recent(saved("info.json"), 5);
+  const info = await getInfo(base, quick);
+  const day = info ? pickDay(info, family, action) : { id: "s1" };
   const picture = info && await getPicture(base, day.id + SLOTS[family].key + ".png", info.pictures);
   const arrows = {};
   if (picture && SLOTS[family].arrow) {
     for (const name of ["prev", "next"]) arrows[name] = await getPicture(base, `${name}${day[name] ? "" : "-off"}-${SLOTS[family].key}.png`, info.pictures);
   }
   const widget = build(family, picture, arrows, day, base);
-  if (info && await updateCode(base, info.code)) widget.refreshAfterDate = new Date(Date.now() + 60000);
   Script.setWidget(widget);
+  if (!info || action || recent(saved(`moved-${family}.json`), 1)) return;
+  if (!quick && await updateCode(base, info.code)) {
+    widget.refreshAfterDate = new Date(Date.now() + 60000);
+    Script.setWidget(widget);
+  }
+  // Save the days around this one, so the arrows have them ready.
+  const names = day.near.map(id => id + SLOTS[family].key + ".png");
+  if (SLOTS[family].arrow) for (const name of ["prev", "next", "prev-off", "next-off"]) names.push(`${name}-${SLOTS[family].key}.png`);
+  await Promise.all(names.map(name => savePicture(base, name, info.pictures)));
 };
