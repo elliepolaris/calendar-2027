@@ -9,8 +9,8 @@ const SLOTS = {
   medium: { key: "m", size: [364, 170], top: 19, row: [null, "prev", 5, "next", 24], arrow: 36 },
   large: { key: "l", size: [364, 382], top: 12, row: [12, "prev", null, "clock", 18, "next", 12], arrow: 42, clock: [94, 34], font: 16 },
 };
-// Widget sizes by iPhone screen height, from Apple's Human Interface Guidelines (874 measured on a phone): [small, medium width, large height].
-const PHONES = { 874: [155, 332, 348], 932: [170, 364, 382], 926: [170, 364, 382], 896: [169, 360, 379], 736: [159, 348, 357], 852: [158, 338, 354], 844: [158, 338, 354], 812: [155, 329, 345], 780: [155, 329, 345], 667: [148, 321, 324], 568: [141, 292, 311] };
+// Widget sizes by iPhone screen height, from Apple's Human Interface Guidelines (874 measured on a Home Screen): [small, medium width, large height].
+const PHONES = { 874: [161, 345, 360], 932: [170, 364, 382], 926: [170, 364, 382], 896: [169, 360, 379], 736: [159, 348, 357], 852: [158, 338, 354], 844: [158, 338, 354], 812: [155, 329, 345], 780: [155, 329, 345], 667: [148, 321, 324], 568: [141, 292, 311] };
 const DAY = 86400000;
 
 const files = FileManager.local();
