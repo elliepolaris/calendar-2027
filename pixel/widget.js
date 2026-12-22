@@ -63,8 +63,8 @@ function pickDay(info, family, action) {
   const path = saved(`moved-${family}.json`);
   const moved = files.fileExists(path) ? JSON.parse(files.readString(path)) : {};
   let day = clamp(moved.today === today ? moved.day : sample ? 0 : today);
-  if (action === "prev" || action === "next") {
-    day = clamp(day + (action === "next" ? 1 : -1));
+  if (action) {
+    day = action === "today" ? clamp(sample ? 0 : today) : clamp(day + (action === "next" ? 1 : -1));
     files.writeString(path, JSON.stringify({ today, day }));
   }
   const idOf = n => {
@@ -88,6 +88,8 @@ function addClock(row, width, height, font) {
   clock.minimumScaleFactor = 0.6;
 }
 
+const pageUrl = (base, id) => `${base}?d=${id}`;
+
 // The drawn arrow itself is the button, so the iPhone's own grey button style never shows.
 function addArrow(row, name, size, image, day, base) {
   const box = row.addStack();
@@ -95,14 +97,15 @@ function addArrow(row, name, size, image, day, base) {
   if (image) box.addImage(image).imageSize = new Size(size, size);
   if (!day[name]) return;
   if (typeof box.setAction === "function") box.setAction(name === "prev" ? "Previous day" : "Next day", { id: name });
-  else box.url = `${base}?d=${day[name]}`; // older Scriptable: opens that day's page instead
+  else box.url = pageUrl(base, day[name]); // older Scriptable: opens that day's page instead
 }
 
 function build(family, picture, arrows, day, base) {
   const widget = new ListWidget(), slots = SLOTS[family], [width, height] = widgetSize(family);
   widget.setPadding(0, 0, 0, 0);
   widget.backgroundColor = new Color("#3A2C7A");
-  widget.url = `${base}?d=${day.id}`;
+  // Only Large opens the page. iOS always starts Scriptable first, which then passes the link on to Safari.
+  if (family === "large") widget.url = pageUrl(base, day.id);
   const midnight = new Date();
   midnight.setHours(24, 0, 1, 0);
   widget.refreshAfterDate = new Date(Math.min(midnight.getTime(), Date.now() + 30 * 60000));
@@ -117,9 +120,17 @@ function build(family, picture, arrows, day, base) {
   // The picture fills the widget, so it can be cut off a little at the edges.
   const [pw, ph] = slots.size, scale = Math.max(width / pw, height / ph);
   const cut = (height - ph * scale) / 2;
-  if (slots.bottom) widget.addSpacer();
-  else widget.addSpacer(slots.top * scale + cut);
-  const row = widget.addStack();
+  let body = widget;
+  if (family !== "large") {
+    // On Small and Medium a tap beside the arrows goes back to today and stays on the Home Screen.
+    body = widget.addStack();
+    body.layoutVertically();
+    body.backgroundColor = new Color("#3A2C7A", 0.01); // almost clear, so the whole area can be tapped
+    if (typeof body.setAction === "function") body.setAction("Back to today", { id: "today" });
+  }
+  if (slots.bottom) body.addSpacer();
+  else body.addSpacer(slots.top * scale + cut);
+  const row = body.addStack();
   row.centerAlignContent();
   for (const part of slots.row) {
     if (part === null) row.addSpacer();
@@ -127,13 +138,19 @@ function build(family, picture, arrows, day, base) {
     else if (part === "clock") addClock(row, slots.clock[0] * scale, slots.clock[1] * scale, slots.font * scale);
     else addArrow(row, part, slots.arrow * scale, arrows[part], day, base);
   }
-  if (slots.bottom) widget.addSpacer(slots.bottom * scale + cut);
-  else widget.addSpacer();
+  if (slots.bottom) body.addSpacer(slots.bottom * scale + cut);
+  else body.addSpacer();
   return widget;
 }
 
 module.exports.run = async base => {
   if (!files.fileExists(folder)) files.createDirectory(folder, true);
+  if (!config.runsInWidget) {
+    // Opened in Scriptable itself, by a tap or by hand: go straight on to the page.
+    const path = saved("info.json");
+    Safari.open(files.fileExists(path) ? pageUrl(base, pickDay(JSON.parse(files.readString(path)), "large").id) : base);
+    return;
+  }
   const family = SLOTS[config.widgetFamily] ? config.widgetFamily : "large";
   const info = await getInfo(base);
   const day = info ? pickDay(info, family, args.widgetAction?.id) : { id: "s1" };
@@ -143,6 +160,5 @@ module.exports.run = async base => {
     for (const name of ["prev", "next"]) arrows[name] = await getPicture(base, `${name}${day[name] ? "" : "-off"}-${SLOTS[family].key}.png`, info.pictures);
   }
   const widget = build(family, picture, arrows, day, base);
-  if (config.runsInWidget) Script.setWidget(widget);
-  else await widget.presentLarge();
+  Script.setWidget(widget);
 };
