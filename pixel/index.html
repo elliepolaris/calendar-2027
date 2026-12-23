@@ -729,7 +729,7 @@ function closedCard(day) {
   li.className = 'card closed'; pic.className = 'pic';
   pic.innerHTML = '<svg viewBox="0 0 7 7" shape-rendering="crispEdges" aria-hidden="true"><path d="M2 0h3v1h-3zM1 1h1v1h-1zM5 1h1v2h-1zM4 3h1v1h-1zM3 4h1v1h-1zM3 6h1v1h-1z"/></svg>';
   add(add(box, 'top', ''), '', day.date);
-  if (day.label && (day.kind || day.label !== day.tag.toUpperCase())) add(box, 'off ' + (day.kind ?? ''), day.label);
+  if (day.label) add(box, 'off ' + (day.kind ?? ''), day.label);
   add(box, 'head', 'Opens on this day');
   li.append(pic, box); return li;
 }
@@ -741,7 +741,7 @@ function card(day) {
   img.style.left = `calc(50% - ${day.mid[0] * 3}px)`; img.style.top = `calc(50% - ${day.mid[1] * 3}px)`;
   const pic = document.createElement('span'); pic.className = 'pic'; pic.append(img);
   const top = add(box, 'top', ''); add(top, '', day.date); add(top, 'tag' + (day.tag === 'Quote' ? ' quote' : ''), day.tag);
-  if (day.label) add(box, 'off ' + (day.kind ?? ''), day.label);
+  if (day.label && (day.kind || day.label !== day.tag.toUpperCase())) add(box, 'off ' + (day.kind ?? ''), day.label);
   add(box, 'head', day.headline); add(box, 'body', day.body);
   li.className = 'card'; li.append(pic, box, b); return li;
 }
