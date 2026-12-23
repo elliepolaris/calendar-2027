@@ -12,7 +12,7 @@ const SLOTS = {
 // Widget sizes by iPhone screen height, from Apple's Human Interface Guidelines (844 and 874 measured on a Home Screen): [small, medium width, large height].
 const PHONES = { 874: [161, 345, 360], 932: [170, 364, 382], 926: [170, 364, 382], 896: [169, 360, 379], 736: [159, 348, 357], 852: [158, 338, 354], 844: [162, 342, 358], 812: [155, 329, 345], 780: [155, 329, 345], 667: [148, 321, 324], 568: [141, 292, 311] };
 const DAY = 86400000;
-const CODE = 8; // raise together with "code" in info.json, so phones fetch the new version by themselves
+const CODE = 9; // raise together with "code" in info.json, so phones fetch the new version by themselves
 
 const files = FileManager.local();
 const folder = files.joinPath(files.documentsDirectory(), "pixel-calendar");
@@ -86,11 +86,11 @@ async function getPicture(base, name, version) {
   return path && files.readImage(path);
 }
 
-// The day to show: today, moved by the arrows. A move lasts until midnight.
+// The day to show: today, moved by the arrows. A move lasts until midnight. Days after today stay closed.
 function pickDay(info, family, action) {
   const now = new Date(), today = dayNumber(`${now.getFullYear()}-${two(now.getMonth() + 1)}-${two(now.getDate())}`);
   const first = dayNumber(info.first), sample = today < first;
-  const min = sample ? 0 : first, max = sample ? info.samples - 1 : dayNumber(info.last);
+  const last = dayNumber(info.last), min = sample ? 0 : first, max = sample ? info.samples - 1 : Math.min(today, last);
   const clamp = n => Math.min(max, Math.max(min, n));
   const path = saved(`moved-${family}.json`);
   const moved = files.fileExists(path) ? JSON.parse(files.readString(path)) : {};
@@ -105,6 +105,7 @@ function pickDay(info, family, action) {
   };
   const near = [];
   for (let n = Math.max(min, day - 7); n <= Math.min(max, day + 7); n++) near.push(idOf(n));
+  if (!sample && today < last) near.push(idOf(today + 1)); // saved for midnight, in case there is no internet then; never shown early
   return { id: idOf(day), near, prev: day > min ? idOf(day - 1) : null, next: day < max ? idOf(day + 1) : null };
 }
 
