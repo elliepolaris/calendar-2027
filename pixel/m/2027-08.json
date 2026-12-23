@@ -1,0 +1,1245 @@
+[
+ {
+  "id": "0801",
+  "date": "SUN 1 AUG",
+  "tag": "Games",
+  "headline": "The cheat code nobody deleted",
+  "body": "Gradius was too hard for the man converting it, so he added the Konami Code. Then it got left in.",
+  "pet": {
+   "move": "hop",
+   "trick": "zap",
+   "say": "+30 lives!",
+   "cut": [
+    7,
+    3,
+    15,
+    6
+   ],
+   "dup": [
+    7,
+    3
+   ],
+   "cols": [
+    1,
+    14
+   ],
+   "mouth": 40,
+   "mx": 0,
+   "tall": 15,
+   "sea": 0,
+   "shade": 1
+  },
+  "mid": [
+   18.5,
+   31.5
+  ],
+  "art": [
+   "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAgCAIAAADbtmxLAAABaUlEQVR42mPUVg64MqGLgYFBp6DMWDXCcJ4FAwPDHNsCBgYGuDgDA0PK4Qk0Eo+feu7s7RVwcSaGgQZnb69A5jJqKwcg841VI9BU0BRgWjeQIYTV80yYAWisGjGArmTCdDWcpGnY4LKCCVcSG6hwYhqQpIM1f0EACz+nFprQnSeXVGT0IDrvPLlEO5dhWj0AIQTxKsTb5ESZiowe3AgqugaNPTAhhOYC0kIITTUVA2mw5DIigwefgwYqkJiI9BPZbiI1WzBG2a+7+GQRmqi+TBwDAwML5y9MDX++s5HkIDyGYLWXBcLy12mAi2680kCt8CfoJUx78SVqrIGB1Y6hkcvIi3EWMqIJYhN+o3EFJAvnL2SNmPZCHbTVJhQu5H1kNS3CBmsIYdrLhMzHdAqeYKBWYkKzl4k+SYf4IoMFa+ihmUJkgiAPoNnLWOV/gWEwAWiUiU4XQBYdQC6jlU7VYAyhUQeNOohsAABovKhl8ZZFIQAAAABJRU5ErkJggg==",
+   "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEQAAAARCAYAAABkUAr2AAABt0lEQVR42mNgGAWjgCLQ17bj/3BxBzFmMI2kQCUGsCBztJUDsDocm/jVuxsYaeUoariDXDMYYYr8dRrgCvzT9XE6duPMiwj2lQYMB2GzMDk5g2Hu3BkMhDxDDXdQagajtnLA/3mT16MoNPOE0Ke2E47NpNxAhqt3NzBS6hBquIOBgYGBUjMYT277/x9ZANnAjTMvMvin68NpGBBfuYzhZXgUAy595DgEWT+57sBnJrFmwAMEFsLYQhkZHDN4yGB1QZ7BzGonw6lj7lRzCHpMU+IOSszAm0Jwgda7zxmqlSVp4hlquIMSM1ACBF9+xJVHaeEZagNsbsLlTiZiCytiAcySpNxADL3IYsQEBrJ6ZJoUN8E8DtMHwzAxdMC4sOXNfw0jYURh+PICAwMDA8Oip7IYiuOkH0MKSnEDuNiNc28ZkPVjS1HoDsAWM+jmkOMOBgYGvGbY397JcFDVHa8ZjCe3/f+P7hh8MYDuGWIcQmygUuoOapjBgqtdgScJwtsLyJYjs0+JG+B0SBcR5RAl7qDYDG3lgP8LW978X9jy5j+u5i625i+ynuFkBlyQWAOQDULWM1zMAAAcEOXw57/sbgAAAABJRU5ErkJggg==",
+   "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACUAAABACAIAAAASxSm9AAACjklEQVR42mPUVg64MqGLgYFBp6DMWDXCcJ4FAwPDHNsCBgYGuDgDA0PK4QnkiRurRizMNoKLMzHQEhirRpy9vQJZhFFbOQC/Curax0RPz2Gx7+ztFcaqEbRzBBOmo+AkJT7DZQIW/yFbTHP/USXa0JxOwD6aepGJnp4jbB+emMdjGZ6wYaK6z/D7j4WfUwtT9M6TSyoyeshm3XlyiSTrsRpLNf8hOw7iXJLTC5oeNBOpnz4xLcBqpYqMHklOIdZ/1PIlExWjjWDkEbCPFl5koqfnyLQPTxoh6Hsql5+U+o/UYoWu9QMxjmNREDbBr+LPdwYWzl9oggZ2AhcOfUATJGgUUf7DtIwSwEJQxZ/vbCycv9DqFwO7DDQRIqtJxij7dfhVXHyyyF+nAcL2T9fHVLBx5kUo40qDvkwcYfsuPlmEJgrXdvHJonmT18PFzTwZGBgYTm3HaVxSbiCyXkxjofHnr9MAR8gq4JYl5QZCbDq1HeohuLcYGBjEVy5DU4/LWKLyA8QyCAkPVXjYHjN4+DI8ysxqJ9XyH8TVaG6HA6sL8q13n5865k5C+tx4pYEYKyFeRAvkeZPXVytLYtWFaSzUvq02oXAh7yOrCea8pNxAXN5FBpjGsqDxkVUwMDDcOPdWw0gYmjhfXrhSU7/oqeyNc2/LEudAyDjpxwwvL5wSN4CrZ+H89ec7Gy5jWfCXKRpGwnArT4kbwJMMHHRhi1c0K7GXL2g+wxqGWAsReNhCXLb3CIqL0YxlrPK/gMeOjVcayhLnMDAwdM1PQcuaZChD2Cc6XeB1JqK8R+ZC0hiyKVgVw5XhMYqBgYHRSqeKgY6AiYG+YNS+UftG7Ru1b9S+UftG7Ru1b9S+kW0fANdbLS0ZhnbaAAAAAElFTkSuQmCC"
+  ]
+ },
+ {
+  "id": "0802",
+  "date": "MON 2 AUG",
+  "tag": "Space",
+  "headline": "Moon 1, Sun 0",
+  "body": "Today it hides the Sun for over six minutes in Egypt. No eclipse on land beats it until 2114.",
+  "pet": {
+   "move": "hop",
+   "trick": "spin",
+   "say": "Lights out!",
+   "cut": [
+    2,
+    6,
+    3,
+    4
+   ],
+   "dup": [
+    2,
+    6
+   ],
+   "cols": [
+    2,
+    14
+   ],
+   "mouth": 40,
+   "mx": 0,
+   "tall": 16,
+   "sea": 0,
+   "shade": 0
+  },
+  "mid": [
+   18.5,
+   32.0
+  ],
+  "art": [
+   "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAgCAIAAADbtmxLAAAAw0lEQVR42mM8ue0/w2ACTAyDDIw6aNRBlAIWs7+3R0NoaEXZwFgrdhLKeGU+CEII7ho09mCNMgUeetv5DZWL6oDRXDYYHcTljJ3NwMDAwMD4//KzRRvZkIXi/H8NYAgxLmx5g1VioJyFu2AU5qW13Yvm/UQPhSR2lpunn2BXnqRMZ9dABFnUTWVG6zIGBgYGXDEzYA7CFTODry5TEzyHJnTrvRGtbT2x/riaII5y6PjUXaN12ZByEKOVTtVoCI06iBIAAPyXKnLSvkcbAAAAAElFTkSuQmCC",
+   "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEQAAAARCAYAAABkUAr2AAACKklEQVR42u1WvUoDQRCelWuDaWxsI0jIBQtB0HsASyN2IlikyTMkWPoOaVJ5phNTau8REggIngQhgpVNmogPMBZ7e9nb39xPEMSBcHuzu1++mf125gD+LWHENFmrNJCNX98H8Vr8/EayXSLieF1WBI9VMRwTQDhpxe/uPiADItsl0j55RjZeZzBF8EiD4az7ZItI6q9brdJAXDwgItJn9GOnjZ/fyJ+0FUfYz6x98owsKevikRZDr5DNY4CvRzp+mycLD3eiVqlzOOGkFatk5fufk0daDKIMpH+mxXbP7xK1wHhdZvcSkVT7c/LIgqFWyO6W7BMyuxKRsS/Nhf0zcM+XtcRoOXlkwSC6jmAzU0BiMRWJ2E63CB5ZMSSFhLN7K4C7c2pts+5+16oiU1Ly8siK4SgzGknda04heLkGr96BoFelcwcX1oDyBMPz8Oqd2M948O86HiJG0KsmYgEAGo8ilo1EICqZqwLWFCopqWM/JuDVO7HPJmvGI+hVlwfBEsH5TAWTx/CaU7pn7Mf7veYUYOyrMRLfC4LVKg3Jh6MbxNGN9F2R6PnRmiO3jYhIn5GPzWv35+Bhwvi4vLViODYph5OW7FNkVSqkkRyDF4qpukamjpOVR14MouvVi+kMytUdq491DD4hYkGlH2RdJZHE/pw8dElKg+GIvXoxGEK5cQhljY+N+V4uquPpao+u4Yz3LQZD+p9v81glRfAoAoOk7dm6Hv5XMH4AIhjcRWvIAL0AAAAASUVORK5CYII=",
+   "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACUAAABACAIAAAASxSm9AAAB0UlEQVR42mM8ue0/Ax0BEwN9wah9o/aN2ocALGZ/b4+G56h9o/aN2keT8oVBgWc0PKkZnrQA3/ZCGVzOtPcf3DI0Ntn+0wnIgjCubJgGFRLmZXj7Gcr4RtXw1AnIunI2A8o2zoJa+fZzdc0rBgaG1pZBll4Y/19+RrLn+N0ZPu6EeXHGlQ3TUMLz8QYUPahJhoVBmJc0F8Itu/kaEXlwkoGBQTYAYaVsAIb/nn1eNO8nslBcEjt2z9nGXlkWjEU8au2Vw4uJzX9oljEwMEBEsNuqLorChXuR6vldxzYWEls4vY7hRUyfxCWxs9w8/QS7DUnKaAJX7qzH6RqVQIKWQQRZ1E1liPQcAwMDw6klDAwM1snXj15utdatPjpXk4GBgcEsBpcXyQ9PeB7HLrssWCdqLUrM4gg2FmI8h7DMLIaBgeHoZQYdlUC04L2yLBjZi7iCjYTyDDmSrpzNQOFiyyfYy5fjU3ehCd16bwTPD5h57sP1OwKaKri48LyINb1g95+a4DkGBoYT69Hz3IcNxwUCLAUwuBAGPC+eWH+cgYFBTZBo/6GBlL5pxIf5nKIsksOTtvWDlU7VaPts1L5R+0btG7Vv1L5R+0btG7Vv5NoHAAmsp8dO1pDzAAAAAElFTkSuQmCC"
+  ]
+ },
+ {
+  "id": "0803",
+  "date": "TUE 3 AUG",
+  "tag": "Harry Potter",
+  "headline": "Voldemort's middle name is Elvis",
+  "body": "Only in French. Tom Elvis Jedusor was the way to make the Harry Potter anagram work. Uh-huh.",
+  "pet": {
+   "move": "float",
+   "trick": "poof",
+   "say": "Uh-huh. Boo.",
+   "cut": [
+    13,
+    3,
+    4,
+    5
+   ],
+   "dup": [
+    13,
+    3
+   ],
+   "cols": [
+    2,
+    8
+   ],
+   "mouth": 56,
+   "mx": 0,
+   "tall": 17,
+   "sea": 0,
+   "shade": 0
+  },
+  "mid": [
+   18.5,
+   32.5
+  ],
+  "art": [
+   "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAgCAIAAADbtmxLAAAA/0lEQVR42mOMsl/HMJgAE8MgA6MOGnUQpYBFQUCJSKWtG/SrAy4OohAi1TWtG/TJcBBjlf+FQZ2GyPMWDR1Eh1SCP3IJRFmawFUGBoZZH7Tp5jjGk9v+45ITX7kMzn4ZHkXXKBNfuQzZejTXYHJpG0K4QqKwrBrO7u9qpVMIDVRI4CypX4ZHDUhIkFlSH21PONqeQNcQMvt7G2IxAwODdeUCCBcT4BInFUT3XFlaooNHhAW/fuvKBXSOMsb/m28RYytVIi665wqEAQ8STJER3ECDBwacjSkyGEOIUX7ZCjQh6bZLNEpDcKDw+RwJDhpt5KMWjFgjaDSERh00hB0EAFYgXQcCuuArAAAAAElFTkSuQmCC",
+   "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEQAAAARCAYAAABkUAr2AAAB50lEQVR42t2XP0vDQBjGn5R8gQYcOidbQmkX3Uw3wamZOyi4ZHDQT+IiIl1catd2KnR0jMtJaLcWnCuYj3AO9Y7L9S6NySnYB0K49+799XmP+5NaEOS7fQoAThij2W0DADKS8v7Pl0cAwHI9tfCLMuGjKsMSAWLyoNfC/d1cC9OZqVuMCR91GI1kRqkIyEjKASw5IymHsWJZ4Soj7s0Dmt02Br0Wz2X5Thgr8034MMFonJxbfHYykuL69owDRBWBTBgx4cMEoyEPVgHYMheXmigTRkz4MMGwVUGWxLRYTRB4EZwwrmXECePSxZjwUYVhqwCL1WRnIIudXs3/pBgTPqowbHbi+wAVB5f5Md1NUbUYEz7qMmyV4cCLIANZTCeTk1omX16BRYzAi3aYunpsdl2WLWI0HgIAOsdHCLyIygXVmVTZRxFD50PFYNtVtYVH42Ge4bt9mtMT2T50e5WKb7GPJBvex4yI8t0+1cVIstmbX8VHEYNSSt8vnpV9OS8iZAdYIrbPSJViTPhQjVdJzrGX66kVeBEtsxcB4O31I7d0l+upJX5LyPuVLU0eu+wox5nw8d2mZa9kHSO3h/eJJBuq+5g6BEZDB2SzJs/iT/RvGcmM5g42+aDTtVneoTGUf9/Ltg+N8QXYlajSq2pyQQAAAABJRU5ErkJggg==",
+   "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACUAAABACAIAAAASxSm9AAACH0lEQVR42u2XP0gjQRTGn8FGEPwDEsSDBNlKFo2FFgrG7jisFsTIBiRoY6GgIIKClaAgggdayBVHCl0SBVMIiqWghQFNWFYLTWshglEiWIkWT5+TTZwZPA3CzatmXob3m++9L+xumRncghKGB0obiqd4ivcW5f7qRtVPxVM8xfuKKDvaefpe+tp/lZaX3JUqJHmtT5uf5LU8X9q9Is8jyWsOjhoAUBscrmltBoBsysb8zf4qAPxdTvBbTWUF/vTGLQDoOdgkUri7fmVpr5DKR0rNzxu3rkImwbIpG2FIyqZspKJubIAszxu3UIpLGSWzKXtk/CfCKD6A9LBFWeRVyDSPT83jU8q4YDg5aqmsXwpl+Xrb3juNDAwnk9A1ozY4nGeNxwsBz9fb1jkVpf3hfIQDczJ5psBt19Dex/8PrkC8PjZJ1Xm3+b0gy8O6rFBXIEzXDBaMWzbCi876hM7JCPR1TkXvHs74ytasPwAQaK/TNaPlx4DgefS0fc6RlQeLpgEAIgFdM9AsTiZByXTympAkKLzo4IIy5ZJzfqnOOPNlGwm4fv2n50NVRZOuGYVzYqunk9eIpH6iLBLHrsX6qiqasLH8Y8LJvX6v5E5guplNNczZwsbStEioy5ZFM8X1XebjN6pDfbfxypkzhN3P9pNfaA0A/twJnhT402fFJC1TORO7n+3nr8XvZx36tHrfVTzFUzzFUzzFUzzF+395z91h+sEk+2QsAAAAAElFTkSuQmCC"
+  ]
+ },
+ {
+  "id": "0804",
+  "date": "WED 4 AUG",
+  "tag": "Sci-fi",
+  "headline": "Godzilla's roar is a glove",
+  "body": "For the 1954 film, a leather glove coated in resin was dragged along the strings of a double bass.",
+  "pet": {
+   "move": "hop",
+   "trick": "sneeze",
+   "say": "Is it gone?",
+   "cut": [
+    5,
+    4,
+    3,
+    1
+   ],
+   "dup": [
+    5,
+    4
+   ],
+   "cols": [
+    1,
+    15
+   ],
+   "mouth": 56,
+   "mx": 0,
+   "tall": 17,
+   "sea": 0,
+   "shade": 0
+  },
+  "mid": [
+   18.5,
+   32.5
+  ],
+  "art": [
+   "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAgCAIAAADbtmxLAAAApUlEQVR42mP0m/yMYTABJoZBBkYdNOogSgHjysv/R0NoEDsoTPjLIHIQxDVobhpIB616ywMn4YAFxck6MKVX6OomlFx2ctt/BgYGM08sqk9tH81l8CgbkMCARwuy7SwDEgxoKQTChThrsEYZnQGeFMJi9vf2aNUx6qDh1UD7/x+1gbYFNY37qGLRREs1GA4ajbJBX7nSrekzZHOZlU7VaAgNKQcBAB6bLe7RBxu1AAAAAElFTkSuQmCC",
+   "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEQAAAARCAYAAABkUAr2AAAB/UlEQVR42t2XP0vDQBjGnysdu+hSOp9b0oLgbHVwTl0s+Ac3KaVIPoBQBD9AEQniqhXczCfQ4qQIhYpjwa3UwS4dhTjoxUtySS7J0UJfCAlvmx/P+7y5exMgIjRacz4Ou45Gaw7mGCp0yDJycaBJc2vuxajQkYmh0Zqj0ZrTf/50D5ZLw2L3z0NHUgYRAahpiR3uD/DVu8T78J7ICAGAm9srN7e/ewQA0vdn1ZGGEbpk7IMBAGBvo+Q5y3aFmhaoaaH98u0e1LSwXG0gSYez6EjDCDXEuK4AALqPI8+Zxd2b48yiGBU6kjByaTeoHX02xajQkYSRZ8LqZUKi1hwALK1WADSgAQ4hhKgQUvcZlFVHVkbgCbFbJQw7TQw7TU9elOM7zK5lhLB9JMpUuyW/vMKeNMbw6xblGCMPAPXyvzDjYpS6w7wQfWUbAMCbw0QsVxuBjop0sP/HMXgdIgY1rYAB/hxj5APFFMbASRvGtOgKYBPDLowBAHrvb2ZzHVZuakodYsavAeevDzhe2/T8pp+dehgBQ5gA4SY5LWLSH8SPOQXFqNDhZzAzohjCKcOPSWpagfEpIySsIGNaxPrTWIqTVYdo5McxhIb4x6R/fCaNqE02KlToSMrI+V+1o16oeFdFb5uLwCAswe/assF/CywKg0Q5HRf+D6NFYPwAsH/R1u74vjcAAAAASUVORK5CYII=",
+   "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACUAAABACAIAAAASxSm9AAABt0lEQVR42mP0m/yMgY6AiYG+YNS+UftG7UMAxpWX/4+G56h9o/aN2kcLwKLweDQ8h4x9ZgZf6GcfxDI0K8mxLyk3UHzlsqTcQPzKTl3ggZPY7TPzhCKC4H2WKzEuQ7OMgYGB8eS2/xCbsKjejsVnDAwMS5bNgnBjotIYGBjmTV5PQv1OvH1JuYHKBdPQPXr+0ruDM4i3kgWXV3CBjbGX/BfrRTtILj3wPNpBcsr5SzjTiycWd7OY/b1NUmLxX6zHwMCw9MBzOMnAwGD29/YqBdWwBzCjfFSxWLzlNjXzQ5gOcfH3f/Mt/CogDtcpKMOMPOQovDKhi4T4IyrmciR1VAIZGBjgFt+dkMXAwCBkn4HsMkrLM7gR/lOeUx6kpPiP5yVDTb3/F3GIz5QLpikXTNvI85KBgUHnICJFUM0+iE2Ygu9xZwlK64doB0kIqVwwbWPsJbgICeXL//+o/Qe0MIHlJB2VQALp8856YszB8J+PKgqCWQYvXJB9iew/uBo85mDzHwbQUQmEp3j8AIsvCYcnDiuJsY+gZSOg/8dopVM12h4ctW/UvlH7Ru0btW/UvlH7Ru3DDQC6aqfmyoVX4QAAAABJRU5ErkJggg=="
+  ]
+ },
+ {
+  "id": "0805",
+  "date": "THU 5 AUG",
+  "tag": "Quote",
+  "headline": "The monster gets a song",
+  "body": "Billie Eilish wrote \"bury a friend\" as the thing under the bed. \"Anything could be the monster.\"",
+  "pet": {
+   "move": "hop",
+   "trick": "bubble",
+   "say": "Under here!",
+   "cut": [
+    11,
+    12,
+    13,
+    14
+   ],
+   "dup": [
+    11,
+    12
+   ],
+   "cols": [
+    2,
+    8
+   ],
+   "mouth": 72,
+   "mx": 0,
+   "tall": 17,
+   "sea": 0,
+   "shade": 0
+  },
+  "mid": [
+   18.5,
+   32.5
+  ],
+  "art": [
+   "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAgCAIAAADbtmxLAAAAuUlEQVR42mP8f+QRw/sfDBAgyDHgbCaGQQZGHTTqoFEHjTpooAELAwMDg48qdskttwfIQQwM/lOeMzAwbMyRhDAg7MESZRuDeQdXGvJf+5kOFis8OsbAwPBwzWkGBoYJSv+wOIj+AeP/gIeBgeEUsyr2EKJPwAy9bM/4/8gjBmtZAtme2g2x6jnf8GZ7XBYPWMFId9CawjXahB110Mgph05u+z+4HBRlv240yvAWjA/enhkNoVEHUQIAM/JUYkwP6q8AAAAASUVORK5CYII=",
+   "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEQAAAARCAYAAABkUAr2AAABzElEQVR42t2XMUvDQBTH/ymd/AyFDhE6JGs/hUNScHJS6Sp06lAFI+jSSXASijq5KFQp9BO4lC4V4mDRoSB+AcH1ufSO12vu2iTn0BwcDe//7pf/e5c2V2A+PDckzw0Ja4w0uWmHDR+5GZ4b0mhINBqSFEUin7pcW0Zs+MjLKAvQ8/UrACDwIwCg9kEP7+MvabZWr6B7Cwr8SOaqxdxc9QEAh0cNevt8cpKaI+Jqri0feRkOL2gOQK1ekQB+vXDTOAIvhK8XerKRJtQ8HSeLj7wMxwRIGly3XYwNH3kZThqACZTXiA0f7GuSmeHoHncON8VsFaNy0gzdE8L1VTHBKGc1wX+05mYo8CPtjqmxdZqx7sYIH2qcFy7W8TW8KYKx9CaIT04BAP752VIDTFrWYnjchg9dXvzRx2z/HtW7PfjbDS3D8dyQ4ssuAOC49yuFi+bW0g2SdL/VtlaMDR+5GfT9Q2J2gsnCpzp1uueGRIMp0WBKnWAip4jxmaR7bkg2fNhgODSY/ssRfFNHSVzMHsfGxFV6URiyIdXdunHRKr0ojJKue2KRClN10w5sIqOkviV2Xh6M3VR1v9VGkRjydKf+G9V1XdX5CbEIjD85W2fP2KKoVAAAAABJRU5ErkJggg==",
+   "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACUAAABACAIAAAASxSm9AAAB8UlEQVR42u2XO0sDQRDH/1ERES20C1xQEEmzYBFSWfgBFA7RyiKiWKqkMU0ETzBNqgMFEYKFlj4P/AamMiII2wQblYCVCBHETouJy97lHvGJxQwHNzu7zO9mdieTjb2V7/H0CpK+rt/W2/C3wjzmMY95zGMe85jHvP/F6wCAiWH/ybMbeovZZQDSLgZ5Edlc+AI3DzC3HgA4i3FSSFe+djdPAIilSWkXia1E2kXPgpZ4ujhTvebRs8uycw3AFJbI5nJzpWqlRvZk2hDZBVNYtOCL++eBSbvoSIt0BUumDQDVSs0UjSlHWnpwg89XAO4OKwDsVKcPz5nqDdobcppMGyoypSg2Re/67tseABf1hH98nrBCYB6pVmpByE/Xg0omwRxpqdzqQzUbeV5ib+V7jCaC6kHFpwAUh+9QIfOll1Be8L1Nz49cXQMgNtZdCWgyhvM6Ik8wpShfesmformoybUprMJCtyr8wkr/F++b8nwfqThScQCF7SEAjaF63HZ5vt/C/kXegz8r37xPU9m2bv9ufxiYTvsyguw/04/IIzF077o9uj9c1BNo/xjV4dHntZ/88fKB/HCqe9ftjV7R5EfpsZmx4/Avuq7tkTJiZJSui24fMTIR5zOS98P9/fbxkv8vMY95zGMe85jHPOb9H9476poJtiT+bo4AAAAASUVORK5CYII="
+  ]
+ },
+ {
+  "id": "0806",
+  "date": "FRI 6 AUG",
+  "tag": "Space",
+  "headline": "Landed before anyone knew",
+  "body": "Curiosity reached Mars 15 years ago today. Landing took 7 minutes. The signal home took about 14.",
+  "pet": {
+   "move": "hop",
+   "trick": "sing",
+   "say": "Beep. Hello?",
+   "cut": [
+    15,
+    13,
+    1,
+    4
+   ],
+   "dup": [
+    15,
+    13
+   ],
+   "cols": [
+    1,
+    15
+   ],
+   "mouth": 64,
+   "mx": -24,
+   "tall": 17,
+   "sea": 0,
+   "shade": 0
+  },
+  "mid": [
+   18.5,
+   32.5
+  ],
+  "art": [
+   "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAgCAIAAADbtmxLAAAAt0lEQVR42mO00qliGEyAiWGQgVEHjTqIUsASpMdDFYOKl1b2RrcPohCiimvQHVS8tHJwpSFq+ZKkiCYtymgdZphBwESflEFCLrO2Nhkth0YdNOogWgLG/5tvjYYQ3nIIQj1ccxpZVD7EdCCjDM019HQTZkAwPohfiks1rd2ENSCYSNVAU9cwMDAwbvWox6/TKzuaGAu2TV1KpFO8sqORXXP15S3SHDRaUg+2cqj1ye/REBp1ECUAACAxNdARmExxAAAAAElFTkSuQmCC",
+   "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEQAAAARCAYAAABkUAr2AAACFklEQVR42t2XsUvDQBSHfxc6uYmoKIhCwaU46KKDAUXESaiDKDiUYgZRkNsVFf0HMjmUOAhtQRwsiEMRUcguSOtSEHTRSbqI6znIhcvlLrbNLfZtSXNfvvfu8XoBpMiksyyTzjJogl03WNy1qTDh0QmDyADHdzH8ORrcW5sgRAa95koMAMbON4guGQB4fqkQnQhZHie6axMenTIsGSDHRY0x+UXN7UVtlTnnoHKFixpj8noAIMvj5DVXYlxGVYwkHkkYRAcQK8urm0lnWbFcwOT0gLYzOEe1XnyuWC6g9/QWY+cbhHeICY+kDIsD6FB40U7pKPIiGRC3K+99b8rdETm8TcViJPEwwbAAgA6Nwv0IJ7C3mw+BiuUCGj39kdY3JWLCwwTDipv0IogDVDPBVDImPJIyLABBIp5N4dk0+NGzKQYvnyI73Y5MO8nIBY0rro4jMsRcALSUi9VuUrowWVQVw7NpSx5yMfhaz6ZwfFfpoiwIrTZR3z+EOBgd30V9/xC02sTebj40KOMOPJ0W1ZSHyLiZXYXju3B8N7gfxwiG4tfJOujcTMsJejYNDl7BUK02f7tlqTciKN7nf4PH2ZXQ4S2phwlGRyBZwlQyJjySMpQykRYUwDqJbmEQ3XdIsVzAw8h3ZEjFSXQDg6gAcfGXyH9npETA5uYW5hemAAD3d49KyNkZmE6mGxgp+SHd4nbiPzN+ADCwdCmU/0EFAAAAAElFTkSuQmCC",
+   "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACUAAABACAIAAAASxSm9AAAB7ElEQVR42mO00qlioCNgYqAvGLVv1L5R+xCAJUiPZzQ8R+0btW/UPpqUL9bWJkPAfxZZrnS178S03VSwj2xXk2kf2a4mPtiZiNeQ0jctpW8aFjVyCljZWD3AeHzqLmJcmtI3LeXwBKm38hCu3CEUgyRPvWZgYHhuJkqd9AKxDFnkkR2Kv9/DggHNf+TYh2zZM+GHaFam9E1bsmzWjzMXIJ478egBRfZBLCuQlIeLZC9tQJaFWEak5xgYGBj/b76FR1qnoOzKnfUTnj9EFmydNH9qdAMDA4Pat9e3uETDHtymbX6vzkuE+PIWlygDA8MqBVVq2gfx3Bzbgjm2BRCRObYF4qsvIgcs8VaSXz/AfUkSIBx/KYcnFOx8z8DAMMFdEC6OLALJlE0BgVcmdBGujyDUwzWnkUXlQ0whjCsTunRsCyY0RxQ4WKAEMpLdyJmEKP+hWYZmJcSXXzCsRAZzbAuweg7TG4wP4pfiMgXTSmRZuPVEWgb1Hx77MK1kYGBYsmzWAdlvcJsgYU6kZQwMDIxbPerxh7hXdjTcMqwAYt+2qUuJar8QVLFt6tKy2xeTkzMcnY0YGBj27z2HmYa7VPWJbS8Rn7QwbSIDEA5PKrcHW5/8Hm1fj9o3at+ofaP2jdo3at+ofaP2DR77APU2vPn/UadyAAAAAElFTkSuQmCC"
+  ]
+ },
+ {
+  "id": "0807",
+  "date": "SAT 7 AUG",
+  "tag": "Zelda",
+  "headline": "Skip everything, fight Ganon",
+  "body": "Breath of the Wild lets players run straight to the final boss. Its producer expects them to lose.",
+  "pet": {
+   "move": "hop",
+   "trick": "zap",
+   "say": "Final boss time!",
+   "cut": [
+    1,
+    2,
+    6,
+    5
+   ],
+   "dup": [
+    1,
+    2
+   ],
+   "cols": [
+    1,
+    8
+   ],
+   "mouth": 40,
+   "mx": 0,
+   "tall": 17,
+   "sea": 0,
+   "shade": 0
+  },
+  "mid": [
+   18.5,
+   32.5
+  ],
+  "art": [
+   "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAgCAIAAADbtmxLAAAA6UlEQVR42mNcefk/w2ACTAyDDIw6aNRBow6iNWCR4htkDkLm2MhBGUceDbSD4E5B5g6IswZfGhqQOMKTNljoHAAE08ZgjTK6AYJpg/H/s8+jJfWog6jjoIeVm1Bkzj6nna147GKawPB2AsPbh5Wb5Nv9HlZugnAZzj5nMJakkZtw2QXhMvY/ewBRF1h5dH27NVxbwdlfDMaStHDQBIa3mHZNMGZDjzITyVvI2kSPLp3A8JYWrsFqF6JgnHDgBEL1gRMMDAwFDhbI+gsYhKnrGmS7MLmM8stWjGb7odUekm67NBpCow6iBAAAR65d8JojFl8AAAAASUVORK5CYII=",
+   "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEQAAAARCAYAAABkUAr2AAACAklEQVR42t1XPUvDQBh+cqNToaMZSgMitBCQjv4FaRYXC4GCP6F07uRQOvQHFMRANwdF/BUVIRDFCpYKcRTqomMc9ML1cnf5uHPxIJS+99xzz/vee09agBmTk7MkuXlOH0hGUVzVYUJHVQ7CA14vFwAA62jPUomW4UwVVVdHVY5MQRoXPSuPIA9nIhkTOqpwEABoOd7WCfHfZXEZrmoyJnTocpCW4yXD/gwtx0vu3/bRcrzEtX3hAhVOV4gJHSY4CAAsFzG67REAwLV96YkuF3E6z+JMFVVXhwmO1EPWmxXm1zuQnR4b53GmkjGhQ5eDqO44PU0qfL1ZKT3BRDImdOhwWCxoy/BqzdzN1+93+Ph6BAB026O0IL3uJwAgjAMM+zOMz0/h2j7COEi7gsfJOqasDl0OIpqgi8ucBMXSJGmRZFeE4uh+pnTocmR/h9Q7COMgPTU6RLFGvfNnyci4y2BpnNctilEsydtMRMa2oUyIblF5PPvJcqh0UDy9ruxDYzwH4Ynngzai6TjT5q7tI5qOMR+0SxtbmaKa0MFz0HW3h8dwbR+u7W/NsRxSUy16R1kza9SaP8b6K7Y3iTJrRHMqU62iQ4eDqDwgjAMc7D5JW5Rv99RYJ5GwGKI5manq6NDhEL5llBsUuCpskiIhRY3ZhI6yHJbqf0eR8fBy9a84vgGm+32eZNJ5FAAAAABJRU5ErkJggg==",
+   "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACUAAABACAIAAAASxSm9AAACDUlEQVR42u2WQUsCQRTHn1EdUkKIDpuRIgUFi0F6a/0KRtChCIWgDxAUwR6CIMhL0H6AToZhEER+AqECowwsieoga2x5WjBaCLrUYWScxmnNsoh4g4d589/5/+a9mdnVsXv5Cr/Y2uB3G/KQhzzk/Rdee1831hN5yEPez7xf2EAZqHaO7n6YR0lsyFJP1PjizFR1NYEhzsVe/WI9S3unNnb2ai0/pcMCACgLNKWDyQDAG48AgAJW/ZO8KrmqQtlqOj85HBX2xarkqsEImA0b8uRwdHluSw5Hz++H5XB0tD/GAXh1cLKJ8ylsN6fGhLyqV4qj/TGhSsZratn67nnRK8XkQRdXQzZRVm39fSc1JAnplWJTcx2vD0/2+8eV0ef2f4TRzbPH56vC4XZr8tPNM0JqNicxr6Sm3yk5/kr6ekJ5I5E3EnSEC309oYZWbRqYGpglNe2NR0pqmoSQK0NQqkeyJH41bj+FCa1I6Nh80Mlzk+rxfnyczl/IvUBQIvvnc/v1SjG5JAPA7EaBxXCDeSMxf6jVW2nBTr6eIemWNeo9Tmpg0vtATDkYN0g2WGjF1DOTJT8AoB37I5M3EmOea1pSWkm6f596vzgDI6RDkM7AiJbJut7DhI7ccdUyWTKXdaahw7uTsl+RayX1+eNurU03uO8NeS3+vnvWL/D/GfKQhzzkIQ95yEPe3+G9AaKv79ftpIF9AAAAAElFTkSuQmCC"
+  ]
+ },
+ {
+  "id": "0808",
+  "date": "SUN 8 AUG",
+  "tag": "Quote",
+  "headline": "Australia lost a war to emus",
+  "body": "In 1932, soldiers brought machine guns. The officer said emus had \"the invulnerability of tanks\".",
+  "pet": {
+   "move": "hop",
+   "trick": "clone",
+   "say": "Emus 1, army 0",
+   "cut": [
+    8,
+    10,
+    12,
+    11
+   ],
+   "dup": [
+    8,
+    10
+   ],
+   "cols": [
+    1,
+    15
+   ],
+   "mouth": 96,
+   "mx": 0,
+   "tall": 17,
+   "sea": 0,
+   "shade": 0
+  },
+  "mid": [
+   18.5,
+   32.5
+  ],
+  "art": [
+   "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAgCAIAAADbtmxLAAAAw0lEQVR42mM8ue0/w2ACTAyDDIw6aNRBlAIWs7+3R0NoaEXZwFgrdhLKeGU+CEII7ho09mCNMgUeetv5DZWL6oDRXDYYHcTljJ3NwMDAwMD4//KzRRvZkIXi/H8NYAgxLmx5g1VioJyFu2AU5qW13Yvm/UQPhSR2lpunn2BXnqRMZ9dABFnUTWVG6zIGBgYGXDEzYA7CFTODry5TEzyHJnTrvRGtbT2x/riaII5y6PjUXaN12ZByEKOVTtVoCI06iBIAAPyXKnLSvkcbAAAAAElFTkSuQmCC",
+   "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEQAAAARCAYAAABkUAr2AAACD0lEQVR42t2WQUsCURDH/7t46bTn6CIIQRokHgwv0uJdPHjavIRgUseulQR9gCCiWFjqYAtBkF8glAhEDxlkBoHgxYIuIV3D16Hesk+fu7luQjuXt8zu/HZm3swwAjgSCqQIRshjuyRgSuKGH+MyfDxANpsHAMiJCMrXd8YJAJoG8htnJg3GDT+cMHyDgKKucuFyIvJzqsgo1s5MGowbfjhliDyDjJJDRskxxmad3a0UdRVyImLYmh2RExEUddWygqyCcCKDsZh1ti3jltAf0uQM6sZlWOnsGEVdHUoAT8dNSLjVRXO7gPvgHPxPRwwg3OoCre5UBqobfhgMALc7S+iV5yHJz+gsbBrvFvf3GBth1DCkN+B/OkJnYZO5Hbv+b24XAGAoGOoIACzu79lyJvHDLQYDu3ggJHn4QpKHL2Scng8FUiQUSJFG7Y00am/k/axgPNN347Cc+uGE8SczhGY9o4Dslq5Q+FgH6p9oH2xMdY9xIqJVqZ1XXrG6Mvur3cIrDIFnTHcInmjaiWXv/XeGj7dMxSQR1V6fC5Fmgkgrce5y5QWGaAbEpO8OMgMu9RsDDABpJY6YJCKbzTNl5xUGM0O2jitDhmklboCpflTGvcAQaEY17QQ0s9Venyk13jP9nvahVxiCuczMULtBRL+nvecVho9OWfNg6TejBABOa3XDeG05ykzkwWHmFcYXSVbEvKNzZGQAAAAASUVORK5CYII=",
+   "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACUAAABACAIAAAASxSm9AAACDUlEQVR42mM8ue0/Ax0BEwN9wah9o/aN2ocALGZ/b4+G56h9o/aN2keT8oVBgWc0PIdy/NECfNsLZXA5o8kw/r/8jHhzdAKyMAWvbJiG3TJsVrKQZFlycgYDA4Ojs9H+vecgJEQc3UrKw1MnIGvJsllogo7ORgwMDI7Os3QC0oi0krT0EhOVFhOVBrcJzh3M6VOYl0ilBteeXqmpv6AlrXB9KkRkybJZBteeMlx7ysDAgDBHOIDh8QYoWzYAI30++7xo3k9kobgkduxRaBsLsYOBgUHh+tQHmtmQIGVgYLhyeDGRjmZc2PIGqwQeW+s2rF964DkDA8PdCVnE20TL/M7AwMDAgBZsED+w3Dz9BLvyJGVcQbr0wPNoB0mIF3VsY7F6EdMyiCCLuqkMUfnPNpaBgQGS3xk+X3q6+ZIDA4NDcgZcisiAZSHSMohNlvxMxz/+Q5Pl59QKibJD8yiuYGMh0jKITXDL1iw7FBJlBxGEMBiSM5CtxBVsxOb34ukHINZAfBkSZcfAwHD84z+ICKancYanmuA5NKFb743QPDd37gyIFxlgfoKHLdyXEDW4kg8i/x2fugu/i1L6pkGsRKQXVACXmjt3xpyiLAL5naB9ECshBh09eoaBgWH+yVMQ8URzMwYGBmtrE2Q1VLCPioDRSqdqtH02at+ofaP2jdo3at+ofaP2jdo3eOwDAHT70cmcNWMMAAAAAElFTkSuQmCC"
+  ]
+ },
+ {
+  "id": "0809",
+  "date": "MON 9 AUG",
+  "tag": "Heathers",
+  "headline": "J.D. was doing an impression",
+  "body": "The Heathers director told Christian Slater to ease off the Jack Nicholson. It was on purpose.",
+  "pet": {
+   "move": "hop",
+   "trick": "sing",
+   "say": "Polly wants drama",
+   "cut": [
+    9,
+    8,
+    10,
+    14
+   ],
+   "dup": [
+    9,
+    8
+   ],
+   "cols": [
+    1,
+    14
+   ],
+   "mouth": 96,
+   "mx": -8,
+   "tall": 17,
+   "sea": 0,
+   "shade": 0
+  },
+  "mid": [
+   18.5,
+   32.5
+  ],
+  "art": [
+   "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAgCAIAAADbtmxLAAAAuUlEQVR42mP8f+QRw/sfDBAgyDHgbCaGQQZGHTTqoFEHjTpooAELAwMDg48qdskttwfIQQwM/lOeMzAwbMyRhDAg7MESZRuDeQdXGvJf+5kOFis8OsbAwPBwzWkGBoYJSv+wOIj+AeP/gIeBgeEUsyr2EKJPwAy9bM/4/8gjBmtZAtme2g2x6jnf8GZ7XBYPWMFId9CawjXahB110Mgph05u+z+4HBRlv240yvAWjA/enhkNoVEHUQIAM/JUYkwP6q8AAAAASUVORK5CYII=",
+   "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEQAAAARCAYAAABkUAr2AAACAElEQVR42u2WMUvDQBiG3xTr0hMEf4CBuJSEVhzUQYqzgsRBmo6unTq53ZQ/UPAHOBpx0MXBTcVBHYoVpYuBTN0KQuuiaBzKHUm8xLMJQou35PIl93zv+yV3fAoEQ9dM/2xth99vXh8DAJ7cUwV/OLLQ8VuGIgIMbEsIJ9SRFpPWTBY6RmEosoDfiElrJgsdozJy0Ze8WhWEOiDUCS0k1IFXq6b6sgAwsC3omun/xPFqVWG+uHgSI+iF+YljTEUD6uERSEyCpGdRIcbCNi8AEwEAj88nMCICY3NRByTCMKiDgW1J6WCMYH6mien7sSDezBLQXILab8HT3odg2xrGARiQNJO2qBnoCDIuzz8wX/+E6uZ53GjsSfwh/ZbYCIvbFnQKP2n/ZlLUDHQEGfP1TylGLknUS+cZqpvn968PHam9q/ZbQkMsLnuOpNUxCiOxIIvTxdS9hOrmU5vJQocsYyruQWN9lc+bFzchQ0RSxDgycvgfcgVhlWTX14cOCqUiCiX533ccGTnWTLG2mgh6BG9jFoVSEeVeJdTdBQ/GSWEoumb6uyvLOLi9Cy28pmV+EN2/dfi83KvAbdYBAMF1k8Lgh+ruynIIsmbfgaA9nAN8jkZF+P6kMHhBolWNG+25K8C2cECdb4knhiHbJOma6W/td/2t/a6va6Yv2rvjzvgC5Pn0CteiUEcAAAAASUVORK5CYII=",
+   "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACUAAABACAIAAAASxSm9AAACEElEQVR42u2YP0jjcBTHvz2LHJiCepOgUBDBYrFSQW8o1U3QAwcRo4LgKg5Z7CKZgktvySDCuQguRvQOCrrL0UGjFCuFDt5BFEEQqtKqiDfo8Go4k5hrzz8ovDeE7+/9XvPJ+733S5N4bpOHOLsGWc3Hl9Yf8LrGPOYxj3nMYx7zmMe8t8XzAsCXJufJtX2LIyjF1iODpPuSKwAyarx8HtA/ewwgMVlHgrQddqGIXea4RyRnWUiH9UwM+OxOgtn9F4oYlGJP4vV/LziGGsNDgqwJskZD0sbwkGOwv5ACcLC6DUBtr3TgOab14BRLyyU6i9dtCAD0fIND/SitxKTgwjN8YahhfyFlNP4B4FdEwxcGEIT2IvvBX0jRKlk8ZZXQa+lGe1va7Tz7q60yQPpyL1vVGrAETH89HUUzcDKPFnxLA5guzlx5H+wzy3vbI2bC/ne/l2NS92cS6sammaKl7DNTte/2fZPSoiMVz16/J/Go9zJq3Nzpxe3RW13VGgjlooKs0S2tlC71uH8vCEqx8c6OhS3d/EFSDlG/7N5kSYRy0d/qBACKzKhxl+8FJfXLeGeHqSOKLiANIAKQgBS1xLj1p55vQMX9KA9H/Xd+dkt/+glFXJA1QuoVTY+dB3l4Rrp+uF9R+mgxVD/mMtsozQGgJXWJLNbvn7xn/n83cjv8vMQ85jGPecxjHvOY93Z4d/FYzk+4EEVQAAAAAElFTkSuQmCC"
+  ]
+ },
+ {
+  "id": "0810",
+  "date": "TUE 10 AUG",
+  "tag": "Percy Jackson",
+  "headline": "Lion defeated by space snacks",
+  "body": "It's World Lion Day. Percy Jackson helped beat one with astronaut food from a museum gift shop.",
+  "pet": {
+   "move": "hop",
+   "trick": "sneeze",
+   "say": "Ew, space food",
+   "cut": [
+    14,
+    1,
+    3,
+    2
+   ],
+   "dup": [
+    14,
+    1
+   ],
+   "cols": [
+    14
+   ],
+   "mouth": 72,
+   "mx": -32,
+   "tall": 17,
+   "sea": 0,
+   "shade": 0
+  },
+  "mid": [
+   18.5,
+   32.5
+  ],
+  "art": [
+   "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAgCAIAAADbtmxLAAAA6UlEQVR42mNcefk/w2ACTAyDDIw6aNRBow6iNWCR4htkDkLm2MhBGUceDbSD4E5B5g6IswZfGhqQOMKTNljoHAAE08ZgjTK6AYJpg/H/s8+jJfWog6jjoIeVm1Bkzj6nna147GKawPB2AsPbh5Wb5Nv9HlZugnAZzj5nMJakkZtw2QXhMvY/ewBRF1h5dH27NVxbwdlfDMaStHDQBIa3mHZNMGZDjzITyVvI2kSPLp3A8JYWrsFqF6JgnHDgBEL1gRMMDAwFDhbI+gsYhKnrGmS7MLmM8stWjGb7odUekm67NBpCow6iBAAAR65d8JojFl8AAAAASUVORK5CYII=",
+   "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEQAAAARCAYAAABkUAr2AAACIElEQVR42t2Xv2rcQBDGP5l9AD+AwYUODJaKNC4F7q6L9AJXBIzhUqYIJDq4bZx0Ke3GnR/A2nSuXSSQJsVeEfAVwXmPTXE3y+ye/py9i8E3IA5Jsz99M7uzO5dgbVlamcWySbK0MmUuobQEt8WySfACFkNHCEMQoMwlAJgylzg6OUAJ6fuaITGhwcTQEcoQWVoZuiHAn1//7O9TZjZESAwdMRhiHQQAOAN9AAXLA/pc/jYAnJXwXCExdHB7LiPJ0sp8fHfdK5zDlZboEzOUhK7xSkuE6ojBEDyDF1fpBqCeLjs/kKWVubhKkRcTK6TLl4T4s/NFvUkoKaE6VBHOsCWjtIQqAH1/AwDIiwmA1X09XTqZ5bVKFioEU9k5np4P6aBYaJIoFopnm1gEAJzvL6AGapwH5H8oVlLP9xfIC+l8gzO20cEZNJZ8yaePIQDg8PQY+nQOjEeu493D6sJwCxIjqTF0cMbfT99x+PXt6sXdA/RsjrrpH7+ntETdJI4Ia+MR6ibB0cnBdkJmcydQfX8DPZuvg+m3GDp8hk3GExiC1/k2M9slBJDt9T8ebZRLn4XoiMEQ693e8D6g7XSgXoOvAK8DNbQxhjBi6Ahh7Plttr+keEavP7zHz9sf9vK71F1g2BViZ1m7XSPvQs++XbZuirvEEPxPF+vajO+cFxP7vu3I3BWGaKs1x/mx45x67D+/domx0Um2zUTX89fO+A+AjtKI8s607QAAAABJRU5ErkJggg==",
+   "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACUAAABACAIAAAASxSm9AAACHUlEQVR42u2WMUgjURBAZ0VTyWFjkTu5FCcI8sEiCkKyEGzsDGJzCFsIImol14VF7oPEdMdWdxbXhROvkM2msxEhJwpio99C0SIilyqV6bWY5efzd01IXEVkhvCZmT+ZtzP75yfG3/MHeEXpgdcV4hGPeMR7L7zejx+on8QjHvFe5n5RjfRnX/l3+8I8SVJNSV2emt3ad5enZrOMe4LLsK1991n1hQpicB2ZGMoCV7c6Rfam+xoAALWQvXQfMNNCHWGXJ3e4KjGNkG/G+32lpu8aD//vWzyOvXKDioaR4gkuKkU1OF8a04MUapvz6Qk+MjEEAEEY+rOMyx7kf32J4P0hSctlr9wEn4CZlqgUgz3sYP6yjGOVsghmWsy0EI8lSmc053Np4MJrWToAyFfol/gcXiIzKjLfYXq4mXrvGvauAYzo7zNPcLtkSJgv08N2yZDN7HLeq7lyojDT3DmtQTKuTUVoM4PSIlWPA3UH6hhRzZXR9CNOa6JSVC8wbRg8wdX5U2HBVGj6/XQLqWqu7BZSaDrJGMYx05J3ptpAWdzvb6vH7hF+WqRykjG9n+PxKxtS0hw8/GMnF0SliEeOmRYIfzywMlQWf/zUjuhTqXyec3AsN1Bfy0w2PVDHRLjKIZOm5m8rRmJ7p9Mz1r++I7bnAIDN7zY2voZ6ouQhAADU1EFPlLzuf98/bZ7R/zPiEY94xCMe8YhHvLfDewRXQgHUpvNjZgAAAABJRU5ErkJggg=="
+  ]
+ },
+ {
+  "id": "0811",
+  "date": "WED 11 AUG",
+  "tag": "Mitski",
+  "headline": "Laurel Hell is a real place",
+  "body": "It's an old name for mountain thickets too tangled to get through. Mitski put it on an album.",
+  "pet": {
+   "move": "hop",
+   "trick": "dig",
+   "say": "Wrong turn!",
+   "cut": [
+    4,
+    3,
+    1,
+    2
+   ],
+   "dup": [
+    4,
+    3
+   ],
+   "cols": [
+    4,
+    9
+   ],
+   "mouth": 64,
+   "mx": 8,
+   "tall": 17,
+   "sea": 0,
+   "shade": 0
+  },
+  "mid": [
+   18.5,
+   32.5
+  ],
+  "art": [
+   "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAgCAIAAADbtmxLAAAApUlEQVR42mP0m/yMYTABJoZBBkYdNOogSgHjysv/R0NoEDsoTPjLIHIQxDVobhpIB616ywMn4YAFxck6MKVX6OomlFx2ctt/BgYGM08sqk9tH81l8CgbkMCARwuy7SwDEgxoKQTChThrsEYZnQGeFMJi9vf2aNUx6qDh1UD7/x+1gbYFNY37qGLRREs1GA4ajbJBX7nSrekzZHOZlU7VaAgNKQcBAB6bLe7RBxu1AAAAAElFTkSuQmCC",
+   "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEQAAAARCAYAAABkUAr2AAACIUlEQVR42t2XIU/DQBTH/yXtRyDBT4yMBIVcUrsmCEw96ReYGEPACGLZTKlogl7mZyZGhl2CRCCAgegnWIIniCLY6+5u1+voHWKcaft6/d3/vevde2cBwNnET1Gy3RyPLBhqJnToMuyziZ8eVSt4fE8gXgEgTHtoW5fch6ztoHKSviRjS1eICR1e7ECXkTkSuK1fOzKYRZg2v6ArhBgmdOgybNYwfKjhtP6aXamJz7JBH9+TzHa4B+46xwcC8P3JNphFa8J0dOgybN4YIXBbCFwA8JgP+GfRCZPOmNChw7AB4KhaWXOsTNN1xoQOXYZNvzv93iyY9gDZvvAXzpjQocvYyXOq23jDtPmVDcLaqF+Y9jghqiDRvRi4ouCyXLpnnRN15DFEX8gmMuyi6KpmQcwcsqACgBc7XFAB4Op+PxMyxXnuLJMjlEFYG+J8HSLDi53Vd8vmxQ66jTeMnlaMHdmshYsLPHeuOQhBnzvXCBcXymBtujwA3hkTOvIYFIC7ug8vduDFDvdOuYe0d/tcFNkcT+/ENCoTEnZ++rMzREKwAOb4VK7/MjpUDAC49cdr71gGt4cMH2pc4cSKkdlVf0Z7t58NKHNGFGpKRxFDLA6lWSZMe5jjY1kneAjclrSYyiuyWEZejRE8FS8jkzrKMrjSnVIlpSQqpsRnVR2y7YxSZ5nBLOL60+D/gaE8pRYdyjZp28aw6Nhb9uj+koz/FeMbzOhmPA1N7UwAAAAASUVORK5CYII=",
+   "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACUAAABACAIAAAASxSm9AAAB5klEQVR42u2XMUgCURjH/ye2uQqNQYUlEg1hEMGtHUbgULPcHg3HNVhNUctxQ7hLaza4VLYKLomDUGhiTkGL0NQSUdfw7Pm8O+2VJUTfhzy+97x7v/f//L4Pn7KWecAILYDRGvGIR7yuKSfXDsWTeMQj3m9YcOKe4vlnePH5p9HxGMyFDH762unbhjxjPZDjfrkais8/lauhvvriWucjwhYikwDEEYDlHIgv8qm+mRTXXTAAytWFw0heKxc64nTVkBGXLdqFrZdsJj+o/iQ3Oi5FU8s1NrJF0Zc/U5BLGWC6agC2rhq6CkD7WOz62aLtky8avJsH46/NQcmidH+zfvu6Ma9NrE77gM+aUvVQabTEKce7Mki2f0o+x/fdX7kFoB2NsXOw6d7lDMvSAra5lKH6i0ul77emsvMD+sSIWe20tQszfFjYetGOxthotdNoo47nn4lnpdGaG+/4ZviQORzGF3VI1YNsPI9LUVcrYTBvrxlWn+Uc1PGYWq4Bmq4adTy6pHhXBt0fHKf3/tCbWiwFdNVglbcQmaw0WqyziH7P+RI5nxT9qEgPr9fMc6n+mS3a/JnZ0OJX9PnxvBEWU989TeS+zwMQm0rKp8PNXf5/3/+UpVia/g8Sj3jEIx7xiEc84vW3dyBLwz2jtkCYAAAAAElFTkSuQmCC"
+  ]
+ },
+ {
+  "id": "0812",
+  "date": "THU 12 AUG",
+  "tag": "Wildlife",
+  "headline": "Elephants are scared of bees",
+  "body": "It's World Elephant Day. In Kenya, beehive fences turned away about 86% of them in peak crop season.",
+  "pet": {
+   "move": "float",
+   "trick": "sing",
+   "say": "Bzzzzz!",
+   "cut": [
+    4,
+    3,
+    15,
+    14
+   ],
+   "dup": [
+    4,
+    3
+   ],
+   "cols": [
+    1,
+    11
+   ],
+   "mouth": 48,
+   "mx": -16,
+   "tall": 16,
+   "sea": 0,
+   "shade": 0
+  },
+  "mid": [
+   18.5,
+   32.0
+  ],
+  "art": [
+   "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAgCAIAAADbtmxLAAAA6UlEQVR42mNcefk/w2ACTAyDDIw6aNRBow6iNWCR4htkDkLm2MhBGUceDbSD4E5B5g6IswZfGhqQOMKTNljoHAAE08ZgjTK6AYJpg/H/s8+jJfWog6jjoIeVm1Bkzj6nna147GKawPB2AsPbh5Wb5Nv9HlZugnAZzj5nMJakkZtw2QXhMvY/ewBRF1h5dH27NVxbwdlfDMaStHDQBIa3mHZNMGZDjzITyVvI2kSPLp3A8JYWrsFqF6JgnHDgBEL1gRMMDAwFDhbI+gsYhKnrGmS7MLmM8stWjGb7odUekm67NBpCow6iBAAAR65d8JojFl8AAAAASUVORK5CYII=",
+   "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEQAAAARCAYAAABkUAr2AAAB2ElEQVR42u2XsW7CMBCG/6DsHVCFilRlaKUOzZa1zF3J0D4BQ0YeABUJ9QHoxsA7JEsHZuZszlCpGVhaoYqBJ6ADOrAdJ4bYDFS9heA7//nuzo5l4N8Ec+jh/qa7kZ1Znhzst2U2OEw0XArozccFuGkHmyxPHJ3fVjI2OEw1hID+lQcAGH8vuMA+dP7qFx3vr8sBAKYaLg/HO9srD6NuiDK/vETLXtSbjzHtQOu3wWFDw1UN8pXkq893oL3y8NVcWAOxzVFXQ9h3FPySxHi+nhXE/WAiiFVtBwLhAcpAZJ26HDZyET5oLI2Ai0dgPVNWm0RYGsEPJsoPokkyNjhMNRqHCuiOyCxPnGmnD5ZGYJ/qYvDG0qhWMXQcphoNoWq3odBBqqQ8phKykczOjphfqrOeKbl1ubi7RGoYLTe5qORTLc+qZMiviq/SIA4+Fz+YKPlUY/z4foXELbDBUJhAomwwBOJWZWVNiiqYAYesQfrvD0/b+Wkk+JTHbpYnjh9ASIhgdmPhcvv7Wlx+dDoIIOFS6BCBIC7PwQbH9hmF5nhvzf0fjYZ7cOdw+mRMOU5yuWNpBHz8iFF3l8oPUtml6pw1XHnAD7DRdaaso39Bw63aAibX/XPV+AU8c2pJBnAihgAAAABJRU5ErkJggg==",
+   "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACUAAABACAIAAAASxSm9AAAB30lEQVR42u2WP0zCUBDGD0OciA6GEDDaxcSlWx1MlMS4uBm7GBY2h45dm/gnkURGOzKwEQ1ONWwshgRJWLpoF42DdYAY08HI5ILDa15f6QOKUhbvBtJ3/bhf73uvB7Gbxz7MMOZgtoE85CEPeVFFPLOAfiIPeciLZr6wi+1V9+L+LWIeJbHLKKjxMCJlV2aXpTtjdH5ExPqdr9EKMZs/aupsppxVrWZlWB4AIJ1wU93eZDxaVE0LAKB3bVp6WN56CXTJUOMhfacVM45wfiAH89PcP9Yx6mE5q5ILksk4QmfJ5nr4m/0j1U9vjcOVuu+uVKJUb//+0h85GpapwOIefNb5GlMRpfGwUPNlLIxVTm2eiWsytY7YyC7DIz2erdV8d8yu11y4oEpuKXf/dHAAQNZaQnHf1mpGcQsAVPMbpLSnM1LW8RnI76JUskyFfIKRAt48sbUat5QuzQNA7LLzSnSy1iIKEq4u0KIL859P8hDkcOngBEsRmM/PjfQz+5jJ1hVpfZhp/LEADrcU42ej7akbbQBQdzbZ71vNiijlXdLTh1dmPTnQ5cA45b/vwnU15HFInFSD/RFSr5CLZJ71CrmB1yA8aeL+pvN7u3zxgP/PkIc85CEPechDHvL+L+8HQjXdeiddRIsAAAAASUVORK5CYII="
+  ]
+ },
+ {
+  "id": "0813",
+  "date": "FRI 13 AUG",
+  "tag": "Quote",
+  "headline": "Silco would like a word",
+  "body": "\"A villain is just the hero of a different story,\" says his Arcane actor. Silco might agree.",
+  "pet": {
+   "move": "hop",
+   "trick": "clone",
+   "say": "Plot twist!",
+   "cut": [
+    13,
+    14,
+    1,
+    5
+   ],
+   "dup": [
+    13,
+    14
+   ],
+   "cols": [
+    1,
+    12
+   ],
+   "mouth": 56,
+   "mx": 0,
+   "tall": 17,
+   "sea": 0,
+   "shade": 1
+  },
+  "mid": [
+   18.5,
+   32.5
+  ],
+  "art": [
+   "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAgCAIAAADbtmxLAAABaUlEQVR42mPUVg64MqGLgYFBp6DMWDXCcJ4FAwPDHNsCBgYGuDgDA0PK4Qk0Eo+feu7s7RVwcSaGgQZnb69A5jJqKwcg841VI9BU0BRgWjeQIYTV80yYAWisGjGArmTCdDWcpGnY4LKCCVcSG6hwYhqQpIM1f0EACz+nFprQnSeXVGT0IDrvPLlEO5dhWj0AIQTxKsTb5ESZiowe3AgqugaNPTAhhOYC0kIITTUVA2mw5DIigwefgwYqkJiI9BPZbiI1WzBG2a+7+GQRmqi+TBwDAwML5y9MDX++s5HkIDyGYLWXBcLy12mAi2680kCt8CfoJUx78SVqrIGB1Y6hkcvIi3EWMqIJYhN+o3EFJAvnL2SNmPZCHbTVJhQu5H1kNS3CBmsIYdrLhMzHdAqeYKBWYkKzl4k+SYf4IoMFa+ihmUJkgiAPoNnLWOV/gWEwAWiUiU4XQBYdQC6jlU7VYAyhUQeNOohsAABovKhl8ZZFIQAAAABJRU5ErkJggg==",
+   "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEQAAAARCAYAAABkUAr2AAABi0lEQVR42mN8EL/0PwMUyIeYMjAwMDA8XHOaARnIh5hiiCEDhYXRjAwUAmq4A10tOWYwRtmv+9+m8B1FsOoBJwO5YuQ6hBI7YWLUMIMROWbIBdRwyGABjP8336I4QIhNxsQk8QEPEG3lAIoD5MqELoodolNQNjgC5EH80v/yIaYM0T1XGNoUvqPk9aizV+EKlxlro5QFVQ84GZaW6DA8XHOawfvIaoodstUmlIFSd8DEKTGDBZcDkQ2A8WEG0cozlLqDGmYw0TL5YXPIYAc4A+ToETuGo0fsMNhDFSC7H59fWOjhCGubQ3D2w/y3A2YGhlmHsVW7Jxdj1DI6UWsZ+Dm1MBR//H6N4cqyYMxqdxoT1jJEfqIwVs9gK0Pks/4xUOoOrLUXkhnLjLXh2RaXGThrGWz5fZmxNs08gytQSXEHrlqGFDOYiCkMCYk/nMbEwPDKnCG6jBvO3moTirNGYnhlzvBwGhNDdBk3nE0Nd1DDDJrVMtTwzKCqZUYqGA0Q9EK1J6rt/2gwIAAAvC1zWrlLChIAAAAASUVORK5CYII=",
+   "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACUAAABACAIAAAASxSm9AAACbUlEQVR42mPUVg64MqGLgYFBp6DMWDXCcJ4FAwPDHNsCBgYGuDgDA0PK4QnkiRurRizMNoKLMzHQEhirRpy9vQJZhFFbOQC/Curax0RPz2Gx7+ztFcaqEbRzBBOmo+AkJT7DZQIW/yFbTHP/USXa0JxOwD6aepGJnp4jbB+emMdjGZ6wYaK6z8jxH5pqKkYkCz+nFjHq8CtTkdFD5t55cgmXepzheefJJTwmUj99YlqA1UoVGT2SnEKs/6jlS4rSJ1brsTqUKPto4UUmenqOTPvwpBGCvqdy+Ump/wjqH8j6gRjHseCXXmaszcDwl4GBQT7ElIGB4eGa03Ap+RBTZC4DAwODuDYDA0PU2avk+6/qASeE8XDN6YdrTsO5EBFkLrJiPIAxyn4dHuk2he+khip+WwmEJyQYSQM9V8i3D9LoJwnoy8SRb99Wm1D5ENPonittCt/hCQSeIpYZa8MTTtUDzqUlOg/XnK56QCh9XnyyiHg3Iie/qLNXIVZiBViNhfrPX6cBLrrxSgO1ciSmsSykGnH0iB0DA4O1zSEI42H+W6qVLyycv6je3mWMsl+HK/5YOH8tbPyNklyj1qI1hD5+v3ZlWTCySHw965/vbATib6tNKFzU+8hquM8eTmNCTp9bbZjQiqutNqEMr1DSJ8ShECvRjEUJT+8jqyFCeABm2YirtIS7GM1Y2vbf8eV3ZL9TEaAZy6IgoKQg0DDrA3KmQc7CV0m1QIZdA8rQwWIsY5X/BQYGBtHpAq8zEZJwrhD3NlLtY+6JwmoUND9Y6VTRM/7onV5G7Ru1b9S+UftG7Ru1b9S+UftG7cMPAJV5Aq9/4WyiAAAAAElFTkSuQmCC"
+  ]
+ },
+ {
+  "id": "0814",
+  "date": "SAT 14 AUG",
+  "tag": "Wildlife",
+  "headline": "This lizard cries blood (o_O)",
+  "body": "It's World Lizard Day. Some horned lizards squirt it up to 90 cm. Dogs and coyotes hate it.",
+  "pet": {
+   "move": "hop",
+   "trick": "ink",
+   "say": "Not ketchup!",
+   "cut": [
+    5,
+    6,
+    14,
+    15
+   ],
+   "dup": [
+    5,
+    6
+   ],
+   "cols": [
+    14
+   ],
+   "mouth": 48,
+   "mx": -40,
+   "tall": 13,
+   "sea": 0,
+   "shade": 0
+  },
+  "mid": [
+   18.5,
+   32.5
+  ],
+  "art": [
+   "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAgCAIAAADbtmxLAAAAw0lEQVR42mM8ue0/w2ACTAyDDIw6aNRBlAIWs7+3R0NoaEXZwFgrdhLKeGU+CEII7ho09mCNMgUeetv5DZWL6oDRXDYYHcTljJ3NwMDAwMD4//KzRRvZkIXi/H8NYAgxLmx5g1VioJyFu2AU5qW13Yvm/UQPhSR2lpunn2BXnqRMZ9dABFnUTWVG6zIGBgYGXDEzYA7CFTODry5TEzyHJnTrvRGtbT2x/riaII5y6PjUXaN12ZByEKOVTtVoCI06iBIAAPyXKnLSvkcbAAAAAElFTkSuQmCC",
+   "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEQAAAARCAYAAABkUAr2AAABoUlEQVR42u2WP27CMBTGP0c9ABeoGMIC8VyW3IAlUsRiFXXnGr0DcyXaLCgSCycoC90qBVhAKuoFOAHuQF9khwQS7AWUt7xYtn/53p/YAWqrrbbaLJnnBlL1t6zDiOG5gfTcQP68fGj+GrCJEBs6TBmO5wZy5vcL4TO/r/kiGM1l15cVYkOHDYYDAM3hAUkUovkmjv5/nGdqoDaF2NBhg8HkYlyptXcjB735BACw3E4ZBZ2+9OkZ+HpP13MRY+b30ZtPTjztBwAbOmwwHBLNRawFQeP9eqN5yrjaEVoFlGTQXFq1TLWqnDNldKj688ZlGM4lIY12K/UEAoDefKIFZJrUS4wqOtS9XMRIohBcxKUYx09mxYFOomdixY++k2C/3qQw9ZmLGMvtlMnFWJIQ6oDsWK20up/a1ZYOYuxGDprDQ2UG89xAJp9jXcTvtFQLN9qttAKmwdjQAQCmDJb3LSdRCDwGxYTMS7iIjYVQUkx0sO7AnJF3TRZdU3mHVhKFYN0BuxfGw7nq+a/fJzcGHUZ0TXEBefeMc3+CVX7hb5HxB66WH3mVO1lGAAAAAElFTkSuQmCC",
+   "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACUAAABACAIAAAASxSm9AAABzUlEQVR42u2VP0gCcRTHnyII0aBTS2GQGMpNQQ2hU6OLcLgIOkjTjY4RNNTclpNEf+AWkVxsCJoUKoIg+KFUt4jRFHQQBA1pw7t+d/y86zTTht53eLx79+dz78t7d56r0x5MUF6YrIhHPOKZ8q18PJCfxCPeP9l3mJ8mP3/Tz3Ho7dxIptbG3x+HCTnt3x/ypJTC4yjy9J5eXUiJLADU4ulko4yR1Y+lRJZHm3s6VSOZS9nsw9H+u7WUy/utMGQIb1CLp3kEAJHahzH9FGCItxZDSpepcuggw1QZc+F6Th3Iz8OdZ9sTRpfcGWe1i140QOiyv5Nc3u+7u360f0x+wXAvUwEAbIvneksLRMMYQ0qXKXK76P0ehkXf4vLsD8YsEA1jRCQAJBtlSJTtx2eo7yfb3IIYM3JVhqYETYAYQxJHMlXG7lFOtrnwpEyF1VMAYXPQv9jYFk/0lsZUmW+Ik20uPFwy81CV7We9U0Vq//SKvEjwRijdvywJSOvi204sd9Kd11/CN7g8sb9Bb2nx7Vtrx3pLA4BSQQEAKVMsFWYAIBJ02L+LvbPBx3J9t8gf7VRx2feheKPLsypt0P+PeMQjHvGIRzziEY94k9In5/++RJ8LYQUAAAAASUVORK5CYII="
+  ]
+ },
+ {
+  "id": "0815",
+  "date": "SUN 15 AUG",
+  "tag": "Prophet's Birthday",
+  "headline": "A month called \"first spring\"",
+  "body": "That's what Rabi al-Awwal means, the month the Prophet was born in. This year it falls in August.",
+  "pet": {
+   "move": "hop",
+   "trick": "bubble",
+   "say": "Drip drop",
+   "cut": [
+    3,
+    4,
+    7,
+    6
+   ],
+   "dup": [
+    3,
+    4
+   ],
+   "cols": [
+    3,
+    14
+   ],
+   "mouth": 40,
+   "mx": 0,
+   "tall": 15,
+   "sea": 0,
+   "shade": 0
+  },
+  "mid": [
+   18.5,
+   31.5
+  ],
+  "art": [
+   "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAgCAIAAADbtmxLAAAA6UlEQVR42mNcefk/w2ACTAyDDIw6aNRBow6iNWCR4htkDkLm2MhBGUceDbSD4E5B5g6IswZfGhqQOMKTNljoHAAE08ZgjTK6AYJpg/H/s8+jJfWog6jjoIeVm1Bkzj6nna147GKawPB2AsPbh5Wb5Nv9HlZugnAZzj5nMJakkZtw2QXhMvY/ewBRF1h5dH27NVxbwdlfDMaStHDQBIa3mHZNMGZDjzITyVvI2kSPLp3A8JYWrsFqF6JgnHDgBEL1gRMMDAwFDhbI+gsYhKnrGmS7MLmM8stWjGb7odUekm67NBpCow6iBAAAR65d8JojFl8AAAAASUVORK5CYII=",
+   "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEQAAAARCAYAAABkUAr2AAAB30lEQVR42u2XsW7CMBCGzygP0KkDC6gJUzJ0ZKnEAzAkW1VVaqfOsHTrM9A36FTEBlJ5gEpdWhYYYClQMTGUh7gOcJbj2InVnFRV4pcQNvJ9/PY5ZwfgqKPyJIoGhH6M1F6sR+KvjHL4cGEIGmQaoALKmHExwuGDgyEQEQEAoiBJDSDAfDWUg6MgMYI4jHD44GB4edmar4YyUO2HfowqiP4oChJ0MaLHF+0sVx8sDDyIAkM/RheFfixjdAZxiEVtva9nl9vHbxipINW0US+fiIg4/fhOxXAY4fDBwfAW65GIggTVbW3UeAlw8QUwBoDTE7n9aOvNV0NqYyGn3YDZZJd51Mr6EEKUZlRq/QHqtcCodgPg7Wz/bSiS6vNZbGQp6wktJocPDkal02rKCWlZSxWhKEgg6twb+RxGbD6sHIPyGHrCbHOpPL6+yyxfX91lBrhknmNRbT6IQRyd6crQWfqpY8yyLEJP0/1H1+F3vRCpO8RU2PTThYqZ2ufwUcTY3Dw7M6C33TifEOpkuBaV00cZhkcT6VbrIlX8cnRuuXF2Wk3ori/zK/3tIXqyy9wWOXyUZXi97UYCav0BwsPAWLRmk50VSoxutS4kwyATg4xw+ijDEEUvYza5Xpn/G+MHcouN8dW5TZsAAAAASUVORK5CYII=",
+   "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACUAAABACAIAAAASxSm9AAAB8ElEQVR42u2Wv0vDQBTHX6U4FbcOUVCRuEiGQkUKWuiuCNlEWuggnTMJGToJOnp/giCKToGieyEKUggEzaRBrIMdJJOdXOpw5+WapD+MNovvO73r3X0/977JtU1dPvQgQU1BskIe8pCHvEkpPTuDeSIPef/lvouDjXlW3LxOmMdJ4nAS1KTzTPXePmJsU4oVWjjmacS0lGFFp/szHvUNmHJYBJKTRAnUUf1JGQBQZJWbshO4BhvKah9yFC8dI0bHNSiG10qxwpChAIfdh5Ew3hYveB1sNN77yVxcI/DMfF09AYDdendcY9iyMXmOecqji4YVnylSkVVFVsW+4/AWm9fhAH1tLYO5BFvLce57W2/0zVgdANBKBdoiTYz3wdNWtP2waaQV4xHwCHhtvbFwtN3WG3QIVgfyElgd0ryjqZZ3a+HnGqmBVuAR8FLHby90narfGkfrfJtmfUJe4qlm6heOa8CJDQBQzfn2JzYA2CtzubUsPceeScJWJD8dzHNVehSPmb09I+CxDd+pQjXXB6Psao7nvGeSSCv//tHEqGitlQr+J+CR5t1LaVN8+8OiR6CwEd/XC+cXQ6a1UoEfiEUqyG6987q8W+se7PyWF1CmPnDxOLAf8/7g933u8B7/nyEPechDHvKQhzzkIS8pfQHqoN8uzUvgSwAAAABJRU5ErkJggg=="
+  ],
+  "kind": "public",
+  "label": "MAULIDUR RASUL"
+ },
+ {
+  "id": "0816",
+  "date": "MON 16 AUG",
+  "tag": "K/DA",
+  "headline": "Evelynn's favourite K/DA song",
+  "body": "Asked to pick from the whole ALL OUT EP, she said \"VILLAIN\". That's the one she stars in. Shocking.",
+  "pet": {
+   "move": "hop",
+   "trick": "spin",
+   "say": "Nails: done",
+   "cut": [
+    1,
+    4,
+    2,
+    3
+   ],
+   "dup": [
+    1,
+    4
+   ],
+   "cols": [
+    3,
+    8
+   ],
+   "mouth": 32,
+   "mx": 0,
+   "tall": 17,
+   "sea": 0,
+   "shade": 0
+  },
+  "mid": [
+   18.5,
+   32.5
+  ],
+  "art": [
+   "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAgCAIAAADbtmxLAAAAuUlEQVR42mP8f+QRw/sfDBAgyDHgbCaGQQZGHTTqoFEHjTpooAELAwMDg48qdskttwfIQQwM/lOeMzAwbMyRhDAg7MESZRuDeQdXGvJf+5kOFis8OsbAwPBwzWkGBoYJSv+wOIj+AeP/gIeBgeEUsyr2EKJPwAy9bM/4/8gjBmtZAtme2g2x6jnf8GZ7XBYPWMFId9CawjXahB110Mgph05u+z+4HBRlv240yvAWjA/enhkNoVEHUQIAM/JUYkwP6q8AAAAASUVORK5CYII=",
+   "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEQAAAARCAYAAABkUAr2AAABwUlEQVR42tWXPUvDQBjHnwtZBRcX6VbQIQFd9FtIshdcKuJ3yGCWOjg4S6FYRJxbXFxKZy1UhXaoYHUIDroU/ADnYC8ml3vtXYM+EApP7379P//nXhoEjPCqIb66buZy/d4QWq1zGL90EJQUNnToMhwRbHt3zaiYh7uP3HN2cou9aoh1WSY6dBnOsrtso5gyIzUE3zxrdU53/LK4rPEmjNQQtLehdTawxtsoxoYOE4bVLWOjmD+xZXidfbz/FHf4/QuXsV10dJgyXF6n+r2hvMPrKygrhMVREUI4NnSYMhAtSuVaJPc3zwTCqdePCnnRfwgbOkwZiC4i8GPY3KnAZJBwId1RXCjKpqkmOkwZLgsgi8CPAQBwFpQ1Q0UImS8yYxEdpgzmLXN6cQDdUVxwks6JuqIiRLaSJIYqxWSQMHXzanFkImQm8GJRU+lCyPjspy4j8ON0HnlIjg6XTjRCDI3wGKL5KpwvKQj8GBohBgAMtfYr6HSWCNAJGzp+GT/zDlfH0Jx5ue9q7anYkEjwEhl1ELzNpqUUY0MHzSBmiBguderjrcq+9Ieekkvh67dJMTZ0mDAQ62BUvTJFh+t/ZXwDzlytmiSAYugAAAAASUVORK5CYII=",
+   "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACUAAABACAIAAAASxSm9AAABpElEQVR42mP8f+QRw/sfDBAgyEFrNhMDfcGofaP2jdo3at+ofaP2jdo3at+ofYPLPhYGBgYGH1XskltuownoFJQtWTaLQYwDwt2/99zcuTOuTOgi0T4GBv8pzxkYGDbmSEIYEDYuPQZmohdOvaZaeG4M5qVr/Pmv/YwuBG+Q4wGoahQ+n2NgYHi45jQDA8MEYzYs9uHzliAHYfsw1Pg/4GFgYDj1SRa7/7B4a5DkB5yJxViS2PQJT414kiU8D+CUOwtN29Xd76IZNBgYXs1i0GaYeZGBgaEaquIbI+H+n7Ekw733DO9/6BSU4bLoyoQuZL3Vc77hUslIZH9TJz7PX6dB3VTm5uknWLLQlYYrCydRrb8JtwyXAn+dBp34POqnl675KRuvNCB7C5lLZfuQQ5JUa9DTJzGgNeB/a0B99QZGSABCyNaA/wwM/6MX3Ke+fRCbMAUffLhHvCGMJ7f9J0ZdUm6gvkwcLtmLTxbNm7yeKPui7NcR6bSLTxbhksLjFPLDk3hD8dn34O2Z0fbSqH2j9o3aN2rfqH2j9o3aN2rf4LEPAMTop2pCbf43AAAAAElFTkSuQmCC"
+  ],
+  "kind": "public",
+  "label": "PUBLIC HOLIDAY"
+ },
+ {
+  "id": "0817",
+  "date": "TUE 17 AUG",
+  "tag": "Quote",
+  "headline": "Azula never had to shout",
+  "body": "Her Avatar actor auditioned quietly. Azula was so powerful, \"she didn't need to yell at anybody\".",
+  "pet": {
+   "move": "hop",
+   "trick": "poof",
+   "say": "...",
+   "cut": [
+    7,
+    6,
+    2,
+    5
+   ],
+   "dup": [
+    7,
+    6
+   ],
+   "cols": [
+    1,
+    15
+   ],
+   "mouth": 40,
+   "mx": 0,
+   "tall": 17,
+   "sea": 0,
+   "shade": 0
+  },
+  "mid": [
+   19.0,
+   32.5
+  ],
+  "art": [
+   "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAgCAIAAADbtmxLAAAA/0lEQVR42mOMsl/HMJgAE8MgA6MOGnUQpYBFQUCJSKWtG/SrAy4OohAi1TWtG/TJcBBjlf+FQZ2GyPMWDR1Eh1SCP3IJRFmawFUGBoZZH7Tp5jjGk9v+45ITX7kMzn4ZHkXXKBNfuQzZejTXYHJpG0K4QqKwrBrO7u9qpVMIDVRI4CypX4ZHDUhIkFlSH21PONqeQNcQMvt7G2IxAwODdeUCCBcT4BInFUT3XFlaooNHhAW/fuvKBXSOMsb/m28RYytVIi665wqEAQ8STJER3ECDBwacjSkyGEOIUX7ZCjQh6bZLNEpDcKDw+RwJDhpt5KMWjFgjaDSERh00hB0EAFYgXQcCuuArAAAAAElFTkSuQmCC",
+   "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEQAAAARCAYAAABkUAr2AAABkElEQVR42t2WMWrDMBRAv4yv0BO40MEeMgR8hw5FpuAhUHqFDh1LCrlCoWumFJLFnjpnDQQSiDsUWujUUnqI38HIyLJi2fJ3AvlgZMvS433LSB+gJnyP49XTN/oeRzhiUHhYM1aviAIw3yEiYgkk3vctQuFBnUsBOkYyFB6dGTpRHaBNQjYiFB62DNZkkhpvnymrEwkvGVOZ6hzdOEoPW0ZFPPtIjCsYnEe1Ml2TofCwZbi6QYssb+Og+izuCZJB0wp38bBlOE1gcsyWP41F5Pnyc9NkKDzaMpy+awiKZA4ZjimBtqvZ14e08bBhOF1Xu69kKDxETHik3Ux14dYBxmkCEx4VLQCAd/d8sGQoPNR5InR92hMCpxvE6QbnO6xc4l3dsSoXYvK93Gcq5ak8VMbX7czIqPwhi+Fg/+oOB6UNUcDU4zNebyF+eCxY4zQp2ni9BYBfCEx/EoGHyljdj4wMt0kxpTsVfI9j9nKdV3dhSpYMhUcnRqnj4iwf8f7Xal9g4Q07GUabcttUhp8C4x8uxBASsRNX1AAAAABJRU5ErkJggg==",
+   "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACUAAABACAIAAAASxSm9AAAB4ElEQVR42mOMsl/HQEfAxEBfMGrfqH2j9iEAi4KA0mh4jto3at+ofbQAjCe3/R9c/jPzpK99p7YTZRCRzqJa/BHpLCaahh5h+4hxZlJuYOvd50m5gUTagewHAuEpvnKZ+MplaJbVbVi/MUdSuWAakVYi+4EJv2VoDAYGhnmT1zcFBK66wnB3Qta8yetJrt+RTXwZHoVpGSaYN3l9UkAgGZZB8zuy0chWFpZVw9n9Xa14Qo94uxkfxC9FE5IPMYUwrCsXwAU/fr925Q5OQ3VUAq9M6CIqPOVDTJHNPdqegEf1qisMDAwMYToobAiDOuXL0fYETBegWbD0wHOS7cNqLhkguucKfhEW/PqRgxrZWySFIRb74OYiW0AMQLYY4pXonitLS3RwiZBWXjcFBDYFBEIYyFwS8t//zbeI8dPH79eu1NQzMDCsMjFAFg87c4GBgUGnpVFfJg4lEZXooMUcxIssJAQdqk1wQXj6vPhkEQMDA5rFGP2Vz+cYqvSQhaTbLmF6DlMnWja4+GTRlWXBDAwMDK90kD2EHp7yy1bg9xZP7Yory4IZ1EUZGBgYbr4mGAwKd1nxxR9B+yBWEh/sX5oj8NlnpVM12t4dtW/UvlH7Ru0btW/UvlH7Ru0bufYBAFYxqYrBFkdQAAAAAElFTkSuQmCC"
+  ]
+ },
+ {
+  "id": "0818",
+  "date": "WED 18 AUG",
+  "tag": "Steven Universe",
+  "headline": "Spinel fooled everyone",
+  "body": "Steven Universe's Spinel shares her name with a ruby lookalike. A famous British crown \"ruby\" is one.",
+  "pet": {
+   "move": "hop",
+   "trick": "spin",
+   "say": "Real ruby? Ha!",
+   "cut": [
+    3,
+    6,
+    7,
+    4
+   ],
+   "dup": [
+    3,
+    6
+   ],
+   "cols": [
+    2,
+    9
+   ],
+   "mouth": 32,
+   "mx": 0,
+   "tall": 15,
+   "sea": 0,
+   "shade": 0
+  },
+  "mid": [
+   18.5,
+   31.5
+  ],
+  "art": [
+   "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAgCAIAAADbtmxLAAAApUlEQVR42mP0m/yMYTABJoZBBkYdNOogSgHjysv/R0NoEDsoTPjLIHIQxDVobhpIB616ywMn4YAFxck6MKVX6OomlFx2ctt/BgYGM08sqk9tH81l8CgbkMCARwuy7SwDEgxoKQTChThrsEYZnQGeFMJi9vf2aNUx6qDh1UD7/x+1gbYFNY37qGLRREs1GA4ajbJBX7nSrekzZHOZlU7VaAgNKQcBAB6bLe7RBxu1AAAAAElFTkSuQmCC",
+   "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEQAAAARCAYAAABkUAr2AAACR0lEQVR42u2XsYsTQRTGfwlXWV1jJ0TMwaGZYJVG19YmRSIxzYKFYOUfIHgXMSA5wT/A6kBFSXMGr7g0tsbGqyRrjuApHsghpAlc71hkdzK7mc2t2QmC3IOQnfne+/J9b3Z2snAWZ3FqFPJVaRv7VzpScxTyVSmllKbkv8HSCrGhwwZHFoBPb2JXTazdil9Sv66Qr0rv8B1xP5YYS6nDBsdKMPbaNYSL/PJtNxOI7Tp1lV8mjHntWryoRc3Y0JGSQzVkc6tIRRQBJEDXqZN76cLeV47e7tN16pR9rCKabG5Ba6Nv3YwNHWk4sjrReukCD+5uTyd8Aj1CuNFMk2A/B0Jyt0sEwgJsIqRo5EmrIw3Hij4Y7v8k6Fq516SrYeXeDhXRVDlzhZS2efbi3lwh83hs6FiUI9SQH+Pv6loROXVFoOMXVy8tzYwNHYtyqIa0Xv0CzsFw5M/0aVFDuDtM9rq2T9fPw7C/FDM2dKThmN4hfrFwO+oBqX+bsGWYmdbOnhxJc3Uvel2UI4rPPFSNR6bfhEQxHMFwhHA7obpoU4XbiTcTzTPoiGJx9ZNTrxOq0cc6HrpDxgeHrF5eg4HAawi44hnNeO0aDAQMYJzZTdwn00qYwoaOgMNrPIYBeO1pzdHzLLn7v0McXkMwPphyZAr5qvQ+vJ4Rd/3mUz6+f3jqvLhxB4Deo6vKDBAyMxN+TmDGefJ5ItKCjtQchXxVyuMTKY9P5DWxoa71j2k+mFPvEAnrTPNRDhs6FuXIpH1r1f95/g8cfwA+9xUAmdVMPgAAAABJRU5ErkJggg==",
+   "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACUAAABACAIAAAASxSm9AAAB3UlEQVR42u2XP0gCURzHv4ZTNLS0BQUaUT6pRQdzDsToksPFLWkVnA4ygoPQwCloFSoIITRqUIJmW3QpPAQ5iaSQoEWoNa7h5Znnqaepi+/H43Hve4/f593v/d6fM22f1jBGm8J4jfEYj/GaZroqKiyejMd4k8EzL76yeA5szvWv8fEoTIMcIS//OKPWzXxpGZGn0fVumEid73N6mjBNMxjytTsyLvY3f8GQT6rcaBwZF3XWX+8A5i/bNWL19eypOztm57fcMwhSkicBn3QSB0DCQtbtp7o31BSlJP+L+ZaxtaQDzsjafOlkBzE7R+wkLADIuv0L5wFk5Gq6kHX7qcgR8SCGaKTYez8zmGnLjnnBkYif7dGRVtMF9ZWwmygX3lp6Z+T/8qhHjojenJhtiN5ciiOiFjaU/eyl/kwLR0RvLqXCVN3o+WCkU/TiHZhG+QMAUIyCJ4GUlOSBxoQtz6FcHBqPkkjgmuaqWmvEEZ4PFDPI/VpRlC6pRcJC7nBtdsWKEgGAVUnHR4kAqJtuAbiPnqTKjU6KqitS6Wo2y45S+/xbXCTSRbFZdro7NBrPjc1j+vBwv6+rqM0+42lwq+y089FgTu7/kclFIuw+yHiMx3iMx3iMx3iMN7m8H0HGFx1GW0BfAAAAAElFTkSuQmCC"
+  ]
+ },
+ {
+  "id": "0819",
+  "date": "THU 19 AUG",
+  "tag": "Quote",
+  "headline": "RAYE versus her own lyrics",
+  "body": "She started forgetting them on stage: \"This is not good.\" The fix? Point the mic at the crowd.",
+  "pet": {
+   "move": "swim",
+   "trick": "bubble",
+   "say": "La la... what?",
+   "cut": [
+    2,
+    3,
+    14,
+    1
+   ],
+   "dup": [
+    2,
+    3
+   ],
+   "cols": [
+    1,
+    11
+   ],
+   "mouth": 48,
+   "mx": -24,
+   "tall": 17,
+   "sea": 0,
+   "shade": 0
+  },
+  "mid": [
+   18.5,
+   32.5
+  ],
+  "art": [
+   "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAgCAIAAADbtmxLAAAAuUlEQVR42mP8f+QRw/sfDBAgyDHgbCaGQQZGHTTqoFEHjTpooAELAwMDg48qdskttwfIQQwM/lOeMzAwbMyRhDAg7MESZRuDeQdXGvJf+5kOFis8OsbAwPBwzWkGBoYJSv+wOIj+AeP/gIeBgeEUsyr2EKJPwAy9bM/4/8gjBmtZAtme2g2x6jnf8GZ7XBYPWMFId9CawjXahB110Mgph05u+z+4HBRlv240yvAWjA/enhkNoVEHUQIAM/JUYkwP6q8AAAAASUVORK5CYII=",
+   "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEQAAAARCAYAAABkUAr2AAACDklEQVR42t2Yv0sCYRjHvyfiIA7+A065WCcItlnQ1KxIJ0htTY0NTabi6NDY1JaJCXIuDTYF4aYQ9KYENjdE4ORqw3Fv995v732j7IXD+/V+/Dzv+/i8d0owta2N/BIe7eWtL+GHmwiPIAzJDCCP156y8u6RqwxvMCI8gjLC5hu6nzHumfUpsnQbFF6PoIzwT6S7iGB+q1kG5Obh/U+IifAIwggzqT5T0SXa8f64DgC4z2qfigx6DXsqGvmCY8rzBCPCg4ch2QGcGgMC0MgXmIK0koiP/kE8eBmSGaAkBtrO6wdbF6KHdH9/XKdB6iBeEREeAMDLCAHfgsqipXU2AYyzrSxanmmuJAbatmgxm/G7dF61r9JlmtdDBCPELIXlHuRyz/Y4nkpSgD6iIkX8Ni8Pczx2x26MkF+R+XRGU00PzEki6KD6YaziYewrl3sg7SLkcs+VQQdEGT2BVGog7SK9SNpFkEoNmMiIp5LM7+/s+Xbl2fUTjAgPI+Nu50Dr3y4CExmkUnNl0Mpc7as0nefTmSVNjYVIB8TOO7QgVvsqlNGTdsOmqbJOZHreOCCZSArNdIkprDweImKxPrpHD4Gs92w30yU00KHvJY18YQkqQlgRaWYRyURStksvj4cIBvMMcHV6AgAYDkfI5bYtHY3njy8uYfdAtO4MR5BTZyeJ/8KQVn199/tfyLoyvgAYBTz3faNjvwAAAABJRU5ErkJggg==",
+   "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACUAAABACAIAAAASxSm9AAACEElEQVR42u2XMUgjURCG/xwicihEO8GARa4IPFGIXRCtrIQkBFYQ7w7ESvQQwTSKimCTQoKKlQhqFC8Y18BxcFaCWqhRTnwoYgoVwULEcIHFLhYvrkvcxN1jIxYz1ew8dr6dmX+WXVtm5xoPjxBWWVZs/xPe14hHPOIRj3jEIx7xiPexeCUA0PZF//DXhfaK9QfzZeHhkBke4J25BRDvrRaO8HNgfHspXxbW9JUvTJngaS0eqPDG0q/j0fvyosxPF2bWatNHAK7WDgCE3aU69cUDFYVTLG/dmkJ6L8ungP1/DuBKh+eNpeO9+h1j33/wpBzlANB6OAZg0z0GQGIQQbTIzOc3opq394H1B1WYIAkYgCiHxLLxkQ25gIBVs2V2ruFx5NsHLUxy/AGA87sXBX3uFE7rYfYhxn1+Hg4NzSkF9anuWc5/23MRACQlgvPcmwVGUiIpc/tuwFhHDABfCWh9u8spKRF1nKpNDFYV5X8zdZYULRUisuz9KSX+8uFRUZyojA+P4pTZXU51isGTnxb0k4dDzOfHhgxAUnjqLPmss6Td5VT10lDqUsVizfyydbjznobq2sexaoFeRIlzAz0AdncTHk+j9lREVlHVbWzfbXu/M0aK6+rLInNIwu+enJ2flo3ksXU0rxtv6fHN4utgfc03WL5//5Fan3d5n6DvJeIRj3jEIx7xiEe8j8N7Ago+zxPaTvFnAAAAAElFTkSuQmCC"
+  ]
+ },
+ {
+  "id": "0820",
+  "date": "FRI 20 AUG",
+  "tag": "Space",
+  "headline": "Uranus has had one visitor",
+  "body": "That's Voyager 2, launched 50 years ago today. Neptune has only ever had the same one.",
+  "pet": {
+   "move": "float",
+   "trick": "spin",
+   "say": "Still playing!",
+   "cut": [
+    5,
+    13,
+    4,
+    2
+   ],
+   "dup": [
+    5,
+    13
+   ],
+   "cols": [
+    5
+   ],
+   "mouth": 56,
+   "mx": -24,
+   "tall": 17,
+   "sea": 0,
+   "shade": 1
+  },
+  "mid": [
+   18.5,
+   32.5
+  ],
+  "art": [
+   "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAgCAIAAADbtmxLAAABSElEQVR42mP8v/mWTkEZw6ABTAPomisTurA4iFJD76wnWy/WsGDUVg5gGEyAiRYBgDUuqOMgHZVACKNuw3riHUFJuhxqUUZ/wMLPqUVF4462J1hXLiCoLH9568TIauxRZqVTRakjLrda61bTJMqOXm4lPiTgbDJcg6wdi4Pg7oAbTdBlxMQLftfgchMTVi+iicDdl7+8lfJIgXgGl5eokIaGebbH4qDQXWkD6CDGKPt1yHzT5UYQxunIc7S2e2mJTnTPFQIOgriJDq4hIcoKzv6idcBgRgg+B0GC0X9KII0cBI8miGvQ3IQlyugJMJMHnbI9cngjszETKxVCyH9K4Mac9VTL9v8338LMewNZDlX5X8Cv4sGHe8QYpCCgRKSVaAaiaWShok1EAvwGsmB1ONUdgSeQcIYQrR1BZCCxEJlERpsfow7CBQAXG3OwtK18mwAAAABJRU5ErkJggg==",
+   "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEQAAAARCAYAAABkUAr2AAAB3UlEQVR42t2YT0sCQRiHfw579OAlwlPBCiFKp44hRscOBtJF6Qt4iP0AQV9BOuwXiLyEoIfOBQVdAkEMLwp5ij3pwXN2sFlnxtl/zhuEAzLrvL4Pz8zs7ryYKtjnC8RsH+NOCn/UKDwoGJbtuLEA014fBWChA1KIUHhQMCwAqJezAID7569I2KBVBQAUa1hwEIUIhQcFg/GgCOjuz1fXl30JMhuOgIMdDFpV6c6ol7O+TBwRNZ/Kw5TBggC8r9wdSpBMPodZ500rYzoZCg9TBlN3qPKZlnpd80ERu7LJopp6mDJYGCisZfI5zIYj/zmkngyFxyYMlvR4nLgMEzc6jWIyFB5JGf63cbOBcbMhBXVjZ68PxjUHxWSiPFRv3ZiOweLCeHs8vgiVMF1U8fdirzKiPGzH9fP4h4+FMSwA6KY94PoGlfmuVODYjruMwUPpN2Gv8R1rB7lAkkWl8Fgxlnm370+4OjqRYqUXL5BhAfAFtO8CP+atHZ2ZfA7FWhu2c0oyGQoPlcEXIy6D6eoEacU1MQ5QhYMmFBQTRag8TBlMrBPEBH6t1hAioFhrr5XfOoZOgp8yIoPCw5QhvVTFBDVZPCqDFmMbGNa010903PHbW5TYJkbqv/wP8V8YP4Wq/mwYbCUsAAAAAElFTkSuQmCC",
+   "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACUAAABACAIAAAASxSm9AAACd0lEQVR42mP8v/mWTkEZA70AE6mW1W1YT6odV+4gtDBqKwdQ3RN1G9Y3BQRi9x9pLp3QRYwyXJYRtg/NAszARw4rYgBNwhNfemGgLxgW9uFJVkzEZx3iAZ48TcA+HZVAknIC1cIT2clwT+P3PVYnEs4PVyZ0UbGAZfz//7+1bjWtk+XR9gTrygUMDAyMVjpVo/lv1D462nf0civN7TvangBnk5SdmMhzKSQzURqexLg0f3krSRagqWfC6i08Hp0YSVphhKaeQPny8fs1/Mbxc2rhKb2wlJ/47RNJz8Ej+/78pXcHZ6BZDE9KWK1kURA2wWPiFwaGaAdJBgaGpQee46xAlgUzMDDoRK3Vl4ljYGCI7rmytEQnuucKmslLDwRGO6wnKj/ALduo8AXKiL0El/1w/Q6DuuiVZcEXnyyCiET3XME0JNphPVH5D80yCOm/WA+uQEBT5cOG42hWkpDfTZcbYVXq/4AHTqIBqJVklC8Qy/BbiRUIaKp8uH4HEpck2Hc68hycJBI8nMb0cBoT+eUnpmV3J2TdnZCFi+t9ZDUu0zHDibTyGtkaONhqE4rHMjQrWQjasZHnJUNNvf8XcQYGBuWCaRByI89LBoaXdgwMDAwM8ln/sGo8HXnOdLkRWmgRtg9iEw7Bl8i5UEBTBZ7rcUUNlvBcWqKD4j+krI1LEGIZmekFrXSAZG24BRAGcn6HW4bmOayARUFACV/jGtVWNJvgOQ9imb9OA0H/EYi/9+cvEe5aRK1lYGAgxjIU+x58uAdnwz0Nr25wpiZs1mA1Clr/VflfoGd7kAXZLaPt3VH7Ru0btW/UvlH7Ru0btW/UvgG3DwAHtvC+GxBllQAAAABJRU5ErkJggg=="
+  ]
+ },
+ {
+  "id": "0821",
+  "date": "SAT 21 AUG",
+  "tag": "Quote",
+  "headline": "Haymitch's second survival tip",
+  "body": "\"You just remember who the enemy is.\" Slightly better than his first one. (Catching Fire)",
+  "pet": {
+   "move": "swim",
+   "trick": "bubble",
+   "say": "Trust no one",
+   "cut": [
+    4,
+    14,
+    5,
+    3
+   ],
+   "dup": [
+    4,
+    14
+   ],
+   "cols": [
+    2,
+    13
+   ],
+   "mouth": 56,
+   "mx": 0,
+   "tall": 16,
+   "sea": 1,
+   "shade": 0
+  },
+  "mid": [
+   18.5,
+   32.0
+  ],
+  "art": [
+   "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAgCAIAAADbtmxLAAABKElEQVR42mNcefk/w2ACTAyDDIw6aNRBow6iNWC58vjzaAiNOoiGDmry5G3y5KWpC9CsGHQhxFi77dNoGsKXGFgu3v2CJrQxR5KBgcF/ynMaO4mXgYEB03aWgQohXB5mIV4prcFF4UP6b+2gacgx+NeAJ+cCBwtoCF0UPsSw1m5gXQN3A85ctlHhCwMDw6Qz+6lrMUFjmRgYGPTf2sGjzDH4F0T1wzWnqesUXMZCrIa7ARpCEw6cQGZANFM9eLAai2Y1o9/kZ5DkDYlI65lsEOk2he9VDzgxDf0SYkGhm/JMHCFsnjUnjqb/gtgIZ7DwrDlRsNzidOQJBgaGguUWp2eew28iz5oTFIWSAooJBQ5QG+EMxij7daN1Gd429YO3Z0ZDaNRBlAAAKal5R0Ss5o8AAAAASUVORK5CYII=",
+   "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEQAAAARCAYAAABkUAr2AAACAklEQVR42u2Xv2vCQBTHv1f6T3QoLeimQ6fOXbuUZE0dxMHN/6BYGvoHFNw6iEMVnJLJ2VWXCsYtQkuhQv0jroNcvHu5RJNLB6UPAu8udx++d+/e/QD+TTFGKyoliwPAYukz4dPyYumzvxZWhA4jRqVk8UrJ4sM558M5j/y7zrdSFr740liyT8tpgzDVYcJgAtD2PQBAf7zC/c0ZXMuOiW37XvRfmGvZ0SwLqGC5lq30EWXxT45YUTpMGacyAEAE6HY8XN+qkGp5OyBdZKkQeeDuy7Ztf7xSOK5lKxOZV0cRYzmRRYoB6AAAEIReNEDRfpeQIFQ/17KVqFAz0VEIQ+SSyKd9TM7BpBydjHb31+W0iY4iGCe6/Mpi8r4gVkYQ6qNCoyNWStv3UISOIhjKrizPGp3hpDaiv0lk6AmUxegpk6Rd1y+JEQNRX657n/ykHnV5J7UoHTqG3E/HlxmMAoOHx41Tv4qvqd5ss0M/PynV9NgNQg/Vsg3Zl+veBq+oOU1tXxMdsdQkjM/6ABc9J5XBJiOuCGm0NuJ1NpuuUXOa6HbU/42WDdPB6JhZdVDLw2DDOee6zUUGzaZrAEDNaWrP7ssvcyEf5/pNLouOpI0yC4PRO0Se2x29VB0yg+kuVnLDJF93bT8GBqMvQ7qMaEc5GvSleAyMxOd/mu377D5Exi8Nx5azZSGOaAAAAABJRU5ErkJggg==",
+   "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACUAAABACAIAAAASxSm9AAACKklEQVR42u2WMUgbYRTH/ylFELplEiMIOpXAlWKLoEQzitDUhA6NEjo5FFOcS4ko6iyeFFxEAkFKSy4OHTqZBicNJUczGogovUEyVSgI0g7veH5+nucp6tL3yPCS+9/7ff937/suoU8//+Ie4wHuN4QnPOEJ767iYf3gt/RTeMITnvBucH4GlxazGQBJM0+JmifNfFCe3Tj2ubw51QEg2jsGIFeyAMy9HMuVrELZGR/uoJx+JH3P9EfPCokVJ6i/aK9blBhcfW7JFRTKDgno0kXkNfrJMABkaM20no94CzyDnV1jXgplh9auwQDU9yyySxq1jdRJLUIvzF8+HacGEqy+ZwVpA4G1xxbUHw9CwGB9YsW5CPP2p0Vj6S31jQeVjapfKfcZFjtcMVox1188dXKZjkpQObWBnNd2jq6EAZge7nf9EdnHnDsaH2YA4M2Tc4r1GoDo/Ky2Pk9zfvths/s40Xy0Zp7NSDTrMTK1x50T6UlVttBwlqtb7/ril56fRivG/YynTparWwD2v+wCaHadfXIlS2tjbedoIj2ZK1mqTAuqzAh3XtivHa58/3bK6tHtz+qg05ZXy/HZxvP5dfAVAPanVjZasXPPzw5XBlbbSLfY/ed9sx2AfZjXkJ4Jw9ROajAAofRQ8dnG093XPwBwovIIyee1Bla3nRHJqHepBTkJpYeKAfcyUT3DiGRu//0XvKgfr9mqyv8X4QlPeMITnvCEJ7z/l/cPOv0flfNakXoAAAAASUVORK5CYII="
+  ]
+ },
+ {
+  "id": "0822",
+  "date": "SUN 22 AUG",
+  "tag": "Alien Stage",
+  "headline": "Luka's worst enemy: a lamp",
+  "body": "When Alien Stage went 3D, too much stage lighting made his face really hard to see.",
+  "pet": {
+   "move": "hop",
+   "trick": "zap",
+   "say": "Too bright?",
+   "cut": [
+    12,
+    13,
+    15,
+    14
+   ],
+   "dup": [
+    12,
+    13
+   ],
+   "cols": [
+    2,
+    15
+   ],
+   "mouth": 80,
+   "mx": -8,
+   "tall": 17,
+   "sea": 0,
+   "shade": 1
+  },
+  "mid": [
+   18.5,
+   32.5
+  ],
+  "art": [
+   "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAgCAIAAADbtmxLAAABaUlEQVR42mPUVg64MqGLgYFBp6DMWDXCcJ4FAwPDHNsCBgYGuDgDA0PK4Qk0Eo+feu7s7RVwcSaGgQZnb69A5jJqKwcg841VI9BU0BRgWjeQIYTV80yYAWisGjGArmTCdDWcpGnY4LKCCVcSG6hwYhqQpIM1f0EACz+nFprQnSeXVGT0IDrvPLlEO5dhWj0AIQTxKsTb5ESZiowe3AgqugaNPTAhhOYC0kIITTUVA2mw5DIigwefgwYqkJiI9BPZbiI1WzBG2a+7+GQRmqi+TBwDAwML5y9MDX++s5HkIDyGYLWXBcLy12mAi2680kCt8CfoJUx78SVqrIGB1Y6hkcvIi3EWMqIJYhN+o3EFJAvnL2SNmPZCHbTVJhQu5H1kNS3CBmsIYdrLhMzHdAqeYKBWYkKzl4k+SYf4IoMFa+ihmUJkgiAPoNnLWOV/gWEwAWiUiU4XQBYdQC6jlU7VYAyhUQeNOohsAABovKhl8ZZFIQAAAABJRU5ErkJggg==",
+   "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEQAAAARCAYAAABkUAr2AAABsElEQVR42t2YoW7DMBCG76LwlfQJOqmgQQ0emAZW2GlstAOBe5TBgJWWTSpMQTUwnGkgBQF9gpLsCTyQOrs4duLY1qT0JCuR7Pvy39m+OEGQ2GyyZPw+SyMIwrjqOxy3CP9kLnQYMViRMApgRcIYY+VVaPQB1E8mhDfux5vKx4UOWwaKQWRpBHB1D/CzU2Y9CONGdlmRMBwtUIdD/amfCx22DOwL6BJjG4wLHTYMFPdZX6NibINxocOW4VHY8+drY1CWRqDqkwUThDEE1w/ltaOJAVCe+DyuQ9ZH/Wxj8WgRert5UWZP1cf9bYWIBbqvFl4obWPxaUGjs6CaHQAAyE8QPL2XRWi0QFoYTYW40NE6VpPh6+zzGiQ/AUzHtTGugzHV0eWrw/Do0qWHFr7Ps81jnT4dt77uVILEZKiCcaFDZFTJ0GB4qiCyNJLOaleVbgQPUBdyToZuUk106K5QmaHsUNUAnJ35Epcdqi6F4Yt7+HDc4myyZN/5vGJ87L+krzjqdykMZVGljqY2RIYyIbd3c2tRQ2Rg29fqavW399bruPen/xAZqPsvwfQ/yNAYvwyxc8XysxLoAAAAAElFTkSuQmCC",
+   "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACUAAABACAIAAAASxSm9AAACdklEQVR42u2XMWjbUBCGT8IU3CVevHlLhKF5JNRvKU2aUjJ06OBAKYgUkiEZAl0ydcjkuVO2aKgLLrQYSgMeOnQohdYZXdKgxSSjtyzpkkDI0OHE5fVJenqSJXV5hzHWcbrv/nf3nixrfnbN338DAGz3NXfc++8eAMDbR7sAQH4A2P65n83PHbf3qkV+G4o07rij077oseZn19QR+fLsMsVF8Eanfe64xRVhh4ui72mUxWWI0CeCC9eXS9uk0hN4hUq0yxSXzFN0XgFTrI2du7Is+qToHBtZmane04lTh801FsTLs8lJXHzsep5NThQZ85/PMCASOddYSFWKrr68VE41n5H4yEK1eEVItMsUl5GnmJFE9Tmfn9PqS7z/fz4fdIqr6GShrtC56o92GPcynK7JvKPhyqZ7gTB/tAMzT+HPV0RiAOMeIo+GK0vLP9TZrPXHh8lFVa8lmGSIvLm6k0//1DDUqvkvOVnf78l7/fYsNjam1Ycp8P1DFBR2JsKCeQkroDs/DO7isOAbkGSSs1K97vVrL9uXcQuz2NgI5rPNOuQd+Le/ESZOoyQxsPE5W/8MAASLS5txv9PmQxg06yQxe//oZu64BGDcY9zzPz6/jWvWaQvq7ndxDdUWLOP4PCyOqqSNGE4b8L4svyDXs+EncVl6/dqme0ESA16zjkhsG4rDSBEppf3nPMNrMUIaGXx/PB638PL7t1/S+UmRYi+ktJW0k0KYjP936VdYWaQ9WW2lAktprb32caoCB35nayvYed2uJ+6wFM/b+kFN9Cou26zT7Xr4QZj+vQBgPWR7UKLZUK4ZnuEZnuEZnuEZnuEZntr+An/fG0k0SAngAAAAAElFTkSuQmCC"
+  ]
+ },
+ {
+  "id": "0823",
+  "date": "MON 23 AUG",
+  "tag": "Greek myth",
+  "headline": "The best fake name ever",
+  "body": "Odysseus said his name was Nobody. The Cyclops yelled that Nobody was hurting him. No help came.",
+  "pet": {
+   "move": "hop",
+   "trick": "poof",
+   "say": "Nobody did it!",
+   "cut": [
+    15,
+    10,
+    9,
+    1
+   ],
+   "dup": [
+    15,
+    10
+   ],
+   "cols": [
+    4,
+    15
+   ],
+   "mouth": 88,
+   "mx": 0,
+   "tall": 17,
+   "sea": 0,
+   "shade": 0
+  },
+  "mid": [
+   18.5,
+   32.5
+  ],
+  "art": [
+   "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAgCAIAAADbtmxLAAAAw0lEQVR42mM8ue0/w2ACTAyDDIw6aNRBlAIWs7+3R0NoaEXZwFgrdhLKeGU+CEII7ho09mCNMgUeetv5DZWL6oDRXDYYHcTljJ3NwMDAwMD4//KzRRvZkIXi/H8NYAgxLmx5g1VioJyFu2AU5qW13Yvm/UQPhSR2lpunn2BXnqRMZ9dABFnUTWVG6zIGBgYGXDEzYA7CFTODry5TEzyHJnTrvRGtbT2x/riaII5y6PjUXaN12ZByEKOVTtVoCI06iBIAAPyXKnLSvkcbAAAAAElFTkSuQmCC",
+   "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEQAAAARCAYAAABkUAr2AAABnUlEQVR42u2XvU7DMBDHz6ZvwCOUSkhlQigMLQ/QrRnYWIi6RmLlCVgrZQ8Le7rQPkDUIRHKVKRIlEfII6AwUFvOJU4cxx0acZKlxh+//u98vjgEkI2H81x89r0AHNcuzPn8XhE4spnQocMgGOB7QaNYx7VrxXR1xoQOXQZpAlgzgHijLqarMyZ0dGFQmWBr9tfw76YUlQnB5ntBKZNM6ejCoDIAAMDVhc2bzLFjOiPO19XRlkHbpHmbHdYJqkwHW6uiQ4WBeSKDsgInFj18zhbhstSPz66JoJrQUcd4n97DIlzCbh9IGYPSzv58HUAj2O2DApiPnY1Kzh2E8KDEm2I2qDhjQkcT46mBMcBpzyY4rg3ijovPaZIVXq/YKR1nTOjApsMg0TqvrQPsvInANMng8vpcuaidEoMHBEdR5R6B5/eBUcqQ8O0FAADuHp61r92nzOABYYuxTSY3sN1+VI7hP+oDg6ZJxgsLWyQaBojjbG2fGKTqQ4xF+TWKef/jrcWjiD/Uqu4XvWCMh/M8Wue8sWDJ+vvIoPBvBfsFJfA/ZNHnv7wAAAAASUVORK5CYII=",
+   "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACUAAABACAIAAAASxSm9AAAB7UlEQVR42mM8ue0/Ax0BEwN9wah9o/aN2ocALGZ/b4+G56h9o/aN2keT8oVBgWc0PIdy/NECfNsLZXA5o8kw/r/8jEhDdAKy4Ox5k9cn5QbCuVc2TMNiGTYrWYi3bN7k9cgiyFydgEAUKymMP0zLzDwZ0OxG9j014w9uE4Rxajst0wvEDh0VaMxdubPezJM0K1kYhHkJBKZtLFpgYgXzJq/XCQi8cngxg3AAw+MNUFHZAIz0+ezzonk/kYXiktjxWGnmCfVfyuEJBZLycM8l5QZeObyYsP/QLGNgYICIYNoKacmd2q565Q7U7lPbYYLMqtSJPx3bWDgbYmhSbiDcr3D2jXNv4YrhvsT0SVwSO2OV/wWsNrVOV2ZgYDh1gQdrqoEEKdziG+feahgJQ2UNvmC1DOo/dVMZgoGA7CdIMKKlIA0jYTQ1FOUHiEGHl7QzMDDYxlTiUQMHN08/Id8+iE3IbGtrk6NHz6ApQ3YKrmAjUJ7dOPcWkhYgdsDFkS2DiyMrxhmeaoLn0IRuvTeCs7vmpyA731bR9fCS9vknT0FEEs3NIH6a3zeNgYGB4eQpBgaGuCR8uZDx+NRdxARpSt805GwwpygLU2Qw1u/E+o9q9lnpVI22z0btG7Vv1L5R+0btG7Vv1L5R+waPfQBWXrycBEyTywAAAABJRU5ErkJggg=="
+  ]
+ },
+ {
+  "id": "0824",
+  "date": "TUE 24 AUG",
+  "tag": "Charli XCX",
+  "headline": "Awkward, then a remix",
+  "body": "Charli XCX told Lorde a song was about her. Lorde offered to join in. The remix took three days.",
+  "pet": {
+   "move": "hop",
+   "trick": "sing",
+   "say": "So sorry! Remix?",
+   "cut": [
+    11,
+    13,
+    9,
+    15
+   ],
+   "dup": [
+    11,
+    13
+   ],
+   "cols": [
+    1,
+    15
+   ],
+   "mouth": 88,
+   "mx": 0,
+   "tall": 17,
+   "sea": 0,
+   "shade": 0
+  },
+  "mid": [
+   18.5,
+   32.5
+  ],
+  "art": [
+   "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAgCAIAAADbtmxLAAAA/0lEQVR42mOMsl/HMJgAE8MgA6MOGnUQpYBFQUCJSKWtG/SrAy4OohAi1TWtG/TJcBBjlf+FQZ2GyPMWDR1Eh1SCP3IJRFmawFUGBoZZH7Tp5jjGk9v+45ITX7kMzn4ZHkXXKBNfuQzZejTXYHJpG0K4QqKwrBrO7u9qpVMIDVRI4CypX4ZHDUhIkFlSH21PONqeQNcQMvt7G2IxAwODdeUCCBcT4BInFUT3XFlaooNHhAW/fuvKBXSOMsb/m28RYytVIi665wqEAQ8STJER3ECDBwacjSkyGEOIUX7ZCjQh6bZLNEpDcKDw+RwJDhpt5KMWjFgjaDSERh00hB0EAFYgXQcCuuArAAAAAElFTkSuQmCC",
+   "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEQAAAARCAYAAABkUAr2AAABwElEQVR42u2XMUvDQBiG3wvRgru/oFIsdSg4qX+gDoUOLa4OjmK7KBUUh4LtIij4A9xTsNhBVweHQoUMlrSF/IsiVMFz0MRLenexvXNI8YWQ3H25J+/33ZfhCBhlkgV6+rCKKNVyffTcFsEfSYePWRlEBqjl+v4zG+sOXNyX37lmVJPR4UOFYYYN7azUAQDOqAPL5ifTHVz8emdFRravFoBygYp2WMWHCmOiIM6oo9zyOpLR4WMWhsGbLGUbKGUbkXMyIzoS0iWeb1EuBm0P6bQwVqL10xaVx2HfZ+88Bm0PqYhh2VV/nXd5c2GGSfKpwD+cbibwcnIGpzgGAFh21b+nmwmgCWD5532STxHaHtIwh2dKVlQdPsJcn4ExLLuKpX0Xr9fJQOwQ5wGG6Rlaqxx9tfu3Ae6v4MUeg/O6klH1EcXwiiFjGKLqTiu2XZ3iWJiQLKbDhyrDDLfr3sZd5KLNxmQhSD5FMskCVWXo8KHCMEQVfarvSsfsjswTwxAtvlxflI5lijPDwL/kBdk6vgEAVJ7fpGOZ4swwomCi8W8UR8bEWebg9iPyA92BPB5nht8hPbdF2JOpTKKj/zwwPgEJd7SJfMYhPQAAAABJRU5ErkJggg==",
+   "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACUAAABACAIAAAASxSm9AAAB10lEQVR42mOMsl/HQEfAxEBfMGrfqH2j9iEAi4KA0mh4jto3at+ofbQAjCe3/R9c/jPzpK99p7YTZRCRzqJa/BHpLCaahh6W+ohIZyblBtbu0MBlSrPHjXmT1+MJarixBNKn+MplDAwM3kdWI1vW7HEDwoALnrl5d3v+bzxW4vQfpmVwEK7SzsDAcP3LydUX0FWeudlLWnhCjH4ZHoXLMohN1MkPcKOR7XgZHhV19ioEwQVDDTpCDTpwcYnyH5o/xFcukw8xhXOPtidYVy7A1BZq0LH6QgV6uvh7m7B98iGmyCYebU9AlkaW0lzDfqWm/nrITwYGBohlqy9UaK5hZ1jDwCBKbn5AAxDrdQrKGBgYIDahRypE8CCJ5dnR9gQ0n5EHonuu4BdhIWgEPEhTLDfhUmMFSzRLS3SICk+4oWipAzOxIKcgtNQE9wrcVohIdM8VuAgJ5TUkwCcYs2FlD2T9DvcWptdJsA8SdAVnf2FlE91f+XyOoUoPWUi67RIxyQfTJrTEgjXtYEmfT1GtZ2Bg4Km9xsDAkLf+Hy5HnLnJwMDAoPD5HHXi70tzBLwOwgq25//+0hxBVPvMSqdqtL07at+ofaP2jdo3at+ofaP2jdo3cu0DAFIer00G9MepAAAAAElFTkSuQmCC"
+  ]
+ },
+ {
+  "id": "0825",
+  "date": "WED 25 AUG",
+  "tag": "Wicked",
+  "headline": "The Wicked Witch was a teacher",
+  "body": "The Wizard of Oz opened across the US on 25 August 1939. Its witch was once a kindergarten teacher.",
+  "pet": {
+   "move": "hop",
+   "trick": "bubble",
+   "say": "Splash!",
+   "cut": [
+    2,
+    6,
+    3,
+    5
+   ],
+   "dup": [
+    2,
+    6
+   ],
+   "cols": [
+    3,
+    8
+   ],
+   "mouth": 32,
+   "mx": 0,
+   "tall": 16,
+   "sea": 0,
+   "shade": 0
+  },
+  "mid": [
+   18.5,
+   32.0
+  ],
+  "art": [
+   "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAgCAIAAADbtmxLAAAA6UlEQVR42mNcefk/w2ACTAyDDIw6aNRBow6iNWCR4htkDkLm2MhBGUceDbSD4E5B5g6IswZfGhqQOMKTNljoHAAE08ZgjTK6AYJpg/H/s8+jJfWog6jjoIeVm1Bkzj6nna147GKawPB2AsPbh5Wb5Nv9HlZugnAZzj5nMJakkZtw2QXhMvY/ewBRF1h5dH27NVxbwdlfDMaStHDQBIa3mHZNMGZDjzITyVvI2kSPLp3A8JYWrsFqF6JgnHDgBEL1gRMMDAwFDhbI+gsYhKnrGmS7MLmM8stWjGb7odUekm67NBpCow6iBAAAR65d8JojFl8AAAAASUVORK5CYII=",
+   "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEQAAAARCAYAAABkUAr2AAACPUlEQVR42u2WsUsjQRTGv5H9B66wUMu5yj0hWFhH5LhO1kqIqS2Eg1gKoijHlUdAWI6AYBEDVi5WByLaeoW34MUupQqX4jrbsYhveDvOJuvONIoPQnbe2/ft7828nVng3YrZ0bVSb4XjJRpjeUmHF/cAgFBGqixcmWJ8cHipZXHvTplJoYzU0bVS5KN78gRNn01zFIgPDmcNcphJNF7cu8v4+IN8gvjgcNUIAGB5RggKHF7cQzZioAklG7FuNxLYSo4HviZUt5cIDkI6W8kxdqOlTJw0T75O6mctzwjBYXxwuGoICspGjJXqROad47ZSnXjm7zXXwGEIRDZiHadrGgMAgdjyXTlcNUQoI9XutFCvrWbgbUmmAOV1e4lwBfHBAQCuGnpW253Wi48zPhm+JtWFw0ctAXeen10VFphfmNXX3V4i6jU8B3noY2cuyBdhk+GDw4dGwHfZ9Y0vSH/3Rwrwh4UyymxqZUF8cPBYWQ1BBVGrVebG8enjkn4feUtxH29zuofyi4LML8xqXeo0zlFEx+SwadRrqzC7l/tstSCUkfpz+U8pNTi7acz/QxmpH99/6bG5Onka9DN9PM8HR54Gz8vTzHyHZOwgxd/NbaTTU5mOaHdaqNzcAgBSI8XcA2yryFeIumNofgmOXI2nvA/xKf6vfQYAVG5udYybMGd21A59fnaF/f2f1iJ0qxLwUzHceMy2ofrgcNEIXHZnWDrFetowS6enBiDfdoZ2lguHi4Z1dYoUPiz+mjUeAXeyG2SWDFGyAAAAAElFTkSuQmCC",
+   "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACUAAABACAIAAAASxSm9AAACKElEQVR42mNcefk/Ax0BEwN9wah9o/aN2jdqH60AixTfaHiO2jdq36h9tClfkDk2clDGkUc0tg9uEzKXFraSHJ7PPlFkH+P/Z58JKlr1lidM+AuE7b/288ZgXh3b2CuHF6NJIYAkD5Tx/As5/lt64DkDA4OObSwDAwPEsroN6yFciBTEYqhNcMswucTYt+otD5odEKBcME3HNhYipWMbi8WXZIcnxBrlgmkMDAx3J2RBGBA2AwND3Yb1Sw88vzshCxLClNqnYxurXDAt2kESOfQgINpBElmEGCuZCFq2ZNmsuxOylh54DjEaYjFyvMItW7JsFnKAk++/JctmERM3MVFpBP3HQmS+2b/3HH4Fjs5GpJVnDys3ybf7IWTOPmcwloSHT2Gl+4VTrwm6BpIvsRoFZfc/e9D/7MGD+KX/n31+EL8Uwv2/+db/Z5//b76lrRzw/9lnbeWA8ydf/f//X1s5AMKGIGQuXCUuoyBcaHpZ3279sHLT+nZrCHeCMRvEUbjiIyYqDWtQXzm8GKtRE4zZ0NOnieQtZBNFjy6dwPAWxZIFF67U1EPSDpy8UlNfKCkOVwLRgmkUIv4mHDiBUH3gBAMDQ4GDBbL+AgbhK4cX40qlF7Sk9+89N7el8crhxejuw5of5JetICZd8dSuSE7OwCU7d+6ML80RRJVnRNoHsRKXFJGWkWYfdep36bZLo+2zUftG7Ru1b9S+UftG7Ru1b9S+kWsfAKwfHoNwvXaJAAAAAElFTkSuQmCC"
+  ]
+ },
+ {
+  "id": "0826",
+  "date": "THU 26 AUG",
+  "tag": "Wildlife",
+  "headline": "Never upset a crow",
+  "body": "Scientists in masks trapped a few. Nearly seven years later, crows were still yelling at that mask.",
+  "pet": {
+   "move": "hop",
+   "trick": "clone",
+   "say": "CAW! That guy!",
+   "cut": [
+    9,
+    15,
+    1,
+    14
+   ],
+   "dup": [
+    9,
+    15
+   ],
+   "cols": [
+    1,
+    14
+   ],
+   "mouth": 88,
+   "mx": 0,
+   "tall": 17,
+   "sea": 0,
+   "shade": 0
+  },
+  "mid": [
+   18.5,
+   32.5
+  ],
+  "art": [
+   "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAgCAIAAADbtmxLAAABFklEQVR42mP0m/yMYUDBxhxJ/ynP4VwmUjVT3UH+U54jG8s44CGEBpgGlWs25kgy0S1qiIw+JvzxSn+XMeFxLJykZxAykR22VEw3yFzG2m2fkPlNnrx12z+Taih5urACdAcNumzf5MlLTHjQzkGDO4TweJ2moYJsBYqD8CRMaqVZSrM9HQIGzc9MxCiiJ2DRkaUoDMJ0GFZdGUy1PXVdQ4/mR5jO4HAQ3B3wIMTqsjAdKEIUjCsv/8dlBJ0DD2IvE6YcqYFMHlB4jF2ECY8cPV0DF2fCI0dn10DLISxiz7+YGTAwMDCYIUfwWx5yUonwFyyiwgynLuA0jfH/M3qXxUOpGzQYHcSCJzoHBDBa6VSNRtmQchAAs5Ra3oMpeqoAAAAASUVORK5CYII=",
+   "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEQAAAARCAYAAABkUAr2AAAB90lEQVR42t2Xv2vCQBTHvxd0yJSh/0ChnaLSxamBbt0rOEkHodChXTKUQisd1bFdXAqCQ+vUwUGHDmIp1aGIFKpZRLBzKSVTRjvIhfy4XGMSBX3g4Lu7z33f87x3j4BhiZ2jGQBIomz6dEMDAIwmDYIVWRQ6FmUQFkASZWxvpTH96bs20A3Nl5iwwUShIwiDLALwKyZsMFHoCMoQWBPCHvP/hEiibJ4gntCwFoQhsMQ+vmTQ/Sza/N3Posu3zGAkUeb+soswWLq9Yokt4zKkSQUyUFIFlwirj2es+UEYSqrgSgD1JXcz/BPSLeeB5hhKqoBKVUWlqiKbO5gLaI7n4yuwKHRQBgB8vH/jK1/Hbfl5ngzLGPeEKFc1zw14Y8xgrmqoVFUAQKc9MIV0y3kk1UsuIwodznm/Z4dAe8BlEGuJZJXJh/o9jnOnzPLJKqH0UqVmTchT/ZVbIaLQEZYRswbgvAwlUUanPbABnJsldmB7bzgZ5yd3yOYObMmgtp+8nlnXLFOHX4YAANtbaVdGqbECofPouk1iCAAw/elDNzT0hiXiBLO+94YlohuarSxuCoOw/vfOxV7vAes9sCkMwus9KMAJ8upJNoHh2dwF7WPWneF6mI0mDaIbGloXcZu/dRH33emuM0Nggd5u9swM0o/V78fWlfEHuD1Vk2w0TFEAAAAASUVORK5CYII=",
+   "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACUAAABACAIAAAASxSm9AAACY0lEQVR42mP0m/yMAQNszJH0n/IczmZgYIBzKQSMWO1Ds5KKgAmXBJGWQXxPBfuIBGjOImg9E3WDi2CoMJEaIEQGLy5jcaYXGgEmsmOeUvuIT/2UuIyJFomCfumToO+pbx9+3zNRPYYIlJ+12z6RqqfJk7du+2faxl+TJy+cTbZlhO2DW0OJHSTYRy1raJI+kcOcBPuI0UZ2YDDRIQxpm9+pYB/ZIUymfVQMYVqFJ64gYUEuoggWVOty4xgYGPg5tSDcj9+vMTAwBE1eRHyQkFB+rsuN4+fUUhA2efD2DLL4x+/XsFqJ3b6Vl/8TFT4BgVgtg1tZt2E9leMPEnq0TS9hOgg2P6fW0gOBRy+3wkWOXm5F5lLBvlVXBq58OdqewLDltrVu9dS5BVPnFoRE2VnrVjNsuX20PYF4Q1iIV2pduQCPYJgOUYHBRDDmmgICmwICkaViotIYGBjmzp2BLKijgq6MNPsgjoVkA3gGhyec/XvPYQryc2qhWRmmA0VY7MOUgwAFYRPkMgUC1iw7hGYZXCXWtA1nM+GRg4AHb898/H4tf3krsvVo7PzlrR+/X0MuChQeY7j7Max8UXjMYOaJIndqO8MDWZSSBdPTmAUNvJSBGI1pJgMDAxOmQ9AcWLdh/cfv15ALF4hlyB6FKEC2DGf5eXLbf3S3PP+CJfm85cHqUbTCE9kyM08sRjH+f0ZCXapjG3ukVt+75zeEu7WE1ab54pXDi2mS3xkYGI7U6qMW3PoQERL6DyT5j3LAcuoCDz3tY7TSqRp07cFR+0btG7Vv1L5R+0btG7Vv1L5BZB8APcf1RMCMRPsAAAAASUVORK5CYII="
+  ]
+ },
+ {
+  "id": "0827",
+  "date": "FRI 27 AUG",
+  "tag": "Hamilton",
+  "headline": "Hamilton + Burr, same team",
+  "body": "In 1800 they defended the same man in a murder trial. The jury took five minutes to clear him.",
+  "pet": {
+   "move": "hop",
+   "trick": "spin",
+   "say": "Not guilty!",
+   "cut": [
+    4,
+    6,
+    8,
+    5
+   ],
+   "dup": [
+    4,
+    6
+   ],
+   "cols": [
+    1,
+    14
+   ],
+   "mouth": 24,
+   "mx": 0,
+   "tall": 17,
+   "sea": 0,
+   "shade": 0
+  },
+  "mid": [
+   18.5,
+   32.5
+  ],
+  "art": [
+   "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAgCAIAAADbtmxLAAAAuUlEQVR42mP8f+QRw/sfDBAgyDHgbCaGQQZGHTTqoFEHjTpooAELAwMDg48qdskttwfIQQwM/lOeMzAwbMyRhDAg7MESZRuDeQdXGvJf+5kOFis8OsbAwPBwzWkGBoYJSv+wOIj+AeP/gIeBgeEUsyr2EKJPwAy9bM/4/8gjBmtZAtme2g2x6jnf8GZ7XBYPWMFId9CawjXahB110Mgph05u+z+4HBRlv240yvAWjA/enhkNoVEHUQIAM/JUYkwP6q8AAAAASUVORK5CYII=",
+   "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEQAAAARCAYAAABkUAr2AAACL0lEQVR42r2Xv0vDQBTHvxfyB+jg7FBBbE86OAl1cHaw0K2LHcWps1pQqq5u0sG1XUSIf0O7dgheK4KFiuDi4l9gHNqLl/TukpinByH0fnz7ee9y771jAFAqVAMY2j4/w4M4Mw1jNPEYiBoFR14NVipUA9GrAesrs97nj0xG8Po9RhOP5QWh4ACAvBpu+Muw+ORqE5fHjwv9n08vkZ21gzziEjULCAIKDgoN62cmhoehuNwB6+4aWhJIpe1bv7K0HBS2uHHDdMISXB1TDRhNPBbZ5RiIdEaSMXk5KDQc66HKeAbln4wmHosHWxVEnZdKOCNHHg1Hemh60A2SgqPq0ev3aar5aUEoOCg0HACYHnQD9Z3Urt+ngfqmcmpeDgoNVw02ADDYLWO54UUWLW2sAfCV4NQPxxqtMiptPwKyN7jLBHK70wQFx1J1O7eGw7c6kQWVtm+M1KVCNdDNF8NDrB59hc+gVV5YOwP5CbTNt374DFplUHBQaGhTlS2FxjOFLu2qc9L2645aVg4KW1jca2GBZQmG0gBb2f0bYyg48mpo0y7f6ixA8/q9sY6Ip9NI1aqrTebO0qXnv0i3Om6TLW6a+l7dbW2pbHCq6cjYvh7T/URyyD5dnLLxxx2g69M7ZMwhTjlQFBF40asBY45ZPepnvjRldioFh9SAgOjV8HrjYPXoKzLGL84THDIH0Lai+D9jKDhiGqEzLBpuqttjxvbJ5rn/STPI0umTcPxC4xuDzXCd2nYDPgAAAABJRU5ErkJggg==",
+   "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACUAAABACAIAAAASxSm9AAACFElEQVR42u2Xv0sbYRjHv6lBOhhQwaGDKKXFH31FaNZKcRccsl2GdhEcSslihqYFQSIYlzN0UDu5ZPIsgf4HOhlTCHlJEDMkLoLBViIU6aAOb3x577275IQoGZ5nON6899zzued7z3OXJ3B7cIq/1xA28Pyx18/wtEY84hGPeMQjHvGIR7zu4gUBYO61+8lfJwBYLO48M8+Ws3zZuc/NlA8eMP/9DED20wuxEGsB45kIxoYA4LiuXFhMIuIMx4x4a6SLntlISN86rtthSKxOaS6X5cplueJPT00r60rVhxm6njy/mPxSBMAMy0vP0avf1dDb2m5uZGHGDPfG8v/1/FzSklF20iKWqpXIRm4KH9t9V/sAHDaG3fVU02pjdm072Q8sFudmqvZjn5sp10KVPubLmxY++vMT1agupNV2c/LoZWa4Vx4BJNb/RDEOnG/jDbYKABJNx39B2WcucxvA84tSvYPZaZXRP/EKKNz77IvNj9+mH1yfNq3CmzzT7LN3KwUB0MQEoPpwM5pcGvSaNwNt51v1kci49h639H7wnm8DPudp9uFz80XjVpzMsPhOuvPzNAtvqtkww3K2/KN8H1SMn9eY33qxWYnxrwyTXD5InomgxHALZx158g4bw+i5/9WA5xoQJN0mucjPZ5zgxtpPn7fWWjefcQLG+70n/b5XL47o/xLxiEc84hGPeMQjXvfw7gCg0PUnMqp+9QAAAABJRU5ErkJggg=="
+  ]
+ },
+ {
+  "id": "0828",
+  "date": "SAT 28 AUG",
+  "tag": "Pokémon",
+  "headline": "Real mongooses fight snakes too",
+  "body": "Zangoose fights Seviper. Mongooses fight cobras, and their bodies block the venom's grip on nerves.",
+  "pet": {
+   "move": "hop",
+   "trick": "dig",
+   "say": "Snake? Where?",
+   "cut": [
+    13,
+    12,
+    14,
+    9
+   ],
+   "dup": [
+    13,
+    12
+   ],
+   "cols": [
+    1,
+    7
+   ],
+   "mouth": 88,
+   "mx": -8,
+   "tall": 17,
+   "sea": 0,
+   "shade": 0
+  },
+  "mid": [
+   19.0,
+   32.5
+  ],
+  "art": [
+   "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAgCAIAAADbtmxLAAAA6UlEQVR42mNcefk/w2ACTAyDDIw6aNRBow6iNWCR4htkDkLm2MhBGUceDbSD4E5B5g6IswZfGhqQOMKTNljoHAAE08ZgjTK6AYJpg/H/s8+jJfWog6jjoIeVm1Bkzj6nna147GKawPB2AsPbh5Wb5Nv9HlZugnAZzj5nMJakkZtw2QXhMvY/ewBRF1h5dH27NVxbwdlfDMaStHDQBIa3mHZNMGZDjzITyVvI2kSPLp3A8JYWrsFqF6JgnHDgBEL1gRMMDAwFDhbI+gsYhKnrGmS7MLmM8stWjGb7odUekm67NBpCow6iBAAAR65d8JojFl8AAAAASUVORK5CYII=",
+   "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEQAAAARCAYAAABkUAr2AAAB30lEQVR42t2XvUvDQBjGn4SMDl07iEOzlN4m+AF27iYVt0IH/wILgiAIIgr+GR0KbkVx69xBK3QQIl3i4GLXgu5xaO64r1xi7xDSFwppLvfr87zvm+udBykatXYCTbx/PHr4x3ChYxWGJ0+OxgPtg6TZZTD6bBbYxowLHTYMjwLkyS8PzwCAvaN9BXayuwMA6E9eBTG2ZlzosGUEbHQ6B7ar5vJN5wCAs9NNLGYx+hOxKnlC6DhpdhMmBEiEClvqsGUEtEqkhyQaD1gVeXP0HgBE98fCNelwhizN8DpoyFUFANI7z9QhM0izq3Qs86hhBCbtOhiNSj3EYhZrzVglVRad8niuSYdOvzxPvsczxISMYkSXV0ArFAxF4wEwoj8aYTGLUamHOLh5y10o/5JUpzooI533efGErbtDaUxliAlJBWijFS7NcdXVhgszLnRIDJaMHIYvtLymJYVKp4BK3Sw401ArBLm9NvpwocOG4WfOqm4o/xYAWIuTzlCprCJEYlAhtDt0DBc6bBh+1l5BBvHvfZ6IMjOUhMgrsHDdGRaqyNowGrV2knx9Lz800u9Z2/F1Y/hG6vxHyHZRMWVm+EUA8mK0ioiyMHzTWYQP3RZa16ZlZ3hFju2rHN/LyvgF2yFxsNqiPA8AAAAASUVORK5CYII=",
+   "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACUAAABACAIAAAASxSm9AAAB70lEQVR42u2WMUjDUBCG/4o4iQjiUEVdslSyVbSiBXGwm1BcpNBBXNwsOAUUEUVHM7o5iKUOpdDNRQQVq9BFC4J0sA5mKghm0UWHlyaveWmMsS0id3TI9d3dx927uyRwcv+JNkoH2ivEIx7xiPdfeJ0DPVRP4hGPeK3ZL7wyPWw8XD63mGeSeNVGXZmN25wPznK/yq+RMFLp4sj2vxyNMyoz8IIPfL68uVvI0SRPKuSuAUTik7zB0sQ4gMObW8My2G2cabqvfilq7kdrq0PLc+8GyYSJqpf8zBTlaJKvKlMBlNILAF4fyr0hSU5kS2WhqlyWfubBJPHSG5JeH8pGdNvPT37rmwAQk+oOTssAMFqykhN6yu+8xyQ7DEBMkne2mr9fzMtzyDu9wIrZsn1W6zc2GKxTAHgpZh2vouTdZ8BKsb7FxZtzCdWhoqqiWlHyI3vzFSXPVBQ1hIM2JF9V6yGRFWGOoZga2H95YnZx5Sq3N2W6pYofCAcdtgxLTtPF1cNERVUMpYa77PUcCz7ybv1XxyqqzpdQGymxj5iLGMra1+p5wbI+LwBIzUR4/xT6Gi0Ls2V42Df7eiSd+daoeyPTqPfkaFLfXmzy+0jfXnScP3b0o2nylF8z3++Du3f0fUY84hGPeMQjHvGI93d4XwmM3zMhoZNvAAAAAElFTkSuQmCC"
+  ]
+ },
+ {
+  "id": "0829",
+  "date": "SUN 29 AUG",
+  "tag": "Miraculous",
+  "headline": "Hawk Moth picked a good name",
+  "body": "Miraculous's villain has nothing on real hawkmoths. Some make ultrasound that may jam a bat's sonar.",
+  "pet": {
+   "move": "float",
+   "trick": "sing",
+   "say": "Sonar: jammed!",
+   "cut": [
+    15,
+    14,
+    10,
+    2
+   ],
+   "dup": [
+    15,
+    14
+   ],
+   "cols": [
+    1,
+    14
+   ],
+   "mouth": 80,
+   "mx": 0,
+   "tall": 17,
+   "sea": 0,
+   "shade": 0
+  },
+  "mid": [
+   18.5,
+   32.5
+  ],
+  "art": [
+   "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAgCAIAAADbtmxLAAAApUlEQVR42mP0m/yMYTABJoZBBkYdNOogSgHjysv/R0NoEDsoTPjLIHIQxDVobhpIB616ywMn4YAFxck6MKVX6OomlFx2ctt/BgYGM08sqk9tH81l8CgbkMCARwuy7SwDEgxoKQTChThrsEYZnQGeFMJi9vf2aNUx6qDh1UD7/x+1gbYFNY37qGLRREs1GA4ajbJBX7nSrekzZHOZlU7VaAgNKQcBAB6bLe7RBxu1AAAAAElFTkSuQmCC",
+   "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEQAAAARCAYAAABkUAr2AAACFklEQVR42t2XMUvDQBTH/5FMrg7i3EUwgyjUyQ+gS8wkOAYXh0AnBxW8Qrs4CR1cSt0Ep5qlfoYKSoYTHOwsHVxdz8FeuFzeJbU5B/OgJNz1/fK/d/fu8QDNNhoHYjwSAoSNR0JsNA7IOdtmQ8ciDFcffJ08OGEUiPFIiJ19x1EBYRTgdfLgUD66kEFvCNWf4ug+VXXotgjDOfOTzEDMWenu+V72P7qP/JAelCIhZcx5dOi2CMM58xPRPV4GAJz3vzIw/j4EADw9AmEUZJwpn6qLsaGjKiNzQuSE1zrFoDfMCQ6jAPz6igyEzaBW0VGVkTshMWcY9IYIowAAyHffY3+yGEqHyUw6TIwwCnLvFMONOQP6LIXFrfIK0D1eTgXEnOWgZUH1CCEmHSYGpQNAIYNi6QxXXaicaE4T8ItLPK1upoDmNAGmCbmzNoJqQ0cZY/X+DtPDo3TM67RzDEeWPDW3TcdVvwNiztKKoY/zi8ufu2O2GCkOALxOe27Ob3TYWMuSKcLNPfppqvfqLvseg9dpZ4Ihg2MKhg0dNhiuGlGZ03HrpyrI6qA+1byf+Qm1jKqMonSZl2FDx28Y5B0CAG8vn4W5WZa7/5Xhzo6rSG/97TXEu8D61kqecAt0bxrA80daGZTjXguGq/QiAn0G9CfFUT2ZkLlfJ0amwZI9huwU5U8dL2qq6sQwts9VWv46Mci2vO6MbySnCCf5+m+MAAAAAElFTkSuQmCC",
+   "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACUAAABACAIAAAASxSm9AAAB5ElEQVR42u2XT0sCQRTAn+FJunWIboEJgQNJwR6CPkAg6X4FEaLDwp48VNBc9uJJ8BDBYudOsiT6GRQKozlE5ikoPHSLbrIdXo3j6u6qmVC8xzLMzjzfb96fmVkjB+UXWKAswWKFeMQj3kAiV/cuxZN4xCPeb0h0/Zni+Wd4Wup9cTyEeZBT8HKGPtV4q70s20F9Dq1o/1u1McZWpVzNGXqlXPXAcFxV8yCH7ttm3VVJQwtsgHNxJ18dwf1cz7DBVOZwK2j/hYbRyscA4MT+QKOO4OKpiqvJGbokSbWQ7wn0z0+kf2iOmYXReIpSUSVJ/0azAwBRrd8J4ikLdwSXqVI7zNAzjEs1rd+BdGJMWdQ64fF0BAebo3+OGRRz9M8R3ILij/KHgua0XlucnrVWU+iZ1mtDrz0mbTXfmEXc68dgEjMLsigwpJ78qbOYy3meZ5gMtZ3n+Smds/IxrAgsNrWVUxnGmVkIuf+myh8APNy++U1NdN8GT4tSEV208jHYWXP2YHN7ZUjjEqzzONy84oYJzV/Us1e8pZVOiHSVbehgc7C74/076qrnjp+dr447mSTj2WQ8i51m3cVHjmBnEpmU52FL2LQyCw+Rs/3wv///i+yyY/oeJB7xiEc84hGPeMTzl08x0/qfb+VCRgAAAABJRU5ErkJggg=="
+  ]
+ },
+ {
+  "id": "0830",
+  "date": "MON 30 AUG",
+  "tag": "Space",
+  "headline": "Humans 1, asteroid 0",
+  "body": "In 2022, NASA crashed a spacecraft into one on purpose. Its orbit got about half an hour shorter.",
+  "pet": {
+   "move": "float",
+   "trick": "rocket",
+   "say": "Bonk!",
+   "cut": [
+    15,
+    1,
+    2,
+    3
+   ],
+   "dup": [
+    15,
+    1
+   ],
+   "cols": [
+    3,
+    13
+   ],
+   "mouth": 56,
+   "mx": -8,
+   "tall": 17,
+   "sea": 0,
+   "shade": 1
+  },
+  "mid": [
+   18.5,
+   32.5
+  ],
+  "art": [
+   "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAgCAIAAADbtmxLAAABSElEQVR42mP8v/mWTkEZw6ABTAPomisTurA4iFJD76wnWy/WsGDUVg5gGEyAiRYBgDUuqOMgHZVACKNuw3riHUFJuhxqUUZ/wMLPqUVF4462J1hXLiCoLH9568TIauxRZqVTRakjLrda61bTJMqOXm4lPiTgbDJcg6wdi4Pg7oAbTdBlxMQLftfgchMTVi+iicDdl7+8lfJIgXgGl5eokIaGebbH4qDQXWkD6CDGKPt1yHzT5UYQxunIc7S2e2mJTnTPFQIOgriJDq4hIcoKzv6idcBgRgg+B0GC0X9KII0cBI8miGvQ3IQlyugJMJMHnbI9cngjszETKxVCyH9K4Mac9VTL9v8338LMewNZDlX5X8Cv4sGHe8QYpCCgRKSVaAaiaWShok1EAvwGsmB1ONUdgSeQcIYQrR1BZCCxEJlERpsfow7CBQAXG3OwtK18mwAAAABJRU5ErkJggg==",
+   "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEQAAAARCAYAAABkUAr2AAAB+UlEQVR42t2XP0vDQBiHf1c6OugiOHWo6NAsIqIgBTddCi04+AH6AW4ShEqRCkIXbxTpKOIgWHBpt0IQKg4u7SIU2kXBpR26OJ1DuZLE5HKXnAo5CDRX3ifP+96f5ACNlssWOX98m1+5bJHjH5oJjyBGSgfQY3VXX4/VoSsTNxkTHjIGiQoY3b8gc7gFACCFtcgcALDoMfqDJvkLjzBGOizYr98JiDMqgtNjdZBC81c9VBkpGaBsM5RtNh9FP4Dol3H8ZFSTMeGhw0jJAKI5f3sBsqkeNxkTHroMEgSgKxmwj5Hrv0aeuu5ViuGN9y6boGRMeERhEFWAExS2AcZNxoRHVEbKb0St1ZJLvJGnaOQpWKeLss2kr7gwEfGM/qBJZMUAEJhImIeX4R0EWS5pnTcF3dtR2gBFUZ0FEFLT2hGozdDIg4fNNBHjZVDPUlRhOIsyrR1h4fQOsH/mkwYAPmlxa/Nq9rD2GLRSBdtfcgGGX+tAewzr/EzpmyFKUU14BDFKJ094uNgF63RnjEoVls+SIbJNUExPkYRs3QqRss1A2+NZrCOZuQggLWpcj7gMwictThYPiB9IRyKuiAkPk7kgly3y1+dPnssW+eX70HWpnhOSwJhX8+b2Ghvby8TvM1f1nJEIhqim3/TTOackhQEvQATrQJLE+AbFgcqJSZwi2QAAAABJRU5ErkJggg==",
+   "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACUAAABACAIAAAASxSm9AAACXklEQVR42mP8v/mWTkEZA70AE6mW1W1YT6odV+4gtDBqKwdQ3RN1G9Y3BQRi9x9pLp3QRYwyXJYRtg/NAszARw4rYgBNwhNfemGgLxgW9uFJVkzEZx3iAZ48TcA+HZVAknIC1cIT2clwT+P3PVYnEs4PVyZ0UbGAZfz//7+1bjWtk+XR9gTrygUMDAyMVjpVo/lv1D462nf0civN7TvangBnk5SdmMhzKSQzURqexLg0f3krSRagqWfC6i08Hp0YSVphhKaeCau30ETg1mN67uP3a0fbEyDo4/drmLGLXn5SUp59/H4Ns0EFF8Eax4xR9uvIs+zik0XIlj1cc1o+xJSBgSG658rSEp3onito6pceCIx2WM9Cnk1oInDLIADTMgYGhmiH9eTkv4tPFqUcnpByeAK8Eka2jGBNicU+0+VG+C2DsOEMZMv0ZeII1Ldo8Qe37HTkOayWFUjKT3j+EC44x7YAziZoGRb/Qawh0jK4L/Vl4oixDHt44rIM0lyDe2iObcEc24IJB06kHJ6AmYJwRQ2l9UOBgwUuKYhlaFYSzn9LN3LpGM9IOTyhYOd7BgaGCe6CEPEJB048+KnOwMCg09KIKzBNlxuhhRZR+R05WcItg/hsjm0BkTGHMzyXluggew6SHJDTIdmWYbcPuXSI9v8G8d+SZbPgVmK1DNmV+PJflf8F/Co2XmlYsmxWd9kRtJIMzWcKAkpUsA9i2eq2Z3CR1oUvquMlyE7PiPL6wYd7mI5Ftox4m7AaRWx4UhewILtltL07at+ofaP2jdo3at+ofaP2jdo34PYBAFQHFS9H0xf2AAAAAElFTkSuQmCC"
+  ]
+ },
+ {
+  "id": "0831",
+  "date": "TUE 31 AUG",
+  "tag": "Merdeka Day",
+  "headline": "\"Merdeka!\" times seven",
+  "body": "70 years ago today, Tunku Abdul Rahman shouted it seven times in a stadium of over 20,000 people.",
+  "pet": {
+   "move": "hop",
+   "trick": "sing",
+   "say": "Merdeka!",
+   "cut": [
+    13,
+    2,
+    1,
+    14
+   ],
+   "dup": [
+    13,
+    2
+   ],
+   "cols": [
+    2,
+    15
+   ],
+   "mouth": 56,
+   "mx": 0,
+   "tall": 17,
+   "sea": 0,
+   "shade": 0
+  },
+  "mid": [
+   18.5,
+   32.5
+  ],
+  "art": [
+   "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAgCAIAAADbtmxLAAAApUlEQVR42mP0m/yMYTABJoZBBkYdNOogSgHjysv/R0NoEDsoTPjLIHIQxDVobhpIB616ywMn4YAFxck6MKVX6OomlFx2ctt/BgYGM08sqk9tH81l8CgbkMCARwuy7SwDEgxoKQTChThrsEYZnQGeFMJi9vf2aNUx6qDh1UD7/x+1gbYFNY37qGLRREs1GA4ajbJBX7nSrekzZHOZlU7VaAgNKQcBAB6bLe7RBxu1AAAAAElFTkSuQmCC",
+   "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEQAAAARCAYAAABkUAr2AAACIUlEQVR42t2XIUzDQBSG/2uKwiBATyBIaB0hmArsciQsgUqCI8gJMj29TAxDyCwBcwhIqJ+oIQTXkSCWbBYQM+giypXb9a6060ECL1m2Xu999721d9cSaMJZbcSB56fHNGQYjm4IfjlMeJRhkDxAbX8TADC5fkhB0dVekrh1QH66GBMeZRl2HoAnz8TaCgAgvr+I82RUIoHngwJxkWJMeMzDsMVksa8MoCFD9HicHDy/Fr6yZYsx4VGFYXFA1Osg8HyIt7gK4G6cY3JmAS9bmYGd1UYstpUtxoRHVYbFAbJ8f+ooAeIggeenoKoiJjxMMMj48DLW3dp8/rvNVpqkChoy6ESOloZaET4uDRnyplhRD5E5L4OMDy9jXbIqlGuCAREds6xHVYat6sjlo14n06YrSIbLIiKraDGmwm22ZsbnbapaLBoy5XyT/wjdeTlfzJNzVW06Tn/qzPQXv91mS+mhY0S9TprHP1Gvk+lPQ5Y8mPGFLfB81LbXk7PLi1nrt/fkCg+eUthwdEPkB7D+1MFt1E7vDFEKAHbdNo6WhpkHtqoe39UyuX74unM1DKJ6otTNPdU2WkSkTDEmPKow7KqLlhhcZDJ40ot8nuP9dVPO5HpThmGf3PnJLqPx4lunKuqnC6jD/9qlmFqkCsOERxmG1d1hpMgWpYvuDiP/iWHxHzRks4vOZ/DFUR6IhgyiwH9h5L5YibuIqr3Ii9VfY3wAG2NqsaVZMgMAAAAASUVORK5CYII=",
+   "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACUAAABACAIAAAASxSm9AAAB6UlEQVR42u2XP0jDQBTGv0g3HRx0roMiaIaCtIM4uEpEFKuTk0NxUOhiBl2c26Wggzg4iWAjqGh17ZDFilAwLfhnCYKLCg46x+H0cr2zbVKxILw35a6v98v73n2XRJvafEIbowPtDeIRj3h+aAc3HulJPOIR7y8i0vdIev4bXiL23j4eg0nISNhVFldmCmNz7Nqwrd3No3qZpXJXIvZeKnfVPP8uz/3nX2LiO/WiESyajANwD68Y0tmfBVB6XQjkB4kkDiUqhzGSH4O9ABK3e0GQkYAa8msRZtiWc70EALfPQd8nRD3rwZxcRq5JgOkj26xuPW2K7fyxO5p3etcApqdNCbbzNpzqrkgwAExnw7acXAaTAz+sdXbfXE++FXmkuivRZNxJxvURU0xg96Tmy3o2rk+Ske3MFnJa9J+eNgE4uYw4bFpTiPPFsC2xcxJYnRfzW9FTLCI6PgQAPZ01P798AHCLVUbipf/qvGaKucWqW6zKzfueDKhq6PNTNWK47wfP81SX8FjV1gEsW9PS35gLpcmtuWMAWSOvrsMdqdRXa9Us8quFeW7nprf/BVPWCdG/rJE3bMs9vBKNdeJsSIYzbMuHhdCz3i7tnxGHzsOROkPff4A2qq/R+yDxiEc84hGPeMQjXv34BMA60ely4yUgAAAAAElFTkSuQmCC"
+  ],
+  "kind": "public",
+  "label": "MERDEKA DAY"
+ }
+]
