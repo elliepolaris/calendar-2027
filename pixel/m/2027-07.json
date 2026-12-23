@@ -1,0 +1,1243 @@
+[
+ {
+  "id": "0701",
+  "date": "THU 1 JUL",
+  "tag": "Games",
+  "headline": "Tetris froze first",
+  "body": "In 2023, a 13-year-old became the first known person to beat the original NES Tetris. It crashed.",
+  "pet": {
+   "move": "hop",
+   "trick": "zap",
+   "say": "GAME OVER!",
+   "cut": [
+    14,
+    12,
+    13,
+    3
+   ],
+   "dup": [
+    14,
+    12
+   ],
+   "cols": [
+    3,
+    15
+   ],
+   "mouth": 72,
+   "mx": 0,
+   "tall": 17,
+   "sea": 0,
+   "shade": 1
+  },
+  "mid": [
+   18.5,
+   32.5
+  ],
+  "art": [
+   "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAgCAIAAADbtmxLAAABaUlEQVR42mPUVg64MqGLgYFBp6DMWDXCcJ4FAwPDHNsCBgYGuDgDA0PK4Qk0Eo+feu7s7RVwcSaGgQZnb69A5jJqKwcg841VI9BU0BRgWjeQIYTV80yYAWisGjGArmTCdDWcpGnY4LKCCVcSG6hwYhqQpIM1f0EACz+nFprQnSeXVGT0IDrvPLlEO5dhWj0AIQTxKsTb5ESZiowe3AgqugaNPTAhhOYC0kIITTUVA2mw5DIigwefgwYqkJiI9BPZbiI1WzBG2a+7+GQRmqi+TBwDAwML5y9MDX++s5HkIDyGYLWXBcLy12mAi2680kCt8CfoJUx78SVqrIGB1Y6hkcvIi3EWMqIJYhN+o3EFJAvnL2SNmPZCHbTVJhQu5H1kNS3CBmsIYdrLhMzHdAqeYKBWYkKzl4k+SYf4IoMFa+ihmUJkgiAPoNnLWOV/gWEwAWiUiU4XQBYdQC6jlU7VYAyhUQeNOohsAABovKhl8ZZFIQAAAABJRU5ErkJggg==",
+   "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEQAAAARCAYAAABkUAr2AAABvElEQVR42tWXP0vDQBjGn7QnWRRcRJwMdHCooEjFUbeCXVLQIH4Ocaot1NXPIWqFZnVTcBFLaWtVMhTaz1AdRKQOTWLSuzPJ5SzmhfKGJPfr81z+PafArmxGH72dHiBszZ5c4LlnKpBcMnTEYZDJg/25DQyuH7G8t8nt2rD5Z2Zk6IjDoCZEGzaBfBr4rQeUDDMydIgwCOuqBVXQXSDDjAwdIgzCOqls1mGsAldd+lhVL07FjAwdIgzCA7EAUUqGGRk6ojJSrJ1VvUiJZu2bhhkZxdLN80LCwMpmXViEd2zUCfUyHB0iDNY4HouakG6pMr66uXWfobJZh9FojV+asIRERSkZOlyGPW7r7BwPR4cAAKPRglGqUAxlMj/c3XxhO58WyhEOp/+x4jPjLdeManHHx9ERl0G9Qwr3NX+m2Cn4++58YCgb3L5AUy0cP11SP021oKmW+6XJZvQRiyeqIy7DfWTeO6/jvr8G2NsAsGBv/3TPrE7AHEZuCUAnZFrlMGToEGEoUWO382eLtbbwGuI/M0jYgBVljZJkBglKk/3MJ7TejHAGSBojFbhAiiEiiQzq2QsL5y3bk874BgDJtEC05Pa/AAAAAElFTkSuQmCC",
+   "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACUAAABACAIAAAASxSm9AAACiElEQVR42mPUVg64MqGLgYFBp6DMWDXCcJ4FAwPDHNsCBgYGuDgDA0PK4QnkiRurRizMNoKLMzHQEhirRpy9vQJZhFFbOQC/Curax0RPz2Gx7+ztFcaqEbRzBBOmo+AkJT7DZQIW/yFbTHP/USXa0JxOwD6aepGJnp4jbB+emMdjGZ6wYaK6z8jxH5pqKkYkCz+nFjHq8CtTkdFD5t55cgmXepzheefJJTwmUj99YlqA1UoVGT2SnEKs/6jlS4rSJ1brsTqUKPto4UUmenqOTPvwpBGCvqdy+Ump/wjqH8j6gRjHsRBjysfv1740EyhCeWpXEFM0MhGfDh/wGh3c+RcrSUJ5rSBsgl/Fn+9QhsLncwzuzAxYSYgCQkYRFZ7IIYZLimBok2MfAwND3Yb1YToMq66gCDYFBNIwfaJZRnJ9y8DAcPHJIjRRfZk4hArOX2heqduwHqvPWDh//fnOBudiNRYanv46DXDRjVcasFqGFoZwW/EATGNJiL8rNfUMDAyrTAzgXqzbsD7szAUGBgYFhptYvUhaeoF47uztFZDk9/DANXt3ZobLN5HVlLEjkujZWsJ9HRbMMMQFvI+sZnCHGvfAwVvhwFYo6SWgsO0D1ljENBZq31abUGRz0aLt66XrDAwMX0P1GS5dh4iIXrqORMIyKIaVaMaihCeEj6wC0W1cvQJPjoa4Rnz1ReTAhLsYzVgWMvIQvKAhvljBkl4wfYan9Hqg/FvhLisxitGMZVEQUFIQaJj1ATnTaKM37zFMwWqZDLsGClcHi7FQ/4lOF3idiZBE46YcngAZYcEevKhZG79RjFY6VQx0BEwM9AWj9o3aN2rfqH2j9o3aN2rfqH2j9uEHAC+RHcNr6CnJAAAAAElFTkSuQmCC"
+  ]
+ },
+ {
+  "id": "0702",
+  "date": "FRI 2 JUL",
+  "tag": "Wildlife",
+  "headline": "Some sharks outlive countries",
+  "body": "Greenland sharks can live at least 272 years. Females may not be grown up until about 150.",
+  "pet": {
+   "move": "swim",
+   "trick": "bubble",
+   "say": "Only 150? Baby!",
+   "cut": [
+    15,
+    3,
+    4,
+    14
+   ],
+   "dup": [
+    15,
+    3
+   ],
+   "cols": [
+    12
+   ],
+   "mouth": 48,
+   "mx": -32,
+   "tall": 15,
+   "sea": 1,
+   "shade": 0
+  },
+  "mid": [
+   18.5,
+   31.5
+  ],
+  "art": [
+   "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAgCAIAAADbtmxLAAABKElEQVR42mNcefk/w2ACTAyDDIw6aNRBow6iNWC58vjzaAiNOoiGDmry5G3y5KWpC9CsGHQhxFi77dNoGsKXGFgu3v2CJrQxR5KBgcF/ynMaO4mXgYEB03aWgQohXB5mIV4prcFF4UP6b+2gacgx+NeAJ+cCBwtoCF0UPsSw1m5gXQN3A85ctlHhCwMDw6Qz+6lrMUFjmRgYGPTf2sGjzDH4F0T1wzWnqesUXMZCrIa7ARpCEw6cQGZANFM9eLAai2Y1o9/kZ5DkDYlI65lsEOk2he9VDzgxDf0SYkGhm/JMHCFsnjUnjqb/gtgIZ7DwrDlRsNzidOQJBgaGguUWp2eew28iz5oTFIWSAooJBQ5QG+EMxij7daN1Gd429YO3Z0ZDaNRBlAAAKal5R0Ss5o8AAAAASUVORK5CYII=",
+   "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEQAAAARCAYAAABkUAr2AAABgElEQVR42mNgGAWjgCKgrRzwf7i4gxgzmAgZkJycgdcgYiyh1DPUcAexZjARMoCBgYEBl0HIamjlGWq4gxQzWHA5jFiPzp07g2iHzJ3L8P/q3Q2M2NQUVW2gqjvINYOF2FBG9hA+tZR6hhruoMQMFmQDCivdGRgYGBj623fiNQjGnzt3BgNyjFPqGWq4g1IzGIkpB9YsO8QQEmUHp/EFBiGHwPQiHAUxhxruoIYZTIQMIKUWgAUEtsBYs+wQnE5OzkAJDGKyFzEA2Qz0MgVfWYcMWLBpQM7XuByKnPyp4RlquAPdDGxm8XNq4TWDUVs54P+VmnoGBgYGhgta0gz7956DKyyUFIfE+vOXeJM8zLH4PIMtqSInV2q4g4GBgQHZDMFpuxnWqQuTZAY87y1ZNouoGIyJSkPJ89gcQo5nYGZS4g5qmIFRKDo6G2HVvH/vOawFKXKBRqlnqOEOSs1gxFd/oxdE6I0qQgXsUDcDblBf247/lPQ/hpMZdO1ZDkYzADGaDLrpGhfpAAAAAElFTkSuQmCC",
+   "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACUAAABACAIAAAASxSm9AAAB/UlEQVR42u2WP0gCcRTH34UEQU0OIdcQuEkkREGQWNLQpkM5dEiLIHJE6FgEEUSNHRVyDb/FoQgqaHBoCMUpSMQj1wMjURqcCoKWGn7y6/rdHw4rp/eQ43nv93uf977vd6fCxeMn9NEGoL+GPOQhD3n/ZZ768yvqiTzkIQ95Pbw/Nf3NIXyz7gOA2Embu68rsj+TcwPgMvTSn67IyWRaV2TLkPNeIXrc6gFGfUJUY5c0VBqZdNLTPYY6DGZZB6vAbhAeNzMz9mS0ZDJNFNmfydkt6KU/miu7uQQAhwe3lkizvObOXM3PofDLs/KKFKZX8yzNpnnLwU64ez4jyx+Wi1yq5MYyC7NdPTVvGa7CDksJUb/VI6plHWyWds1RhBA9btFO+VMz/hZrDOuKXN/eAYBaQCzeVWko6xsFgMP2C1cQO59HleLGdMQsZvd5D3bCTM/I8sdRpQgAT5cPAFAIxSf2dmsBEQAii1P0UwuItYDIvjpPjmZmiO78lNK90aFIevVncgkpxZozWvGumpBSFFYIxQlRC6E43cWMy/xDT81bnjsdpOH98fetxtC3IM288bXC7nOdcUoaM1NHkOavZ86nHlarAMAcM48hCVGDY2t26nG7zJkFaf7a/ZnWmnkH2N///v0SBgCeRqeC/yeQhzzkIQ95yEMe8pDXL/sCawf8t+a5EJ4AAAAASUVORK5CYII="
+  ]
+ },
+ {
+  "id": "0703",
+  "date": "SAT 3 JUL",
+  "tag": "Charli XCX",
+  "headline": "Brat got a new meaning",
+  "body": "Collins made it Word of the Year in 2024, now meaning confident, independent and hedonistic.",
+  "pet": {
+   "move": "hop",
+   "trick": "poof",
+   "say": "So brat",
+   "cut": [
+    6,
+    5,
+    4,
+    14
+   ],
+   "dup": [
+    6,
+    5
+   ],
+   "cols": [
+    6,
+    9
+   ],
+   "mouth": 48,
+   "mx": 0,
+   "tall": 15,
+   "sea": 0,
+   "shade": 0
+  },
+  "mid": [
+   18.5,
+   31.5
+  ],
+  "art": [
+   "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAgCAIAAADbtmxLAAAAuUlEQVR42mP8f+QRw/sfDBAgyDHgbCaGQQZGHTTqoFEHjTpooAELAwMDg48qdskttwfIQQwM/lOeMzAwbMyRhDAg7MESZRuDeQdXGvJf+5kOFis8OsbAwPBwzWkGBoYJSv+wOIj+AeP/gIeBgeEUsyr2EKJPwAy9bM/4/8gjBmtZAtme2g2x6jnf8GZ7XBYPWMFId9CawjXahB110Mgph05u+z+4HBRlv240yvAWjA/enhkNoVEHUQIAM/JUYkwP6q8AAAAASUVORK5CYII=",
+   "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEQAAAARCAYAAABkUAr2AAABo0lEQVR42u2Xv0vDQBTH35Vs/hEOEVpoxg46ZFYQJA6SKf+FQ8WUDCL+IVkqDhZxaOcTzOB4BaXN4NzZrudQLl4uyeXHXVBLHxRy79775Psul+YewM52JjPUNx3KO+bxBJUlNclpgynmiNaEgcaLYcpxc/KeC+QTR9MeFOU0FSJjVtUhWhMGGi+G1N27Tjnvv24T4DyeoL7pUJZYFKujGB06VBkGG0SPrwAAcHh+lAS6GMCyPUpwmErkY/OKcTEvxKF1FlVVhyojWRDmKLpJ2ZyuYnToUGEYRTDZjcrmVYrRoUOFYbTx6dJRzG9Zhx9YtgeW7UkTqsT8BauqUYzrtCFEdVFVGZbtAcFhap5diz4x7ueVmS2B+AHA8UEKLv4ZEhwCzJabnxCrxTToIH6w4XA5BIfwefUE+3dnGQbxg+wOidYriNarSluvKJbBc8ULYya6KruOjiL/6ctDaSy6fL6gg66ZnA+qfiHY2eHtI4ZB15Tmsq0pYzGOig4AUGYkvcxo2stA84yPEY/s28BAZb0F/+TKepZtYKA6nWTdrvY/Mr4BP4/BFvWxSqkAAAAASUVORK5CYII=",
+   "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACUAAABACAIAAAASxSm9AAAB7UlEQVR42u2XMUhCURSGfyMiUIfagqKgQiEhqIYapK0aAokGoaggaLNwycWkIVxqkWqpoSGnIAshIpcWg6xeQfCGJAWNIEgqSJRoseHa6/m8vsxQCs6Zzrv38H/33Hvu5R1N5uQOL29gVldbbr8KlTXiEY94xCMe8YhHvP/GqwaA4Xb+5MFteXiAZf0BgN/WwBzmly2/XPOP6i2+JPNNdoc0LnqWC6kUGcbnSTAAriPjl+iQQ6FomprLD8MNALQkr2L6rvjuRfOM2dNdY798V/L8o3ruiqxaZ9YJYiflZmDRs2yyOxhGCgCyAdl1x3SrwPlrExDn5GfxJf02HRcZ2j8F0DvSx6StQZjME2LQmx9QyvnlGxPiihZPyuFJ1ahSllxR7qBz5XkcRuBxEx3YuAbwuePp6px7puhrKnMf+BVvngAgPzOVKfd8/V/px4rLLxARFxYx2PZ1qWXZiEEvAhEEIvKAX73XoXQilE7k76FKQIn5CeEoDG4MwKp1yktfyk8a3Em546ljIRy1qgpq1Pt39jC6joxCOAqgx9DKXxPQY2hdGrrJvnaF+3fN2WHm202Ynh1RvKhCOMrYjMFsa23/WynNWP/ejwrs+n5b/tnZOFmW+1cyQMmLPQn0v0Q84hGPeMQjHvGIR7xK2Qd9ZtAhgfCb0QAAAABJRU5ErkJggg=="
+  ]
+ },
+ {
+  "id": "0704",
+  "date": "SUN 4 JUL",
+  "tag": "Science",
+  "headline": "Physics chose Comic Sans",
+  "body": "On 4 July 2012, CERN revealed the Higgs boson, a huge discovery. Some of the slides used that font.",
+  "pet": {
+   "move": "hop",
+   "trick": "clone",
+   "say": "Very serious font",
+   "cut": [
+    14,
+    1,
+    3,
+    5
+   ],
+   "dup": [
+    14,
+    1
+   ],
+   "cols": [
+    2,
+    8
+   ],
+   "mouth": 56,
+   "mx": 0,
+   "tall": 17,
+   "sea": 0,
+   "shade": 1
+  },
+  "mid": [
+   18.5,
+   32.5
+  ],
+  "art": [
+   "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAgCAIAAADbtmxLAAABSElEQVR42mP8v/mWTkEZw6ABTAPomisTurA4iFJD76wnWy/WsGDUVg5gGEyAiRYBgDUuqOMgHZVACKNuw3riHUFJuhxqUUZ/wMLPqUVF4462J1hXLiCoLH9568TIauxRZqVTRakjLrda61bTJMqOXm4lPiTgbDJcg6wdi4Pg7oAbTdBlxMQLftfgchMTVi+iicDdl7+8lfJIgXgGl5eokIaGebbH4qDQXWkD6CDGKPt1yHzT5UYQxunIc7S2e2mJTnTPFQIOgriJDq4hIcoKzv6idcBgRgg+B0GC0X9KII0cBI8miGvQ3IQlyugJMJMHnbI9cngjszETKxVCyH9K4Mac9VTL9v8338LMewNZDlX5X8Cv4sGHe8QYpCCgRKSVaAaiaWShok1EAvwGsmB1ONUdgSeQcIYQrR1BZCCxEJlERpsfow7CBQAXG3OwtK18mwAAAABJRU5ErkJggg==",
+   "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEQAAAARCAYAAABkUAr2AAABy0lEQVR42t2VsWrDMBCGfxuPWTJ2SiFjXsBQDNmypluhQxc/gNZCS4cOHaMH8JKhJdChWbMZTMEvkDGQLumYpbs6pDL2RZJtWbQ0Ag2Wz5///04nAZoxGk7FbLct5mg4FfiD4UJHZ4YECCHEbLcVg5eFFairEBc62jJ8E4x/fgAA2DgET/PWSY0zDnY2OLDSHHHGYVPhLjraMvw6I3KwcYivx6vWhmzNuNBhw/DrjCQRq4B+y4wLHTYMX2VEDgkog9oYsjXjQoctw2/bi2wcGs8C10m11WHLCHRGAIA+F5VPc/Q6mkEWIokg1pulZ0qojY4uDOUOSSJWqShd01VHJ0ROKqTraLpLqJfyGmX4OiMmWBNDNklVtRttOcqlOlSMOOPFd3LKNcrwKISt9oegSf+4Iop3ScSw3iw93dkhf1wWION4mqN3v4BsG9c6aNzl7Tveni6MjOCo8j8Byp2h2PaqHmarPdjdQ8GSAuOMH4Ss9uCTvvEscaGDMhIAiF6NjEDVLro2kZWuvW4tzLjQ4YIR6E5dWjH5wyZXLW2FqhCIRkm10OGC4aleqgA6ULn/T4FxdO2aAE1j/zPD2948V7J0Pr82QlTxp8T4BmiJSIqA6lH/AAAAAElFTkSuQmCC",
+   "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACUAAABACAIAAAASxSm9AAACOElEQVR42u2WMUhCQRjH7z0cG3IMgqLafBEEQhSSW2M6BFkQDdLqDRFUFGFIEA3XGg4hiE1pNNUkiBAIkmQOEVEgNJYQONpwcZ737r13Z0+DuA+Hu+O83/f9v/sfT2tdPxlwC/QrdFnYfi4ry6g+t/+i+cZDrhexn8vGQ2F+fXKZomORbVYwZx4DMItPayUSPdHT7r6A/sa/4NlcK13cOuJh42kHnjERlnKCa3rSKZOi7avnpujshyo6dvGB1Vqt1tzkbq+vZfFofW77HACgzRo7yn+K10de8SHRc17xaJ2Mpeykd5cpNtNv9RTJNJZJSAGY/Tq3LJtCTyNyjxGzX+eWxawQfCyTaDRrS7cb+Ndo1hy72819Ifh4KBwtIDg0AgBA+btoATWaNeZ0PLVCaivzl+LiVOqpaAGRKcrfDexdTA2vMdvSm8bqSZVdzIdXg1kJHobBoRH0/uaIdM1/GJYMQDyFwZnfvi/+zLS9khhGkF+Hy5V6qksehnGRVgGDM9ECEkR6mHkpUvZnpkuRss01ocftLnatJwOjIxmAREZ6alWiWSdd1gN0C5kSRVrj7AfCgzcfAAC04O1oXudiMgBpb5hb45FwwoKXUxljf6fWcPRMbxpWYpplNK/I3U8AgPkpotNnnhJx5/30b2fx3n7HVfWAjLnvFo1cNA6k67MKq7MqdVFYR32vny9kdXRwDA82Bh/J4tmnj3uEeQ/3KFE93Q0PnYv63lU8xVM8xVM8xVM8xftz3jfMXf+cPzl6FAAAAABJRU5ErkJggg=="
+  ]
+ },
+ {
+  "id": "0705",
+  "date": "MON 5 JUL",
+  "tag": "Wildlife",
+  "headline": "Sleep score: 7%",
+  "body": "Sperm whales nap about 7% of the time, floating upright like bottles. No school today, so beat that.",
+  "pet": {
+   "move": "sleep",
+   "trick": "bubble",
+   "say": "Zzz... 7%",
+   "cut": [
+    1,
+    9,
+    14,
+    11
+   ],
+   "dup": [
+    1,
+    9
+   ],
+   "cols": [
+    1,
+    7
+   ],
+   "mouth": 88,
+   "mx": -8,
+   "tall": 17,
+   "sea": 1,
+   "shade": 0
+  },
+  "mid": [
+   18.5,
+   32.5
+  ],
+  "art": [
+   "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAgCAIAAADbtmxLAAABKElEQVR42mNcefk/w2ACTAyDDIw6aNRBow6iNWC58vjzaAiNOoiGDmry5G3y5KWpC9CsGHQhxFi77dNoGsKXGFgu3v2CJrQxR5KBgcF/ynMaO4mXgYEB03aWgQohXB5mIV4prcFF4UP6b+2gacgx+NeAJ+cCBwtoCF0UPsSw1m5gXQN3A85ctlHhCwMDw6Qz+6lrMUFjmRgYGPTf2sGjzDH4F0T1wzWnqesUXMZCrIa7ARpCEw6cQGZANFM9eLAai2Y1o9/kZ5DkDYlI65lsEOk2he9VDzgxDf0SYkGhm/JMHCFsnjUnjqb/gtgIZ7DwrDlRsNzidOQJBgaGguUWp2eew28iz5oTFIWSAooJBQ5QG+EMxij7daN1Gd429YO3Z0ZDaNRBlAAAKal5R0Ss5o8AAAAASUVORK5CYII=",
+   "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEQAAAARCAYAAABkUAr2AAABsElEQVR42t2Wr2/CQBTHv9fVTC10YpnGjYWEP4B1DotfZqYqavBLliXzGET9gkcOR5nDkJAxhyYTK5maIjd15GjfXaF3ZvdUez8++b7Xu+8rgxSNepcHYYRaq4nNfAEqsjTBcjVi4p1zzhljDBbDho6qDJ8C6CIIIzQALkD5YpgmY0OHCcOjFqoSyQfnnKuKUSqk3t3tVZ2wqjpMGHsF0X1VEdvZFGWJmCZjQ0dVhlclCd1XsZGMDR2b+QJZmij3yXMyw1ctDMKIHD87vbJyzMsM2VRHliYIwqhQFDEmz8mMnZEBwMfjEwDg5v2LTGDavgAAXL88A8CeMcoeckgyP7+f5H5THSrG6/Yb9yfnpQwmkqgScrcwTcaGDhsM1n54K9zBuNchNw3644OP9rFCbOigNBzL8CiTAYDhZE0+U2uFEHk87nVQazUR9zp7z1Qh5RZsosMGw9c5sa5DiH3L1Yg1AO4KgzRF+agNJ2vc3V5i0B9jO5uSZugSgx0CEvct/8t9jJj/wii0q7wvqO4aBXOBUbnl5SvsCsPTAbI0UTq53B1cYvg6d979NJXMu8T4A7WWVaFdaUvaAAAAAElFTkSuQmCC",
+   "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACUAAABACAIAAAASxSm9AAACJ0lEQVR42u2WTWgTQRTH/ytB6EGk7aEEPBRyEzEoCoXm8yReIhhysIWcS0hle/XQoojXhCaEeA2ICLqQQ5CcYra3Niir4m2hYknwkBZpoFAIenhxWGY3sytKkfLe6eXNm/nN+5qN9urTT5yhXMDZCvOYxzzmnRde6PO3Y84n85jHvHPxngX0M9bzc8m12RvXjz58lJYOu/X7lQbpT+5e2nx7/LfxCZjn6lxyzVjPk66GAQhZ9kix3CyGARi/f7qDE2LZo2YxfK868DxB2IPWzzOTJONdkxQ37I/rJ45QRCbi8ORJxlDw1jrs1qlakuXyzFX3uVIaVTzJ1S4XAJjxBcS3EjvfpU4x4wsArj19bJcLEb3me2ktU+kreHa54AzINwG+SA+eU6SyFTfuSA7VUjsg0po3o8PEpD/T2VPfypG8eDeQFMlhmuippUn9rHkTbxK+pGlC80CeiuAIMXX+mosjAK1YLqLXInqNjquW2qupMAW3mgpXS+3xrvnj5Av5RPQa7drudVTvWXSYEPlMZ0/J++vrPaefEwmAYAAIJhjSLlEpgZj0CxWTlG577Nzw8FaaRkLMgGe2W7GctMvZJkLRMpW+07T8/CL5PVs8ebQ/A8A6aAQZCerM7V5HkNwwANpK0rj98ubeg/cAhCJ4njD3QyPsrViObkniPllbSRrqi1sHDckSvZJX2H3m3Zf3j7/v+8Me/19iHvOYxzzmMY95zPt/eL8AXwUToziq0HYAAAAASUVORK5CYII="
+  ],
+  "kind": "school",
+  "label": "SCHOOL HOLIDAY"
+ },
+ {
+  "id": "0706",
+  "date": "TUE 6 JUL",
+  "tag": "Percy Jackson",
+  "headline": "One cannon, one school trip",
+  "body": "Percy says he \"wasn't aiming for the school bus\". He got expelled anyway. (The Lightning Thief)",
+  "pet": {
+   "move": "hop",
+   "trick": "ink",
+   "say": "Oops. The bus!",
+   "cut": [
+    13,
+    15,
+    4,
+    1
+   ],
+   "dup": [
+    13,
+    15
+   ],
+   "cols": [
+    1,
+    15
+   ],
+   "mouth": 64,
+   "mx": -8,
+   "tall": 17,
+   "sea": 0,
+   "shade": 0
+  },
+  "mid": [
+   18.5,
+   32.5
+  ],
+  "art": [
+   "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAgCAIAAADbtmxLAAAA6UlEQVR42mNcefk/w2ACTAyDDIw6aNRBow6iNWCR4htkDkLm2MhBGUceDbSD4E5B5g6IswZfGhqQOMKTNljoHAAE08ZgjTK6AYJpg/H/s8+jJfWog6jjoIeVm1Bkzj6nna147GKawPB2AsPbh5Wb5Nv9HlZugnAZzj5nMJakkZtw2QXhMvY/ewBRF1h5dH27NVxbwdlfDMaStHDQBIa3mHZNMGZDjzITyVvI2kSPLp3A8JYWrsFqF6JgnHDgBEL1gRMMDAwFDhbI+gsYhKnrGmS7MLmM8stWjGb7odUekm67NBpCow6iBAAAR65d8JojFl8AAAAASUVORK5CYII=",
+   "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEQAAAARCAYAAABkUAr2AAACKElEQVR42t2XMWsiQRiG3y9sYydcm0JUDo4I+QMiNmIhB1nERkFSp77KNKms8h8OBLcR0eOwEBuRNHedoASOKBvwB2x3XTZFmM3M7KzrOsMdcZrFYb9nn/ebGXWBI4fv+z5//V/DhAfPsJIUXuSugocSEfk///hERDoiRETs+i89ohhWkuLL87aQh75+TtwMnTAmPOIYlKQ4k87C9bZY7nrBPevN+Ogwy13voHoTHocyKEEXj5LRCWPCIynDiiquVkoAgOlsoQx6ed4WQIeKuN4WmXQWwHv9Re7K58OY8DiWYfEAJl+tlCKLWSDX2ypXRTeMCQ8dxhkPqFZK6M9ttG8/CYX9uY3+3BbmVOefcRhrOlsoZd53ibjVeY99jdznITPkLCxPFMPiuzmdLdC+tWMlfqzuIptRrZQCieksLNEqj5QisofqfnlO9lAxWuVRqAFsrlUehRjCd0g38xfP1w46bkrYyoV8D5NiA90MUHsYRDZDt6m6HioGkEIhb2NSbKD2MAAATIoNPF87WO7CDKEhHTcVrNzKqUuPeEGhOYz9eTMRxoRHmPGC1U09lhHarryE9/iE9Jd8cAWgBPH1/HEIh8HeMLoeJhgW96UmvAt4j0+QPzOQPNabMa03Y+Ff6MqpBwwmwuYLTfiqMLoeJhgWANw3uwHg+6/fQQjWRdVKy+NUGGc84JvTIbmT/EofIvHRGZFnOen5PxVG7DvI25kfJnqR+8iMV7JfmSS4DgvhAAAAAElFTkSuQmCC",
+   "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACUAAABACAIAAAASxSm9AAACLElEQVR42mNcefk/Ax0BEwN9wah9o/aN2jdq33Cxj0WKbzQ8R+0btW/UPtqUL8gcGzko48gjGvvPRg5hGSaXGABRT1AXC4XuzXAKhDBm7Ftvc+n2EQZV/OoZ/z/7TJ5NOraxDAwM+jJxEO7FJ4uuHF4MlZPkgTKef6GCfcg2KQgoPfhw7+KTRRCpK3fWY9GAZCtp9qH5CQIIW4lkHwupNrm72jEwMOzcfQhNgb5MHNRKjDAkOb3o2MZC/OTuaodp04MP9yBeZGBgQEQh2fZBLHN3tYurFmZgYNi5Gyq+9EAgAwNDtMN6LOmF7PIF7jNMbyGDjVcaiLGMcHqB29em8J2BgaHqASc8XTAwMGy1CWVgYPA+sppIy1DC82HlJvl2P4TM2ecMxpJwXtUDTmigLQtG0v5PJ2otpmV4jGKawPB2AsNbiIqHlZsgXKiKs8+vHF4M9xDcsg/X78DJK8uCIUkXzTJMoyBcaPytb7d+WLlpfbs1hDvBmA3uKIiVcFsh1mCy4QCrUROM2dDTi4nkLWRtokeXTmB4y8DA0FsyOdHcLNHcDCIuoKkioKmiE7UWwkCzDKIF0yhE/E04cAKh+sAJBgaGAgcLuEhvyWQIo7gndz4s3D5cv3NlWfCH63fQ7INYRiB9yi9bQXx5xlO7AjW9MOhErf3SHEG8CaTZB7ESmkyi1jIwMJBkGTn2UdqekG67NNo+G7Vv1L5R+0btG7Vv1L5R+0btGzz2AQBB9PxB5wFsVgAAAABJRU5ErkJggg=="
+  ]
+ },
+ {
+  "id": "0707",
+  "date": "WED 7 JUL",
+  "tag": "Zelda",
+  "headline": "Majora's Mask was a speedrun",
+  "body": "Its makers got one year. A planned week of game time got squeezed into three days. No pressure.",
+  "pet": {
+   "move": "hop",
+   "trick": "spin",
+   "say": "Time's up!",
+   "cut": [
+    14,
+    12,
+    9,
+    10
+   ],
+   "dup": [
+    14,
+    12
+   ],
+   "cols": [
+    3,
+    8
+   ],
+   "mouth": 88,
+   "mx": 0,
+   "tall": 17,
+   "sea": 0,
+   "shade": 0
+  },
+  "mid": [
+   18.5,
+   32.5
+  ],
+  "art": [
+   "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAgCAIAAADbtmxLAAAAw0lEQVR42mM8ue0/w2ACTAyDDIw6aNRBlAIWs7+3R0NoaEXZwFgrdhLKeGU+CEII7ho09mCNMgUeetv5DZWL6oDRXDYYHcTljJ3NwMDAwMD4//KzRRvZkIXi/H8NYAgxLmx5g1VioJyFu2AU5qW13Yvm/UQPhSR2lpunn2BXnqRMZ9dABFnUTWVG6zIGBgYGXDEzYA7CFTODry5TEzyHJnTrvRGtbT2x/riaII5y6PjUXaN12ZByEKOVTtVoCI06iBIAAPyXKnLSvkcbAAAAAElFTkSuQmCC",
+   "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEQAAAARCAYAAABkUAr2AAABf0lEQVR42t2XS0rEQBCG/4QcQ1AYxMVkoeDgMcyAZOHOG7gQl2GYpczCG8xOMAiJ6CVkhBGMCxVFwQN4g3YhPfQrnUfXLJKCJqGS+vJXV9GhPAAYDiJ2GE6wM9oAt9fFD6rstpjg5SP3QGQUOlwZgeisE7jOZCh0uDJWG/L1+0lSZddkKHS4MAIAvEIsyTPEIZAW1YHTaKxV1jUZCh2ujKDsBQBI8szqo05mXTaNxppuk894Dlw/MzYcREy8N/ls8YzJ7/Ol+qo4bXWoDDFOjVcZWnXYfMkAIN3f1T4SPz79B53seTYhSZ5JHcWrofps3eGqw8Q4mF3h4ey4EUOu9N3balVVRBXC5kupO/jiz+r+uVx0UDE0UBsAlRBXHU0Zvq3tRUvyDG3EpFvb0rVpIq46mjL8OoCmYrrM8EyAOARw/15abduB2HWGJwKKywvjbn7fLLB5NJJ84em5JqYPDL8sSDQOUP026yrDOCHWnUdsU2ZXGWTTbl8YpNNuHxh/4NN4q6mT1yMAAAAASUVORK5CYII=",
+   "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACUAAABACAIAAAASxSm9AAAByElEQVR42mM8ue0/Ax0BEwN9wah9o/aN2ocALGZ/b4+G56h9o/aN2keT8oVBgWc0PIdy/NECfNsLZXA5o8kw/r/8DL9enYAsf50GdVMZCPfm6Se4VG680nBlwzSEZdisJNZ/eKyhfng++HCPWiFNODwhQVq3YX2YDsOqKzjVNAUEXtkwDSXysIUnaemzKSCwKSAQF5e48BTmJajoyuHFOraBDBvWI9tUh8q9cngxlCMcwPB4A5QtG4ARns8+L5r3E1koLokdu7U77zAwMKwyMUAWCztzgYGBgcFdhdj4W9jyBqsEVlt1bGPrNqwPewBt0q1SUEXxGdXzOzxgwx7cJmgZWrBB/MCCM2MlKePyH5xbt2G9ji12KzEtgwiywAsOwrkC1TKCVlIUntCY02Fg2AKNPEgsrlJQxWolrmBjIdKyKxO6GB7cZniAEHy45rR8iCnE1rAJXTq2schW4go20vL7wzWn4Wz5EFM0EaLCU03wHJrQrfdGaJ7z12lYdFGIgYHh5gdthjnfUJVDRfx1GtC8SGx4QlxwYj059cOJ9cdhhgyS+uH41F30bE8wWulUjbbPRu0btW/UvlH7Ru0btW/UvlH7Bo99ADgqtEANar6jAAAAAElFTkSuQmCC"
+  ]
+ },
+ {
+  "id": "0708",
+  "date": "THU 8 JUL",
+  "tag": "K/DA",
+  "headline": "K/DA sang next to themselves",
+  "body": "At the 2018 Worlds final, the real singers shared the stage with their digital versions, live.",
+  "pet": {
+   "move": "float",
+   "trick": "zap",
+   "say": "Lights up!",
+   "cut": [
+    15,
+    13,
+    14,
+    10
+   ],
+   "dup": [
+    15,
+    13
+   ],
+   "cols": [
+    2,
+    8
+   ],
+   "mouth": 80,
+   "mx": 0,
+   "tall": 17,
+   "sea": 0,
+   "shade": 1
+  },
+  "mid": [
+   18.5,
+   32.5
+  ],
+  "art": [
+   "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAgCAIAAADbtmxLAAABaUlEQVR42mPUVg64MqGLgYFBp6DMWDXCcJ4FAwPDHNsCBgYGuDgDA0PK4Qk0Eo+feu7s7RVwcSaGgQZnb69A5jJqKwcg841VI9BU0BRgWjeQIYTV80yYAWisGjGArmTCdDWcpGnY4LKCCVcSG6hwYhqQpIM1f0EACz+nFprQnSeXVGT0IDrvPLlEO5dhWj0AIQTxKsTb5ESZiowe3AgqugaNPTAhhOYC0kIITTUVA2mw5DIigwefgwYqkJiI9BPZbiI1WzBG2a+7+GQRmqi+TBwDAwML5y9MDX++s5HkIDyGYLWXBcLy12mAi2680kCt8CfoJUx78SVqrIGB1Y6hkcvIi3EWMqIJYhN+o3EFJAvnL2SNmPZCHbTVJhQu5H1kNS3CBmsIYdrLhMzHdAqeYKBWYkKzl4k+SYf4IoMFa+ihmUJkgiAPoNnLWOV/gWEwAWiUiU4XQBYdQC6jlU7VYAyhUQeNOohsAABovKhl8ZZFIQAAAABJRU5ErkJggg==",
+   "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEQAAAARCAYAAABkUAr2AAABxklEQVR42t2WMUvDQBTH/xfyAVwFB0Hq0kIH/RAOleostGhEO+ji4KCCEdTBwcmhikEsdG/RwQ+hQ6FdlEoHoWsH9zi0aV9yLzHtnWDzpuRy75f/e/nf5cT15YsLxTg4WhGqDB06dIRIL6y5AGBZJThOOXYinW9ZJWUhlDWpjqixuAyz1a4Nm+Jd5zN2aHK9aaPVrgmgNMxxHCg3VYcOAFBlmHSCB8jvZvsJtw0JMniBz966ilHVoYNhhopmAADQ6X1GfnUdxejQMSnD4CZu7a+j3rSlrxoc++tiwvLH1cDpDqvFDO4DXCJnf8cpS1YPNpW4wSciO1dgc4I6vPn5jD3UEWQEdXAMmkdd6o1RhrR2myenAIBjptaL/jaBzPkZ2wxvH6EvCyum8VUBt3/o0BHG2Jlp4a6XjmQICjjcvEdh7/VXG1ZulnH1sP0nxejQocIQnWLVnX/c8P2y4oTuYnTo0MGQinKf3kegpdnRg7fu6DS3uhh5Mp1mhhFKowDvPpeS/xjFqpskhkFhvo5y8fwhdd6zaFIYgrVXLgV0v2UIsRpntyQw+CXDATjrRcWUMoxY9qJB1h7NSwrDGPssPFh7SvGPGT++pP4n+Uo7BwAAAABJRU5ErkJggg==",
+   "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACUAAABACAIAAAASxSm9AAACoklEQVR42mPUVg64MqGLgYFBp6DMWDXCcJ4FAwPDHNsCBgYGuDgDA0PK4QnkiRurRizMNoKLMzHQEhirRpy9vQJZhFFbOQC/Curax0RPz2Gx7+ztFcaqEbRzBBOmo+AkJT7DZQIW/yFbTHP/USXa0JxOwD6aepGJnp4jbB+emMdjGZ6wYaK6z8jxH5pqKkYkCz+nFjHq8CtTkdFD5t55cgmXepzheefJJTwmUj99YlqA1UoVGT2SnEKs/6jlS4rSJ1brsTqUKPto4UUmenqOTPvwpBGCvqdy+Ump/wjqH8j6gRjHseCXDomyI94+AwY7BgaGNcsO4VHDaKVThUf64/drDAwMyckZc+fOwG8ZXA3+kpZFQdgErzkmF58sgjfu/HUaMFVsvNIAr0D0ZeKoE38Qy/zT9f3T9dGk/HUaiG8ik5xeNs68iCby4MM9Euo/kixLyg2EeAgeksSEIbp9kBhCBshGGKtGYCaWjVca0OJy7twZxqoRf74jRLAaywKPA2SzEM7h/AVPLK0B/1sD6qs3MMLV++s0tAb8Z2Bg0GnB3ubANJaFyMRSljiHIfAMAwNDayAWBWVP53TNTzFWjWDh/PXnOxuZ8cfC+atJ/G/dS2Zj1Yiu+Sld80lonxGwDzkMkUHdS2a4cZBuKgMDA4OxJMzjzyF0/NRzyK6EexHTWKh9W21C4ULeR1ZDog2HRyRR2JI8DFtuwwUg4QG3Es1YlPznfWQ1RAgNNIn/ZWBgQHgODWy5jSwLDw+4i9GMJZzf614yIyzzUcWlDKeDcKUXZL/jBM+/YAleWCxiBWjGMlb5X8BvRWsKF/bIgwOkKKye842o8lN0ugCyKBqXAEBKLwSNIlD/DYH+9Kh9o/aN2jdq36h9o/aN2jdq36h9lAAAic8GEGxds5EAAAAASUVORK5CYII="
+  ]
+ },
+ {
+  "id": "0709",
+  "date": "FRI 9 JUL",
+  "tag": "Wicked",
+  "headline": "Glinda's dress took 225 hours",
+  "body": "That's just for the beads. All 20,000 on her film bubble dress were put on by hand.",
+  "pet": {
+   "move": "float",
+   "trick": "bubble",
+   "say": "Bubble time!",
+   "cut": [
+    2,
+    3,
+    4,
+    8
+   ],
+   "dup": [
+    2,
+    3
+   ],
+   "cols": [
+    3,
+    8
+   ],
+   "mouth": 32,
+   "mx": 0,
+   "tall": 16,
+   "sea": 0,
+   "shade": 0
+  },
+  "mid": [
+   18.5,
+   32.0
+  ],
+  "art": [
+   "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAgCAIAAADbtmxLAAAA/0lEQVR42mOMsl/HMJgAE8MgA6MOGnUQpYBFQUCJSKWtG/SrAy4OohAi1TWtG/TJcBBjlf+FQZ2GyPMWDR1Eh1SCP3IJRFmawFUGBoZZH7Tp5jjGk9v+45ITX7kMzn4ZHkXXKBNfuQzZejTXYHJpG0K4QqKwrBrO7u9qpVMIDVRI4CypX4ZHDUhIkFlSH21PONqeQNcQMvt7G2IxAwODdeUCCBcT4BInFUT3XFlaooNHhAW/fuvKBXSOMsb/m28RYytVIi665wqEAQ8STJER3ECDBwacjSkyGEOIUX7ZCjQh6bZLNEpDcKDw+RwJDhpt5KMWjFgjaDSERh00hB0EAFYgXQcCuuArAAAAAElFTkSuQmCC",
+   "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEQAAAARCAYAAABkUAr2AAACfUlEQVR42u2XMWvbQBTH/2eFLukYKJ4yKJqkQkDES5s5QzLIkNIpS/aAJkOXDl0Knvw1Qgw2uO0nSIfKGAKxF7sevNQUsqVdCuF1ON/5TjrLde6GUnpwSPfe01+/9+50PgP/m7mFfkL07Z733phCP6GCvzeWMXn/38RhrRH6CRERD1J66CeyU29ciDG+yALEBYetxpak+TApzNaw1dQNhhgVZPi1o8UMW01EKUjTOwlkjPCPpl3misNWowIAo2mXRWkDADBr9zFr92VAK34i71VflDagJVICIvq6ZFxw2Gqw/CyvrOjiQfXFAEBExBhjcpW0mvJFu6cHEiQd/JIgwmcsqgMOG40tALi8JXr9nDHhCP2EBHjn/QvU33wuPCyaCsFnR/lEFgURxQCA4+srfnN9VUjGBYethnGFyIoq33u+sqNpVyaggqhaH1++KoAcK4Uo248ey2GroSWgLa24CgzmK8frlvtjk3HBYaPBLm+J3iV1nkD+QZOYYsvD2IC44HChwQpJbNiitIG33Q5sQVxwrNpAN9GoyNFJoDnUXdhoU+JlMYBi4mtsw1ZT+0VQdf+omeJztnwuBZsSX5GzuuJ8YBKT54m4qs+IRVFNHGq8etU0FI5VGvwA2NC6sOU1GPXGBACZF6D2MAHufgIAsmf7fLzYFDMvQO37DRfY2V7Gl+wPy9OoDlC2z1hzlGjM2n3snh6UarAvn4hq+z84lIDb4JrdPJViNslkXgBbDgDWGpXzi/pyhgZzZF6A6PBMGwt/dHimjTGY4/yizm1xlScXV4GdbeBobzleLMnawwQ42uN+JT7zArjgcKHB8sdccT4w/a022dUT4b+g8RsZIr6jJfby4AAAAABJRU5ErkJggg==",
+   "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACUAAABACAIAAAASxSm9AAACWUlEQVR42u2WwWvTUBzHv12HIAz0VopCi5CLBCyE5uAOnoe7BMo2I2jpvZiDBKaTHcYsBMGM3ccuq+sc5mDRf8AezAiIvHkwO3SnMthFyPBU5uF1r880prHOnN7vUH7v90t+n3x/v/eSZvR775CiTSFdEzzBE7yhTRev3xL9FDzBE7z/YZnPH87jr1Dn4H5MUV9CmDqXbj8TPtbUZI95af28xFFFahjTz1yrmWs1a3VNLQVqKVD7fq2usWytrql9n6b4eIyGuP2ZazUB3P/0lhw5aPssLhsmdYhtYV5iKdkwtzadMd9bvvTJoh6CDYyDDTB/SCWaHyvNM04Wdd071L3Da1dvU0HH+wfH+wc0aytXqMOCScQByHQf74RChUqZOrPL2yz44+e3CHGh3gJ8e6P7WaiU+bqdRjV0xZM36xsPntNysmFSNU5jVlvuTNDe6fh0p1FF19+40MFEGG0flTIAUimz1F5RWuj6ic5fp1EdVcY3k9jWAKbkhyKUPCUR25INc6HrP3xFQveGImPO315Rkg2T2BYtDQBej5EGPgAlT5Hj98v5++/8/CKVJd/usmHeuflo56kcEsciyd7X8xIrx4v4bXlxzT99HwadHNl1Ea1r+7SrTBY/OeYn0Of13KwEAKdnZGWVHmpy5ADY2nTIyipOzwC4WWk4zpj5FZq7odCNl1+Z/9paV0sBvB6UfJJf98uM2vf/jsfbzItdtl/crFSra3TpZiVal77GGEM2zGBtaXIeRTI/WFvil6OReBiAzF35mfj/KXiCJ3iCJ3iCJ3iCJ3hp2S86tg5w9ysuiQAAAABJRU5ErkJggg=="
+  ]
+ },
+ {
+  "id": "0710",
+  "date": "SAT 10 JUL",
+  "tag": "Pokémon",
+  "headline": "10 cm tall, nearly a tonne",
+  "body": "Cosmoem is tied for smallest Pokémon and also tied for heaviest, at 999.9 kg. Do not drop it.",
+  "pet": {
+   "move": "hop",
+   "trick": "sneeze",
+   "say": "999.9 kg!",
+   "cut": [
+    6,
+    7,
+    5,
+    15
+   ],
+   "dup": [
+    6,
+    7
+   ],
+   "cols": [
+    3,
+    8
+   ],
+   "mouth": 40,
+   "mx": 0,
+   "tall": 16,
+   "sea": 0,
+   "shade": 0
+  },
+  "mid": [
+   18.5,
+   32.0
+  ],
+  "art": [
+   "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAgCAIAAADbtmxLAAAAuUlEQVR42mP8f+QRw/sfDBAgyDHgbCaGQQZGHTTqoFEHjTpooAELAwMDg48qdskttwfIQQwM/lOeMzAwbMyRhDAg7MESZRuDeQdXGvJf+5kOFis8OsbAwPBwzWkGBoYJSv+wOIj+AeP/gIeBgeEUsyr2EKJPwAy9bM/4/8gjBmtZAtme2g2x6jnf8GZ7XBYPWMFId9CawjXahB110Mgph05u+z+4HBRlv240yvAWjA/enhkNoVEHUQIAM/JUYkwP6q8AAAAASUVORK5CYII=",
+   "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEQAAAARCAYAAABkUAr2AAAB8ElEQVR42u2Xv0sCYRjHvydtrrYFDioNCrnU1H+Q0Dm0SOAF0dzkkHOLk2OIkoPekqCQjdHSlBAGOpQKCm211noN53vc+b73vte9b4PQA8cLr+/78fO8P++A//CEBgDphG6xfiyd1PE6eMf27hYq16dMwHjW01TJqPCQZWjphG61zBqye5sAgOHTx6+SOC6cYTzrabIiKjwAQJbhjGrLrPk2fLh/ZtY3GlfKknFzwnqoyEXjLVc3mMyA33ZRkYwKD1kGBRpVK8IZzZyXmGeHimRUeMgwNC4gl0JZf8FlbwfoTwIPiuygynrIMCIs2XL9G8ilAMAGLIHIpbDoDLDoDBB4VnIpD4/EqFrxvRFkPaQZ6YRuWbdv9sOJebFtzYttp+1qQm7OxeFQyOH1D+uhJBcC4SVBxR+IqPQIy/BsGbKkMsk8Msm8d58t6xaGKV6inIg3C4g3C9QWYnnwQuThZqzmQupYjIjw8GPAgojIDOpqe7cHiytijKZdpx95RtMuDh5v6Fd36iD8/LJLI0vTm0O7jEWpE9rhLGeeSBMZUgLA3f6RvUr6E7q/hAc5rP0YC8O0/5fD0PxuBt9gXFkikVDJqPAIwdgAQF89Aa4zbsSi/iJGlhJxzgUFHrIM7hdikBB9Za4jw3P9ioCiNuvO+AGSQS4EU9mD1wAAAABJRU5ErkJggg==",
+   "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACUAAABACAIAAAASxSm9AAAB+0lEQVR42u3XO0gDMRgH8L8iImgHRQdFqUPFJagouoiIiJOFUnQq4gt1Uulil85dOpXqIOV8Urr4LIibuHTRqih0EZdWBMEHisUiDtYheHeNx9lT6+L3TWmSyy+5PK7JS0cu8fACHqVFuU7n42+DPPLII4888sgjjzz9KAAAa5124c5FbjzANncNIDxZyRM8zRPM6RKecY1I59Gr+tZq79KYUBTzebPy1BHuM9k2kjIWDAWa2ioAnB7eflR5a+ipAt6CPQHhWeaY0Cc1PBnj/WWOiWAo8Lna/t6JkLOwMC9jtcmTuKk5sR41j3f4Wgqdx6+iF+4zafaIk+ocznd1Nw9k5gsjs8VL/MDhUw2Q0BifbSMZnizRJlf8bGhaae7mUQCY0xVb8Sv3hB/uhwwMgLXOLaXUqzrm87Kh6WyayktHLtFeo78fmNPFPbeU8mw3CrUSwyEAvZE1uU9uKaXr6d6jZExzm3LM3N8qdMvA+tQMt5TyWDXyzcuOz4eDZ6bsp/c//hqZxc4sdmVeLXZmsfMh5vb8VKuG4ov5UyYPwN0zAAw3ZTSwfAoA5cUZK+t37tPlxSLG+Q/MwHmtE4n1qPJDnf7e+zzYTevXGJ0yMFWLs1tfeI7OzWwaOrtaBdBYPWio6Pver31v4/dH9H+JPPLII4888sgj7/9675Oc1ymBjiDTAAAAAElFTkSuQmCC"
+  ]
+ },
+ {
+  "id": "0711",
+  "date": "SUN 11 JUL",
+  "tag": "Space",
+  "headline": "Bad hair day: Neptune",
+  "body": "It has the strongest winds in the solar system, at over 2,000 km/h. Earth's top out at about 400.",
+  "pet": {
+   "move": "hop",
+   "trick": "spin",
+   "say": "Whoooosh!",
+   "cut": [
+    14,
+    12,
+    13,
+    11
+   ],
+   "dup": [
+    14,
+    12
+   ],
+   "cols": [
+    2,
+    15
+   ],
+   "mouth": 80,
+   "mx": -8,
+   "tall": 17,
+   "sea": 0,
+   "shade": 0
+  },
+  "mid": [
+   18.5,
+   32.5
+  ],
+  "art": [
+   "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAgCAIAAADbtmxLAAAApUlEQVR42mP0m/yMYTABJoZBBkYdNOogSgHjysv/R0NoEDsoTPjLIHIQxDVobhpIB616ywMn4YAFxck6MKVX6OomlFx2ctt/BgYGM08sqk9tH81l8CgbkMCARwuy7SwDEgxoKQTChThrsEYZnQGeFMJi9vf2aNUx6qDh1UD7/x+1gbYFNY37qGLRREs1GA4ajbJBX7nSrekzZHOZlU7VaAgNKQcBAB6bLe7RBxu1AAAAAElFTkSuQmCC",
+   "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEQAAAARCAYAAABkUAr2AAABuElEQVR42t2XsUvDQBjF30E2FwV17dA4NS4uzuJohWYSgoKTcwfpIILg4BAE8ycUhEJRaAfX4uJSBB2aTrZD11Jw6nwOTdLkkrZ3yYdiDgLHfbkf772kl34AAN595BBGs8e5f+GXBoWOrAwNAB46WwCAUrESbLitmACA/rDNZIWw/TMmCvHnJ7tsJYdCR1aGBgAHh3soFSvcdex5pbwDADB0M5ZqEpjCDIWOrAwNAF47HwtFuoMW8PIVgRu6yUUQhRkKHVkZWtrfe/hN6A/bjMIMhY6sjFggRrU2M1Fuxde8p+8OvJpnkh23/8SMjA6jWot4CdYWeFn6hhi6Od+gMChCDTN8HSJDRofr2DB0MxqkYycGFQ9kMoV7fQNsrkVEu44NTKazSzWcNKFS6PAZ3v7ReQOFujV7AKHa8kA8AYljWY3aDIUO4b5C3ZJiRAIZPb8H8+/t9WC+IbFOaYZCR1rGyq/MqXURXXh7UjYTY1TVD2BVHWkZWviUPwK4eLPK6Z8bxmd3nLlfyQsj8Z+q2ATJ9CF5YSSeIeKmZo9zGTF5YGgqUNXu9T8y2L11FxQuG1epeoE8MX4ATWGzSVnsoosAAAAASUVORK5CYII=",
+   "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACUAAABACAIAAAASxSm9AAABrElEQVR42mP0m/yMgY6AiYG+YNS+UftG7UMAxpWX/4+G56h9o/aN2kcLwKLweDQ8h4x9ZgZf6GcfxDI0KwnbZya8BJn7QBaKCIJTF3jgJCJ9ohjtCVO6HSHYv1fU2oAhKTcQWeW8yeuJ8SKaZQwMDIwnt/1HtglF9XYGBgYGNuHXMVFpVyZ0QUV9VBkYGHRUyLEe3X9Ywf695zAFr9xZz7DlNtwFOiqBRFrJghmA5AF4gMMtxho7LGZ/b+M36CiMoVNQxsDAcMVnPQp3QhfUuwwMUB//vQ0Jc/RkseU2mfkBLfJIKz+JVfjm65WaegYRbrhvrkzoYnjzleHNVyyKt9ym2D4RbmIFqeK/h2tOQxjvxQQgDEEcIvIhptQIT1QQE5WG4BxZjZJVKLfvyoQuSGqEm47I/qS25/9vvoVfxQUxAYNXH6hWv6PlFfSk5aO6v32nQaU7hLfqCkIm7MFt5BKOQBKFq/lPCPS17cAqvvLyfzIAC9khE6aD4mMIl4j4+4+vP9Yb3Q5hFC+tHO3/EeM/K52q0fbgqH2j9o3aN2rfqH2j9o3aN2ofbgAAqIDwFruzqcwAAAAASUVORK5CYII="
+  ]
+ },
+ {
+  "id": "0712",
+  "date": "MON 12 JUL",
+  "tag": "RAYE",
+  "headline": "RAYE just texted Hans Zimmer",
+  "body": "She wanted the film composer on a song, so she sent him a message. Her comment: \"as you do\".",
+  "pet": {
+   "move": "hop",
+   "trick": "sing",
+   "say": "Toot toot!",
+   "cut": [
+    15,
+    11,
+    12,
+    3
+   ],
+   "dup": [
+    15,
+    11
+   ],
+   "cols": [
+    1,
+    7
+   ],
+   "mouth": 72,
+   "mx": -8,
+   "tall": 17,
+   "sea": 0,
+   "shade": 1
+  },
+  "mid": [
+   18.5,
+   32.5
+  ],
+  "art": [
+   "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAgCAIAAADbtmxLAAABaUlEQVR42mPUVg64MqGLgYFBp6DMWDXCcJ4FAwPDHNsCBgYGuDgDA0PK4Qk0Eo+feu7s7RVwcSaGgQZnb69A5jJqKwcg841VI9BU0BRgWjeQIYTV80yYAWisGjGArmTCdDWcpGnY4LKCCVcSG6hwYhqQpIM1f0EACz+nFprQnSeXVGT0IDrvPLlEO5dhWj0AIQTxKsTb5ESZiowe3AgqugaNPTAhhOYC0kIITTUVA2mw5DIigwefgwYqkJiI9BPZbiI1WzBG2a+7+GQRmqi+TBwDAwML5y9MDX++s5HkIDyGYLWXBcLy12mAi2680kCt8CfoJUx78SVqrIGB1Y6hkcvIi3EWMqIJYhN+o3EFJAvnL2SNmPZCHbTVJhQu5H1kNS3CBmsIYdrLhMzHdAqeYKBWYkKzl4k+SYf4IoMFa+ihmUJkgiAPoNnLWOV/gWEwAWiUiU4XQBYdQC6jlU7VYAyhUQeNOohsAABovKhl8ZZFIQAAAABJRU5ErkJggg==",
+   "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEQAAAARCAYAAABkUAr2AAACHElEQVR42t2Xv0scQRTHP7PkD0haJSgkBBMnKAa8xtouENhuIRDRQtKEYJmkEINF4IjXhPwF2y0Y/BOSVkEYzx8oJBxJY2Nr46bQWWbmZu7M7TTZBwe383Y/+31v3puZFTg2/eBFqXZXry+Oz5FZUfkOzraFvscdi20xdIzCEF7A8blXpAaqPAXg3eZTADa/zYqYwcTQMSrDBtw4zQC0aZ8LjB1MDB11GMIMQj77ev2AJyAzEJkV4RKtEUwMHXUZiTujodk1g1F5WpV8uXNSWkKyApkVqN1VVJ5aP+3Tog7OtoWbjDo6YjASs89VngZL3cyoaeL5IxErqXV1xGAkvh53b/SNAXz+87NaGKMEM6JZOgJr1rAxzbgz6EVVgAF7OzYpbrNwhsa0EB/H7XMzkS5jkA7fBPjGNMNOSFei3kt4oqwXqzyFroQugCmUctjsjZTUGDo0A4XKU359SZh4fWX55Mf1PoadkBsBXvP4vDtKjGBi6HDuq5IxhJEMKiPX2p0eS6152p0e7U4vLDgUkMend6CYOuowgocht/+XWvMA7P2eAmBu/AiAtTf3Ea2XoimMBGDl+xYyK7g4PLXKz91dNMD8f3F4SpMYfae8Hx9mALj7+GFfibmgufEjlhcvufdqXTSFIcqdk9I9B5gfXmZfuv26vHjJwsY+ausTTWHc+kBkZlzbwsb+P33+/w+MCuKrFB/IvHZFNIHxF62l5t+bWdrZAAAAAElFTkSuQmCC",
+   "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACUAAABACAIAAAASxSm9AAAC5ElEQVR42u2WMWgTURjH/zlCoS52cWqc2gObPhvMYSsScXPpkEIQ4hWU1gyFDi0oHaqFQKiDGEgH0UGEBoyHJUIHd6EZCpLUK4+2IXFKnLp0E8XB4YXn6+Xy7kwucbmPEO599/L9vv/3ffcugcmxOZp7DoCsrmlq8trbGwDe3FoFwP0AUnu57vyamtxejnK/gn6apibLNUP0BCbH5uQ7vOUpgxRnwyvXDE1N9i8JpT0p/t2Lsk4RbPSJ4L7r86RtltQdeH2VqAxSnDNP0nkJTFIbxXNl3eiz7PawkcGLw2E3++TbxkNT4rLePOy0v2M9681DSUTv57MdYIscD039Uypu9Xmlsqf5tMXbJuqK1w+JyiDFdcmTzIijeo/Pz171Of7+f74f3CQXdBOFdaVcM2h5CQCqp0QvikcrP28dT8egyzlswaqnzEkLCXZBdIMvnzy7CuDztw+SaAH99kdHpNnMs4hcloXKb0VC93vVZzbztLxEtNcARImcQQsJohcdSa7mhcEYwwIT9dFCwmzmAbx7THqez+op0Yu0kLDAOEks8vwL6lxPlppotsXh1bNdArj+PvrlXkWsTXvYVv/iJM29uzQtz7Elt80OFveBIdHTHjbo9mE+IvQpQZhyTbSQwBHBEQA+NYbjiMp4weFffxdhu8acd7I85tdcPA/yGrKhsK1hdquxMDOd3WoAeLRymWX5+8dQp7At3qfYXe6aLe1wZZqaJLpBCwk+h+K8LMxMA6h8vwIgOnqS3WpYkJaw556H2dIOc1kstZcjevHsuM6PGPZhdxmMX5wd1y29sIR1npeDxX1NTcYyRmkDpY3IyMS4WMzo6AlHuvq/y69E7dy2l6MPXlZYYVcM9h4wxb4yJFs+vPMzljE1dUKMYAkbWI9/7fqFt0vTpY0IX8YypvjAyc6zS69GRK9luZm6YHs3TtKxjMk/DCYPFbhJ1jFAUzBY83k+z+f5PJ/n83yez/N5cvsDV35YryA5ZxIAAAAASUVORK5CYII="
+  ]
+ },
+ {
+  "id": "0713",
+  "date": "TUE 13 JUL",
+  "tag": "Greek myth",
+  "headline": "Heracles got two extra labours",
+  "body": "He was set ten. One didn't count because he had help, another because he wanted paying. Harsh.",
+  "pet": {
+   "move": "hop",
+   "trick": "clone",
+   "say": "Ten! No, twelve!",
+   "cut": [
+    13,
+    12,
+    14,
+    1
+   ],
+   "dup": [
+    13,
+    12
+   ],
+   "cols": [
+    3,
+    8
+   ],
+   "mouth": 64,
+   "mx": 0,
+   "tall": 17,
+   "sea": 0,
+   "shade": 0
+  },
+  "mid": [
+   18.5,
+   32.5
+  ],
+  "art": [
+   "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAgCAIAAADbtmxLAAAAw0lEQVR42mM8ue0/w2ACTAyDDIw6aNRBlAIWs7+3R0NoaEXZwFgrdhLKeGU+CEII7ho09mCNMgUeetv5DZWL6oDRXDYYHcTljJ3NwMDAwMD4//KzRRvZkIXi/H8NYAgxLmx5g1VioJyFu2AU5qW13Yvm/UQPhSR2lpunn2BXnqRMZ9dABFnUTWVG6zIGBgYGXDEzYA7CFTODry5TEzyHJnTrvRGtbT2x/riaII5y6PjUXaN12ZByEKOVTtVoCI06iBIAAPyXKnLSvkcbAAAAAElFTkSuQmCC",
+   "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEQAAAARCAYAAABkUAr2AAABqklEQVR42t2XIU/DQBTH/yOVfAEwFZvbBGoKPsDcJmYaRAVBT5Mlc1iqCaKCNCSIYgiKQEJCFgSpKK4kzGwfo4j1yl177bXXVzFe0tzdu3v//t67W3PrILF+dxyz/q13zbq4v1xjenGYjk+t87T/9f3QAbFRcDTRMJjA2ZsDALg5mQmAvACzv7WIeZimyVBwNNUwZLv08vyptbMURW3K0VTDkIFmE5Il4rwusU8I0gaHjoZQkNmBuW0jXwnsYNlaMhQcuhq5E/LxpN694ah4jqqoTTl0NYy6L6liFMlQcOhoSD+qg94EABByuyzztZkMpQ16kxy3zAcAe1XEdCGysTJfVQ2+rasRRn4axx7mUxfEDRDOF2n1+DacLwA30CpObaPgSDRY3OPxdBsf+cJc+U/GPip+QdmcDCRZLyTlBttHpUXBkVlnupZSI3dCVrYntCp/IUgRdNkcMYeORq4gpmthZXtiNUv8Kpiq/jY4dDSkJ4QFVPEXJb3TGv3uOL5a/8R1zPTuYv7P3H/RKL2pDkf5cd2L2a5pCAVxNiuA+969b5Afq67jO67xCw5jQtrfGIA1AAAAAElFTkSuQmCC",
+   "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACUAAABACAIAAAASxSm9AAABrElEQVR42mM8ue0/Ax0BEwN9wah9o/aN2ocALGZ/b4+G56h9o/aN2keT8oVBgWc0PIdy/NECfNsLZXA5o8kw/r/8jKB2nYAsCGPJslkQxuq2Z6FVUhB2TFQahHFlwzQUy7BZyUKMZSmHJzAwMMyxLYALwi2DAIgCHdssqJXUCs/9e8/RL/5SDk9A9iKa5yYcOMFDRfsKJOUZGBgK7qzHpWACwwni/CfMS6SVp7bjlDLzhLGEeRmEAxgeb4ByZQOw+G/RvJ/IQnFJ7AQMJQgwrEHkdzTLINZjCkLTqkqgjkogLi4N87uOSuAV3HEJdzeaSFwSO8vN00+wK09SRhdZcOFKTT1DggEDAwPEsit31jMsuMCw4AJEEL9lEEEWdVMZYj2FYShOQaqU1w8TlsFJXCJwcPP0E6yIhPiTXxD1MGGZ/IIoPCJwgCvYSPMfxAI8IoTTp5ogepF4670RLv/BSVwi5OQHiAtOrMdZvph5orCRwYn1x2GGUJb/Jjx/yABLiceeM6CwSQGMx6fuomd7gtFKp2q0fTZq36h9o/aN2jdq36h9o/aN2jd47AMA9fOgI2LvraQAAAAASUVORK5CYII="
+  ]
+ },
+ {
+  "id": "0714",
+  "date": "WED 14 JUL",
+  "tag": "Billie Eilish",
+  "headline": "Two Oscars at 22",
+  "body": "In 2024, Billie Eilish became the youngest person ever to win a second one. Finneas was 26.",
+  "pet": {
+   "move": "tumble",
+   "trick": "spin",
+   "say": "Roll it out!",
+   "cut": [
+    3,
+    13,
+    5,
+    4
+   ],
+   "dup": [
+    3,
+    13
+   ],
+   "cols": [
+    1,
+    6
+   ],
+   "mouth": 56,
+   "mx": -16,
+   "tall": 15,
+   "sea": 0,
+   "shade": 1
+  },
+  "mid": [
+   18.5,
+   31.5
+  ],
+  "art": [
+   "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAgCAIAAADbtmxLAAABaUlEQVR42mPUVg64MqGLgYFBp6DMWDXCcJ4FAwPDHNsCBgYGuDgDA0PK4Qk0Eo+feu7s7RVwcSaGgQZnb69A5jJqKwcg841VI9BU0BRgWjeQIYTV80yYAWisGjGArmTCdDWcpGnY4LKCCVcSG6hwYhqQpIM1f0EACz+nFprQnSeXVGT0IDrvPLlEO5dhWj0AIQTxKsTb5ESZiowe3AgqugaNPTAhhOYC0kIITTUVA2mw5DIigwefgwYqkJiI9BPZbiI1WzBG2a+7+GQRmqi+TBwDAwML5y9MDX++s5HkIDyGYLWXBcLy12mAi2680kCt8CfoJUx78SVqrIGB1Y6hkcvIi3EWMqIJYhN+o3EFJAvnL2SNmPZCHbTVJhQu5H1kNS3CBmsIYdrLhMzHdAqeYKBWYkKzl4k+SYf4IoMFa+ihmUJkgiAPoNnLWOV/gWEwAWiUiU4XQBYdQC6jlU7VYAyhUQeNOohsAABovKhl8ZZFIQAAAABJRU5ErkJggg==",
+   "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEQAAAARCAYAAABkUAr2AAAB50lEQVR42u2XsU/CUBDGv0e6OeqCyzPKRjfSsMDMQGJMgLH/AJsjiQmjCYu4GHcSFhgMSQc3E1iMcatOamTRxLi68hzgtUfbh4U+TSTc1F57v/fd9fV6BTa2sUXGopzZgyMhjx+er0L3CCEEY4z9tjgdOpZlGHMXbzsCAMYXKc9XBkQQFqcYSZLRoWNVhkEToMG8amHcv4NTqHkwCjp7exXHu3tMdzI6dCRhGBLgFGrgVcun5tLg8M+dACiqGEmT0aEjKcPIHhwJt1sBPiwvmIIAAPfv4FUrBNIpRIcOHYzU3PamAGozP69PQn2ACvGKkUv7LHLMqxacQm2uv1BLqkMHI0WdZtGGWbSh8tHXIdgHdCQT1xbpCGpX+VQMQ7WoWbThDju+iP5dLLFyQRrr+dqtWMlQhtQhfbIfxdFB46RJn4rjF+TzC+5JEyhl5hJyhx3g+mlalJvHpZ7kSkXVoUMyZnHjxgD89HB67foJ7klTyfALsrOl3u6lDHD//jfJ6NARYHjFiMEw6NPjsEJixo3BwqFLdzI6dCRhMPrJpLNDcJYAgPKoB7fdAoovwHB/unB9Apa32bowDDlBymnSiah2edSLbGj8fBtm7hLrxGCqLeR2K/H/EPM2WxvGTz9mcUw1uf5HxjdWUANHDtanPAAAAABJRU5ErkJggg==",
+   "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACUAAABACAIAAAASxSm9AAACu0lEQVR42u2YQWjTUBjH/w1hUDwoTA+DQsS1FxcnGgsiLXobo4dN1mJVZi9enJedBKewefGwU71UDyJ04ujYUBSCeBu0txJxI3hpEQKFgnrwIoVahocXno+89KXd0lzMO4Tk4+X7ff/ve997IZGpyXmzuA5AXX6gJfIXXl0G8DK9DIDaAdytFg9n1xL58v2L1C5hlENL5I1GhbVEpibnxTP85UlBinPhGY2KlsiPLgiJD4pej6KsnwcXfSx45Pp8KZsjdA/eSCVKQYrz5gkqL4AJciP5rkysTz4ePctbm639eGya9dVs7Q+Fd3Xrmz42OBLu0OvF8Y7Do//rkwe4IuOx6aFCGVSfXyolH8vmWTwP3igkSkGKOyRPsEY81fu8fx5V37DbSqDnwyDByafHL4ln9DqQo13x0Vj+eKMwu+XpCkDk1tW3HhFFuwDKT/4AsEp2PjK1bZ7a64z5kM9eZ8xoVKySRGBKNglAT+X0VI49dMiHuXc+PWfstTb0VI5gAECbUGDf60CmZn8/1m9+HpS319pwWM/H7lCYubmA70lCokgAMNpKNski+UB5t7a+OXWNWt+ba+wkqyQpWQb27xSegNFWlg5Qsw1vdq/fvvaOncK7HbQf1PSiml7kH+kKkqPdwuyW//3HUq2d+rCvy645dI6fv83Hq5iJAzCrr+3rpyYAa/ero3nYruDd2jw9laMm0lu08wDg5DGX+s3EYbTFani3suOZncHmTUGSRVoPP/T7+tMSeVaiw60s2FPIy5laRU/lCJIWTMna95natllcR/obqmesnbqydFBYdWbVvd9dlVEk6W5WMZ8P5dm4qr0gvUgjdriNrMx9GXBpkeKbmwviaY+enhPt14R36vmJH/d+UWu/R49lDJA/EwJXkSvqCgIcEoIdIS/khbyQF/JCXsgLeSHv/+b9BVgyK1C3Z8AMAAAAAElFTkSuQmCC"
+  ]
+ },
+ {
+  "id": "0715",
+  "date": "THU 15 JUL",
+  "tag": "Space",
+  "headline": "Mars, coloured in by hand",
+  "body": "In July 1965, NASA staff couldn't wait for the first close-up, so they painted it by numbers.",
+  "pet": {
+   "move": "hop",
+   "trick": "ink",
+   "say": "A bit more red",
+   "cut": [
+    14,
+    13,
+    3,
+    15
+   ],
+   "dup": [
+    14,
+    13
+   ],
+   "cols": [
+    3,
+    8
+   ],
+   "mouth": 72,
+   "mx": 0,
+   "tall": 17,
+   "sea": 0,
+   "shade": 0
+  },
+  "mid": [
+   18.5,
+   32.5
+  ],
+  "art": [
+   "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAgCAIAAADbtmxLAAAAt0lEQVR42mO00qliGEyAiWGQgVEHjTqIUsASpMdDFYOKl1b2RrcPohCiimvQHVS8tHJwpSFq+ZKkiCYtymgdZphBwESflEFCLrO2Nhkth0YdNOogWgLG/5tvjYYQ3nIIQj1ccxpZVD7EdCCjDM019HQTZkAwPohfiks1rd2ENSCYSNVAU9cwMDAwbvWox6/TKzuaGAu2TV1KpFO8sqORXXP15S3SHDRaUg+2cqj1ye/REBp1ECUAACAxNdARmExxAAAAAElFTkSuQmCC",
+   "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEQAAAARCAYAAABkUAr2AAABuElEQVR42u2XMU/CQBTH/9d0143RgU2auIGGyW+A6UZcSJgY3UzwKzAymXQh3YiNn0GiNC4mB2WAgW/QhdU64GGvXun17uLQ+BboK+/H771rmytBTjTqnaTXah6OvXmIxSYg+OMw4VGGQdJFZWWLxFSaMeGhwyAM8Hg3KL16/dGYk9FtxoSHLsNOJy9vrqQBb0+vv1ZWTQRJdoV1PHQZ3EC2988AgLPBp7iyebv/DCcAakZFTHuoMriB5BazCCeFTZpoxoSHKsMSJZ3uFE53WpjLEzkqE06kGjIZIu+8XmwZGPXdw3Ecrb+/1aQk0rWinCyDebDcy8OFtEe6jgXL7Tk5t0wcrXGadECHDnBOOXnqu8DSARIgJkHpFSozVBMeHAMU1HexHVs/V+/SAR06iBEcv0IOfxKJdi3rwuZNDVXXQ8Q4uQbi6DiDG8hq1zZyz+o2Y8JDlWFn9w/90Vi6uNdqwgMSAGCM1a5dgvEhZJjwUGXYADCbvXMnVKIqDHuxCQibLgN485CfXOY4/Ru2y6wKwxKdXGwCkt1OsxwrFk2/CgwL/8E/89Ov6KLX80a9k4hy2cutKowvaIHHCDvSf2oAAAAASUVORK5CYII=",
+   "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACUAAABACAIAAAASxSm9AAABvElEQVR42mO00qlioCNgYqAvGLVv1L5R+xCAJUiPZzQ8R+0btW/UPpqUL9bWJkPAfxZZrnS178S03VSwj2xXk2kf2a4mPtiZSNWQ0jft6NEzEJTSN43UYGc8PnUXQWcSNBcC5hRlEc4PxFhGjEFEqmQhNiYCLQkE3frjROV3Iu17WLmJgYFBPusfuoRZDAMDA8OpJQwM4kTZZyGnQIw6LDZBwKklKMFAyDTS8rtO1FqdqLW4uDQsX5Ct+XD9zofrd4gtr4lU9+H6HYH/AVdqdBi0rjAwMFxZFgwlr+kw/Gf4wLiByvYxMMAMvY6Wge+QFDBQ+x6uOY2SOkJM0dTd+GpNlRKO8f/mW2iWIVupU1AGz8IES5lEc7P5J09dmdCFyEUY3mDBahlEKcTKo0fPwI0jySuYJj9cc5rxQfxSfNkuxFSnoAxu2fyTp5C9guwOCBfuOVzeYLn68hYe+65OvYVsIsQ4iAvgpusUlCWam0FcsG3qUqqlTwYGBjTjCJpOcn4vu30R7rkuVX2IYJeqPiYXEgxlty8SSJ9bPerp2h5sffJ7tH09at+ofaP2jdo3at+ofaP2jdo3eOwDAK6oqoTHY015AAAAAElFTkSuQmCC"
+  ]
+ },
+ {
+  "id": "0716",
+  "date": "FRI 16 JUL",
+  "tag": "Wildlife",
+  "headline": "Some snakes can glide",
+  "body": "It's World Snake Day. The paradise tree snake jumps, goes flat and can land about 20 metres away.",
+  "pet": {
+   "move": "float",
+   "trick": "spin",
+   "say": "Wheee!",
+   "cut": [
+    15,
+    10,
+    11,
+    14
+   ],
+   "dup": [
+    15,
+    10
+   ],
+   "cols": [
+    1,
+    12
+   ],
+   "mouth": 96,
+   "mx": -24,
+   "tall": 17,
+   "sea": 0,
+   "shade": 0
+  },
+  "mid": [
+   18.5,
+   32.5
+  ],
+  "art": [
+   "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAgCAIAAADbtmxLAAAApUlEQVR42mP0m/yMYTABJoZBBkYdNOogSgHjysv/R0NoEDsoTPjLIHIQxDVobhpIB616ywMn4YAFxck6MKVX6OomlFx2ctt/BgYGM08sqk9tH81l8CgbkMCARwuy7SwDEgxoKQTChThrsEYZnQGeFMJi9vf2aNUx6qDh1UD7/x+1gbYFNY37qGLRREs1GA4ajbJBX7nSrekzZHOZlU7VaAgNKQcBAB6bLe7RBxu1AAAAAElFTkSuQmCC",
+   "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEQAAAARCAYAAABkUAr2AAAB+ElEQVR42t2YMW7CMBSGf6P0Dt2KlAFES8UQqR06dEzVhQVlYOAIXACGKgwMXXoEhlRCXbKRA2TowARCCkOkjNyBwR2Q0xcTQyBR1WCJwQn+9L/ffu9ZYSDjVm9zpIxV6DL84ShCx7kMRgFDr4776zYWGxfzdQijpmO+DjHrbzOLyRtMETryMJgMAIDFxgWAGAQAthlgFbpsuuRxwFaTsSKDKUJHXoZGBXVaYwDA0KsDAGb9LWYI4nmaCSohAGIzjJoOwwNss82PmUqDoBx5qHRQhm3+ajdqemKuYlSinsOz5iXn/Oh/O61xbKww1TaDvWDETzyjOmwzSKyR5yodMoOuFWaI5yqGVp10WdRz+I3fgDUApk/T+OXQq8PyLcAHbLyBsV0AdIcB4OH9E6/+V2ZTBYeOInRUm2yP8Thq4nuw3G2Eb8EaAHcjNYNFPYdXJ10mjrxqiLxTvY96Dr95bgBIBiOEADshgpFmal4dRcTCjnUIClaBijI1r44iGJnEvXxcxUXp3FZaFsbe8U1rYbRICaDs8qUw2Clu0iMn2umh41tGhnboTiG7SeeHakWZGRXVPWO+DhPFiLpLgfKulJ2h0Zyj9wORWyo3VXlbdkYl7da4Cl0mFsn5Sd0Wre2SGJl6uQDQfMxSzMrIOPk7h1ykzvlW8p8ZP+Z89Y+HGXevAAAAAElFTkSuQmCC",
+   "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACUAAABACAIAAAASxSm9AAAB2klEQVR42u3XP0tCURQA8PPCNvdaQkFFiUs4mEM0ND4hogeVe3vo5BA4hA3RVLg7BoagkPT8AC2pg5jDMxOUIPwAbg42XD0+r3/uE0uIzpme13fvz3POfVyfcpT8ghXGGqw2yCOPvFEo6bc+1ZM88sj7jbA5P6mef8YL+rur8zgmkDaLk88vNGEklczOn1Ks2IP+brFiHzv/Xp9H518wNLxVF7F4wbezeVzt5Mr1ZsDrKtebeqQnJaect9xDaewH6mMYAFQ7OQDgJAAkVCOVzLa2BvdbebSs1vPUfwMA8YIPAPRITweDX1tkRE8oIMZG+kGyKUIz507tjtJ/ep+/YjtTchxsA0B6P42D4ZcwALDrq9rdLQA8Oj341VmrAYeeKQvlG/J6tjMlx8kui8awejzM9sCwuF+k+fFg0Zj5I/IJ1eAp/rA3yYfu1wNeV0I1cNAKLN+f2BssGpaXYxwGAKbGpOTC+QmZYWH5Qyktr21RTMgMr4UNtfT5MNzi5XoTtwxmibC0njbxWck3pjePk1HgrZrMLKEatY/srHVQUfr9xd5XmFszA8ytmds5Ri7fP74ic2vmpTHjgNfF3Np8cuH8pBn/7/c/ZY9d0v9B8sgjjzzyyCOPvNnxDcO+0kiDBsZCAAAAAElFTkSuQmCC"
+  ]
+ },
+ {
+  "id": "0717",
+  "date": "SAT 17 JUL",
+  "tag": "Arcane",
+  "headline": "\"Dirt cheap\"",
+  "body": "Arcane reportedly cost $250 million. Its showrunner says that's a bargain next to animated films.",
+  "pet": {
+   "move": "hop",
+   "trick": "sneeze",
+   "say": "Clink clink",
+   "cut": [
+    13,
+    3,
+    2,
+    14
+   ],
+   "dup": [
+    13,
+    3
+   ],
+   "cols": [
+    1,
+    14
+   ],
+   "mouth": 56,
+   "mx": -8,
+   "tall": 17,
+   "sea": 0,
+   "shade": 0
+  },
+  "mid": [
+   18.5,
+   32.5
+  ],
+  "art": [
+   "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAgCAIAAADbtmxLAAAAuUlEQVR42mP8f+QRw/sfDBAgyDHgbCaGQQZGHTTqoFEHjTpooAELAwMDg48qdskttwfIQQwM/lOeMzAwbMyRhDAg7MESZRuDeQdXGvJf+5kOFis8OsbAwPBwzWkGBoYJSv+wOIj+AeP/gIeBgeEUsyr2EKJPwAy9bM/4/8gjBmtZAtme2g2x6jnf8GZ7XBYPWMFId9CawjXahB110Mgph05u+z+4HBRlv240yvAWjA/enhkNoVEHUQIAM/JUYkwP6q8AAAAASUVORK5CYII=",
+   "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEQAAAARCAYAAABkUAr2AAAB90lEQVR42t2XMWvCQBiG30jGLA6luIk3dIgIQn+A/QMacdN/0KH4AwrdO4UK4tRF6lYwW7dWOwkFQXQUnCwu2sH9OqQJMfnOmNxBaW/LXe7heb+74xIgppnM4nzS53zS5yazOH6pqfA4hZGhJnkvm8zi80EDuDgDAMwHDaSRSRNGhYc0w2QWr3bWvNpZH4Bkw/BJn/Ovl5M5KjzSMvRwh5Pfo7YywNpdwAYHgGLzOdFuYO2u+2CDL5ZDrdiEuzo/rMVyqMVxZD3SMjQqEAB4oZb2NTlRFMpkFp/b96itDOH8Uwoi65GWoYlWt1XJAQCe3j5JiAenhFQUVdYjLUOjArQqOeFkChaUkQmjwkOWoR2c+YQtWAxZkeDctB4qsmQAYDedwcnv/YHwFqf6vADejcLa3YNAaXZY0CNJ8zwoBuV9LIsOAON6QfrDaTedYVwvoLYyyBUX7YLgDRD0SMIItjCDtbuRAnh9FEcH4N8IjrEBbu9Q259HAI6xAbDxx3bTGbajnr9VVRRVhUeU4c57+HjFzeVVZCzMIM//KbshWy6RZ9cVRiQMNRYUUeGhgiG8qpJIqAqjwkOWoR97Odyy5ZJQwn+24YuIGACwHfXw/hj/gZbUQ5YhLMh21CMgya60v8jQj1UzfCSoSsetyF9nHPypJhn7L4xvUXGFZ4ta18wAAAAASUVORK5CYII=",
+   "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACUAAABACAIAAAASxSm9AAACA0lEQVR42u2XMWvbQBTH/25D6KAODpRSqMHElCyHQ+jYofkABWG8qVBDR9OGW+IlgU5ZNAnXCA+hkEIyVQmCfIDYeEpLTY2WUgxOCBgTYoNtSjZnOEd27ZMsJ07J8N709HR3v/vfe3fShXqlU7QuISz86K79B/i/RjziEY94xCMe8YhHvPvFmwOANy/kLw//eHVjPOPsJQEwbjmGPrU+NVdXc3XXEf44g/HMALb0BICzlxTBm6+nnXwshcW4GeMmS605hs40C7/PATDtRvqGTbU60qZ2tAsgxs2+Ss1imuU1brTzE8DJt+8AjJfzEp5UlmuOoTOeqRppgZSu8+i8awqA43ZkrF6uZdkfFJ8CEZi3q88A7MIcbZBKi2kFqE9fE3N3YbtHdWkz0YDxtD8y1Cud4lXEaz+4soJY1ejDNrb/+upz99nIvQ0A0CpXiolFtaaMJG88lzFuTtQ3eT2LicVpD5Gt9QWv++ZknigzW2lg85PafTqsxlYaQEMEW+VKs5C/bb04hs54GoAqy6KLb5Ur4ZV4szCL89oxdGcnK7IlNQFzi+W2+2F89OHH8Eq8D9vJDvI0Q16zkP+XZ07Vfe64HcHD66c2PP0hZV8+Hwjn/ceEGww4Tkh7vR9war/OvgJYfv5uYtDvfAnOm833vXbxg/6XiEc84hGPeMQjHvHuD+8K5wLfiWemUjgAAAAASUVORK5CYII="
+  ]
+ },
+ {
+  "id": "0718",
+  "date": "SUN 18 JUL",
+  "tag": "Hamilton",
+  "headline": "6.3 words per second",
+  "body": "That's Hamilton's Guns and Ships. At normal musical speed, the show would take 4 to 6 hours.",
+  "pet": {
+   "move": "hop",
+   "trick": "spin",
+   "say": "Faster faster!",
+   "cut": [
+    14,
+    2,
+    1,
+    13
+   ],
+   "dup": [
+    14,
+    2
+   ],
+   "cols": [
+    3,
+    13
+   ],
+   "mouth": 64,
+   "mx": 0,
+   "tall": 17,
+   "sea": 0,
+   "shade": 1
+  },
+  "mid": [
+   18.5,
+   32.5
+  ],
+  "art": [
+   "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAgCAIAAADbtmxLAAABaUlEQVR42mPUVg64MqGLgYFBp6DMWDXCcJ4FAwPDHNsCBgYGuDgDA0PK4Qk0Eo+feu7s7RVwcSaGgQZnb69A5jJqKwcg841VI9BU0BRgWjeQIYTV80yYAWisGjGArmTCdDWcpGnY4LKCCVcSG6hwYhqQpIM1f0EACz+nFprQnSeXVGT0IDrvPLlEO5dhWj0AIQTxKsTb5ESZiowe3AgqugaNPTAhhOYC0kIITTUVA2mw5DIigwefgwYqkJiI9BPZbiI1WzBG2a+7+GQRmqi+TBwDAwML5y9MDX++s5HkIDyGYLWXBcLy12mAi2680kCt8CfoJUx78SVqrIGB1Y6hkcvIi3EWMqIJYhN+o3EFJAvnL2SNmPZCHbTVJhQu5H1kNS3CBmsIYdrLhMzHdAqeYKBWYkKzl4k+SYf4IoMFa+ihmUJkgiAPoNnLWOV/gWEwAWiUiU4XQBYdQC6jlU7VYAyhUQeNOohsAABovKhl8ZZFIQAAAABJRU5ErkJggg==",
+   "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEQAAAARCAYAAABkUAr2AAABtklEQVR42u2Xv0vDQBTHvylZ3FzcCloScGigU/8Kh6biVpDi1sF/QAezxMFJcHCTLnUqpPkTnDMJcRBif4Bbl2yOcahJr5cfl7tchYoPSsi9u28/7/XduyvwY03NjIqsqZkRfsFkcFTRUMmXa/M1c9LB437pYPzAyfUbehdvHxOFpVOVo4qGSg8ct+t49z43BJaDcOsgsjlENWos0eUghD1pcYPQyeANRgaHiEaqQsiMkr+6Hzgw9G6y98qUPg3i6uXhZXCIaKg8W8EPHHJLRHlA20iqCIeIhsoLE1vHsBKxsjAygpHBUaSR2UNc34LrW8wxSkwIpGNYkHGkF3FkcefFwmyqWQvLmIykkvPJJw+T66+SHq+LP/FYYVOdh1OM+g3Y5g16wxnm4RSt+nnyHPUbACL0hjPu5PBUkgyOTY3VutujL1zN9wAAthklPtIU8lL19OBwV8LF5fqy1dTMaA2MTOA83/PLqSKTQ1RDoW+avCJkI5MRjAyOKhpK1vW76Fhk+XddQ039F7m/w2LsAQBOqKOM5f8LGqlTZjH2cHjWzi0rln/XNWp5E1lfxLJd1fjvIZT/G+AQRNn7dY5CAAAAAElFTkSuQmCC",
+   "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACUAAABACAIAAAASxSm9AAAChElEQVR42mPUVg64MqGLgYFBp6DMWDXCcJ4FAwPDHNsCBgYGuDgDA0PK4QnkiRurRizMNoKLMzHQEhirRpy9vQJZhFFbOQC/Curax0RPz2Gx7+ztFcaqEbRzBBOmo+AkJT7DZQIW/yFbTHP/USXa0JxOwD6aepGJnp4jbB+emMdjGZ6wYaK6z8jxH5pqKkYkCz+nFjHq8CtTkdFD5t55cgmXepzheefJJTwmUj99YlqA1UoVGT2SnEKs/6jlS4rSJ1brsTqUKPto4UUmenqOTPvwpBGCvqdy+Ump/wjqH8j6gRjHsRBUcfb2iit31mOK66gEklGushCjqDrgIpqI6HQBMstrBWET/CouPrnGwMCgbipz8/QTuGWvMz9gqiRoFJnx9zrzQ+sGfTTBP9/ZqBaeDAwMcM/BQ/jKnfU6KoGkVpAsZKdGiJWQqN14pYGBgUFfJo4o+y4+WYQmSoxO5HTkr9MAsRVZI1ZjWZA1QADEsVDncP5CE4erRONC2A8+3EO2ANNYctILsoPQgwvJfSTHH1zzgw/3liYotgbURy+4/+DDPX2ZOAi5NEGRgeF/9IL7SFoIuJUxyn4drviD2Hf29op5k9cT4++kXGiJA8kb+OJvq00oXNT7yGrkYDFWjUjKDSSpCcrC+QtiJZqxKOEJ4SOrwNpzxNWuRROHuxjNWKLy39nbK65M6Hq45jQDA4P3kRXInQSs4kSlF6w+g4OHa07Lh5hCjCZGHJexLAoCSgoCDbM+IGcabXT/wYyGcGXYNfCLQ7k6WIxlrPK/gFnkY3IhIyyQLIwsC8+L8KyN3yhGK50qBjoCJgb6glH7Ru0btW/UvlH7Ru0btW/UvlH78AMAGGIoTsftyCcAAAAASUVORK5CYII="
+  ]
+ },
+ {
+  "id": "0719",
+  "date": "MON 19 JUL",
+  "tag": "Wildlife",
+  "headline": "11 days, zero stops",
+  "body": "A godwit only a few months old flew 13,560 km from Alaska to Tasmania in one go. No snacks.",
+  "pet": {
+   "move": "hop",
+   "trick": "clone",
+   "say": "Are we there yet?",
+   "cut": [
+    13,
+    14,
+    12,
+    8
+   ],
+   "dup": [
+    13,
+    14
+   ],
+   "cols": [
+    2,
+    11
+   ],
+   "mouth": 96,
+   "mx": -16,
+   "tall": 17,
+   "sea": 0,
+   "shade": 0
+  },
+  "mid": [
+   18.5,
+   32.5
+  ],
+  "art": [
+   "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAgCAIAAADbtmxLAAABFklEQVR42mP0m/yMYUDBxhxJ/ynP4VwmUjVT3UH+U54jG8s44CGEBpgGlWs25kgy0S1qiIw+JvzxSn+XMeFxLJykZxAykR22VEw3yFzG2m2fkPlNnrx12z+Taih5urACdAcNumzf5MlLTHjQzkGDO4TweJ2moYJsBYqD8CRMaqVZSrM9HQIGzc9MxCiiJ2DRkaUoDMJ0GFZdGUy1PXVdQ4/mR5jO4HAQ3B3wIMTqsjAdKEIUjCsv/8dlBJ0DD2IvE6YcqYFMHlB4jF2ECY8cPV0DF2fCI0dn10DLISxiz7+YGTAwMDCYIUfwWx5yUonwFyyiwgynLuA0jfH/M3qXxUOpGzQYHcSCJzoHBDBa6VSNRtmQchAAs5Ra3oMpeqoAAAAASUVORK5CYII=",
+   "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEQAAAARCAYAAABkUAr2AAAB3ElEQVR42u2Yv0vDQBTHv1ci/hXSQscKWWo7pHMXlw516lBKZ1FocRDEwU0sKM5ydigOFuzi4tygCV0EOwYq/gHO4nAOcvF6vfwOSMQ33SUvH77v3cvLIwQKKxUbTNzPnQnBL1gaOqIyNBWgU63AMMowzRkAgAIsqpikwaShIw6DqAAqo5YdOiilkBjPJ9ERl5GTT5RaNqhlQ15zH/nkVXsuhCcDADrVyopvmMry8vHTIa5F/WFi0fji5fwUALC5f6AUIWabAky83ncmK0nl98S16COeUKnYYHNnQlQ6ZEaQDhVD1uPH0ESAHLiq5Ayj7HlqSZJKgcQ6vGJpruUx/nxdYakYZNEesXxza+lEAKC3t+E6DS7elvoBh4n9QRQyuBn7lrzM4qKT6kiDQRbtEdue3rolLL5XXk1JblD3tZ1UgklDR1KGVhi2iOrz6NXceBBiMIVhi2D448N7CrWWOz33lxNDLRt95zAdHQkZWlDWeme7AICnu0eY5sx9UC75v8IgYb7lHOSWf/8y9EyQNUaoAWd6pOPqYd291q1/oHbyHGnQygoj8JX5dtSZONR063qkUTxLDC0ajJvOEMOywMjh3xApIe/Xx8xvH8ayxAjszGKZyfuovwGywPgCLyY03X9urFMAAAAASUVORK5CYII=",
+   "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACUAAABACAIAAAASxSm9AAACQ0lEQVR42u2WQUtCQRDHx0XoUtC1g9Cho1CHUMi6ChJUBnUIEqJrUqB0CJKwWxgEdg2hQ1BB2qGCzkr5KCjyAwSBnoKoLp3sMLFt+97bt2/dJx3eIDLPcee389/Z0cBUsQkmO18ZmN5vUR8A6GOHFrDkcUiNRuwCkjCsXgNP0rhtOeKJXrkcVSFuBZGU1y6tbb94ZET55DvlyXd/JzsjXjRF9/rTsXr9PHH1RPsJOczPzct3t2vyib7c1Ye355dP9FFfGebMo5hOGC54ujCe9CeruQuezDJlMUgXNPT2vmvgKSusyNOosFd62kkSZEeU46A6S6eoP1s8VJDExfw8S6eWopFYbLRWuwOAUt0QI615x09tKX1mkkvRCPdhqW7kKmUP+nMmidlLdYN1MIRR9psCC4rD82EIDyUbezsAEF5b56K0Yooxa+COR2FsLi5pLDaqTc+L8TmsjBaXWQ3hi5KwfSSpDv0SLRxNVk+xKWREc+wgIjg5AKhnF+j6XKVsmQsrk6zP9vxOGqJlmUIaAG7LN7XaHeqJ75abZrP96mmOie8iItF2s0WzmDQhm/aHZxkTI6ubwwfXPfi4HP8a335kYYMvEEn8WWJcwXMICMY4M3/Cj8dKmV58vPsczNIGXyAoiD2HpKgAAPdbknu16pfWZ2QEAIDt+pPXXpn242GtT+pizkC7qfJb+nZdAID+eJbz1e+DaMhNLKLTiP/xpeaLWn3KFjQeervJC4yFN/7d/0Gf5/N8ns/zeT7P5/m8f8T7Btl/8gRkMd7fAAAAAElFTkSuQmCC"
+  ]
+ },
+ {
+  "id": "0720",
+  "date": "TUE 20 JUL",
+  "tag": "Sci-fi",
+  "headline": "Frankenstein began at 18",
+  "body": "Mary Shelley's age, that is. Stuck indoors in \"a wet, ungenial summer\", she made up a monster.",
+  "pet": {
+   "move": "float",
+   "trick": "zap",
+   "say": "Mwahaha!",
+   "cut": [
+    12,
+    14,
+    2,
+    3
+   ],
+   "dup": [
+    12,
+    14
+   ],
+   "cols": [
+    2,
+    13
+   ],
+   "mouth": 72,
+   "mx": 0,
+   "tall": 17,
+   "sea": 0,
+   "shade": 0
+  },
+  "mid": [
+   18.5,
+   32.5
+  ],
+  "art": [
+   "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAgCAIAAADbtmxLAAAA/0lEQVR42mOMsl/HMJgAE8MgA6MOGnUQpYBFQUCJSKWtG/SrAy4OohAi1TWtG/TJcBBjlf+FQZ2GyPMWDR1Eh1SCP3IJRFmawFUGBoZZH7Tp5jjGk9v+45ITX7kMzn4ZHkXXKBNfuQzZejTXYHJpG0K4QqKwrBrO7u9qpVMIDVRI4CypX4ZHDUhIkFlSH21PONqeQNcQMvt7G2IxAwODdeUCCBcT4BInFUT3XFlaooNHhAW/fuvKBXSOMsb/m28RYytVIi665wqEAQ8STJER3ECDBwacjSkyGEOIUX7ZCjQh6bZLNEpDcKDw+RwJDhpt5KMWjFgjaDSERh00hB0EAFYgXQcCuuArAAAAAElFTkSuQmCC",
+   "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEQAAAARCAYAAABkUAr2AAABwElEQVR42t2WPU7DQBCFn5EPwAFSIFJQxFIiITruYDe0keg4AQ2R4iY5AwWVO7q4QModEIWFU1DEcuED+AZLAWMNzu7G610hxVPuzH775tn740ERk3EkZOO7/cbDP4YLHSYMXwUIgxhXNyMAwNd7xdOiqxjbZlzoMGX4hoA/jeoE2TbjQkcfhq8SJJsMAI/3LzwvbcyVqbY6+jD8Y7+3Dh4GsVZMn2Zc6LBhNAAuMs1jXgQA0jGKdTo7ECKrU0Wax9jtN15bh2ms05k1w6ffWzY5zWOEQdyYcWzP9zWVvo5Kh8ltImNQH8fGtGcIF64zpawLuDJVNrerqWVdKBmy9WmMc8q6wFkbsIoE8sWyKeQC8sUSK7Y9y7rAxfklupqqClkzLnQQg+a93d4hDH5M4DnO8CbjSExH8ybBwWkeYzqaI6uSAycpsio5aJjEPv2elfxLtHMkhNay1aFi8FrVeFYlaA5DDuoaWZU0h6FtMzKOqQ4XvXS67vKPBwBAcP2sfXEOiQEAeP0Uog0W9VaIeism40jQQu26ITHOdFcYucmd1S06WAYl266a7MmTZ8gcIogMIKsfEgMmAJOX46kxvgGzZqNr+90npQAAAABJRU5ErkJggg==",
+   "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACUAAABACAIAAAASxSm9AAACHUlEQVR42u2WzysEYRjHn5ELKW4OtnbaktKLg9aBg7PTUkKUXznsgVCaYsmUxtbmoDg4SFLr1wGT4i9wQKvwtoXSHtbBzUbtcRyeer3e2WZm/diU9zk988zb+3m+3/edeV+lt/UAChhFUNiQPMmTvI8oVisC0k/JkzzJ+41Qzk+sv6Wvqa2wvItTTxN5bOvH1s9jW0W/6l6O8yjfNofHOoTKxsqhq9VsWpf9Wbm3DQDP3b0MFiJ6TdAHAHeXaSyaVHdFelo/hLEkJ4z1Ydft5Kegg4cJjwIJALShdawPj3W4ClXOTyx+ah45qUUwyWSTmISI7jydq7dKaiAulPydQUxapjcRxhSYVOepwiOGMVLq5Ke/M4jzYpxFB/nXmWwyRHTBQ5PqIaIjrBD/axSU09vUy6Mn3ll0UFBmD6PdorPziGFO0tl5o91iMPvtsm+JOn3vDi1HjgLMzwZfP7oaOVL4MSbVDYg57Rfr+J5fP3tksskGX78Xn6/TWzgyPkUEcazirq+8pPY6vWWv00QYAEjjGqt4actdH8b4jtGVesCcTGg8jC7H9tVqc/TTZxefIsLKocS89yeDMYkf+3bV/Zem+Ld3hVLV4o19HO7efbW6K/XA66PLsW+dRwDwNFMvVGJ13ertHgDA7ZUGUIZCG9feFnrU1ys2RsMx+epzjrK5XZoII+wr97NmMiPvu5IneZIneZIneZInef+X9w5VPeKjcNK8UQAAAABJRU5ErkJggg=="
+  ]
+ },
+ {
+  "id": "0721",
+  "date": "WED 21 JUL",
+  "tag": "Harry Potter",
+  "headline": "Deathly Hallows is 20 today",
+  "body": "It sold 8.3 million copies in the US in 24 hours. Guinness calls it the fastest-selling book.",
+  "pet": {
+   "move": "hop",
+   "trick": "poof",
+   "say": "Sold out!",
+   "cut": [
+    15,
+    14,
+    2,
+    1
+   ],
+   "dup": [
+    15,
+    14
+   ],
+   "cols": [
+    1,
+    9
+   ],
+   "mouth": 64,
+   "mx": 8,
+   "tall": 17,
+   "sea": 0,
+   "shade": 0
+  },
+  "mid": [
+   18.5,
+   32.5
+  ],
+  "art": [
+   "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAgCAIAAADbtmxLAAAAuUlEQVR42mP8f+QRw/sfDBAgyDHgbCaGQQZGHTTqoFEHjTpooAELAwMDg48qdskttwfIQQwM/lOeMzAwbMyRhDAg7MESZRuDeQdXGvJf+5kOFis8OsbAwPBwzWkGBoYJSv+wOIj+AeP/gIeBgeEUsyr2EKJPwAy9bM/4/8gjBmtZAtme2g2x6jnf8GZ7XBYPWMFId9CawjXahB110Mgph05u+z+4HBRlv240yvAWjA/enhkNoVEHUQIAM/JUYkwP6q8AAAAASUVORK5CYII=",
+   "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEQAAAARCAYAAABkUAr2AAAB7klEQVR42t2XP0vDQBjGn5RsXRwc2ilCwaUBwZJN/QCKmKEuIjgo4uCQqUsFu7h0yiDiF5AidmgHB8FNFylSKim4tKSTUCp26RyHNuklvSTt5Tq0L4Q079398rx/cmkEeCydUi3794FccPxVo4BmqyKQc+zreRgPHSwM0QtIaXdjx2sXN5UN5NWG6wbG5wUAQM7AoomJGgwPHawMkZbZ6mUSO6cvABLIqw2Y/TbO3nRixndgZXkkNaoOVoZIVtOp6u0PFa4lJayVHqHtrnAXwkMHD4ZgnjxYACBlFchajsvzb3fIX/0L278JAIDZb0MpbTpCzJEQOXOPZqvCRcfz1iGiMgQyqzZwFpOyCjrlGngmlVUHeW9WhkhuclJWmRniSsD7E7MQYX89sg4esYhhgRp6MdBHvim4JHVOJmu5Cd00X4wMyk8Yq2BZy02spfm8ySXHyfnkeVaGoReddfZh+1xvGSqxN4BxdQ2sxl0dYehFoDcYHqtxV5uOhcDyZt2vGqHGqIPKGK3rlGtwupgYsxkTCbE3yMgWMRgeOvwYQWzR22p7GFZ4msfErypRg+Ghg5Xhu6lOCwoSMs3+E/Y9xKqDlSGGgYI3Tf+/3YvKCP1KZK3uMjGQTqlW/aNr0WBBY8vAiPmBjo/OwTK26Ix/A0TxV58W+usAAAAASUVORK5CYII=",
+   "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACUAAABACAIAAAASxSm9AAAB/0lEQVR42mP8f+QRw/sfDBAgyEFrNhMDfcGofaP2jdo3at+ofaP2jdo3at+ofYPLPhYGBgYGH1XskltuI/N0CsogDH+dBghj45WyKxO64FIQNhH2MTD4T3nOwMCwMUcSwoCw0SxTLpgG5ex51bpBvzrgIsKmsxkMDAw6xmUErWTBFNoYzOu/9jNW1RtzJO2SdzIwSFQHXHzw4V7K4QkwmRvkxx+yZToFZToFZTrxecjBgAwKJOUnHDiBaYjC53MMDAwP15xmYGCYYMyGxX8bg3kxtW21CWVgYJAPMdUpKLs7IQuqEiZ70XbRHAYGHgYGnVqE++BB6v+AZxIDw6lPsgwMD7HY57/288YcHjT7vI+sZmBgYDiyGmIxQSAfYkpy/CEDePIjaBCm//DZB0+NaMkSq4nISR9rTqjufhfNoMHA8GoWgzbDzIsMDAzVUJlvLCj5DK3fBvflwkk68XlohhL0ClbASGR/E2rfm68MDAwMItwoZsAEES7AbQ4L8U6DJG5qlGdEgCsTuiDOh5dquBIXlctrMuKMHP8RYyUxKYiFJGvwBCax9cOpT7IMzDDeJwaC7CXLZsVEpc2bvB5uRFJuIETwFLMqQXMYo+zXEe/Fi08WQRj6MnH4BXHmP5Lso0J+ePD2zGh7adS+UftG7Ru1b9S+UftG7Ru1b/DYBwAAPNJscqcBUAAAAABJRU5ErkJggg=="
+  ]
+ },
+ {
+  "id": "0722",
+  "date": "THU 22 JUL",
+  "tag": "Steven Universe",
+  "headline": "Steven Universe was a first",
+  "body": "Cartoon Network was 20 years old before it picked up a show created by a woman on her own.",
+  "pet": {
+   "move": "hop",
+   "trick": "sing",
+   "say": "Plink plonk",
+   "cut": [
+    7,
+    3,
+    4,
+    2
+   ],
+   "dup": [
+    7,
+    3
+   ],
+   "cols": [
+    1,
+    15
+   ],
+   "mouth": 32,
+   "mx": 0,
+   "tall": 17,
+   "sea": 0,
+   "shade": 0
+  },
+  "mid": [
+   18.5,
+   32.5
+  ],
+  "art": [
+   "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAgCAIAAADbtmxLAAAA6UlEQVR42mNcefk/w2ACTAyDDIw6aNRBow6iNWCR4htkDkLm2MhBGUceDbSD4E5B5g6IswZfGhqQOMKTNljoHAAE08ZgjTK6AYJpg/H/s8+jJfWog6jjoIeVm1Bkzj6nna147GKawPB2AsPbh5Wb5Nv9HlZugnAZzj5nMJakkZtw2QXhMvY/ewBRF1h5dH27NVxbwdlfDMaStHDQBIa3mHZNMGZDjzITyVvI2kSPLp3A8JYWrsFqF6JgnHDgBEL1gRMMDAwFDhbI+gsYhKnrGmS7MLmM8stWjGb7odUekm67NBpCow6iBAAAR65d8JojFl8AAAAASUVORK5CYII=",
+   "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEQAAAARCAYAAABkUAr2AAACM0lEQVR42tWXP2jbQBTGP4lAlywZO6VU3ZSxpIZU4KV06aAMgSKyFEyGTEfImJKh4MnUgtJOAm8hW7JkcKeACYlMIIszFBpwFgeyeMkaXgcjVTrpDunu4tIHxsez3o/v3Z9PZ4AL1/HpKr6nTtCm8+8/iYioE7SpE7TpKr4n1/EJcwgTOlQYtgx4dnb5z5oxoUOFscAnrm+Orc0ABACf3qym+V48RC8Y4vrm2KorpLH9rnYDJnSoMGwRCADW1l6X5qsJ2UIvHubyvXiIzWCrFkdHhwpDemRaX3+kjaissG4zJnTUZdgiDwCAaGd7BhuEufy8mjGhQ5vhOj4REXUnY+pOxrlxdzKubIiu45Pr+KmpJrV16nV1qDAsHpDMIABEHvu70lxetvVdx6fR7yOEd7cAAPZ8OR1XrdfVocqwn+L+0BqE6QREHsPKq/WCoHndZ+rGAm94kYd0ZrMzWXV1TYQJHaoMu2yry+Lhy0fp6s6E5HdD8ql75HR0qDLssnMfeSy3xZMmIo+BNRtSMbrN8P4jCpkOnsH3kuSEDNfxC+6b5LLf2eeWDw4LLp11df55Pieq19VRxsjWlTGzjIKpsv4Uo7198GevNQgx2tsH608Rnl6ANRtSM+VXo84K6+goYyR1J2830uOb/MYzLNFrShbh6QUWPx/mfCBbz/rT2XPvl0pFAsCLZ7/Amo2Cn+jq0GUIQY+7B7nCbx9epuMyEaaaMaFDh2GJrrqi11SV/yP/M+MPTuAXjMt5IQAAAAAASUVORK5CYII=",
+   "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACUAAABACAIAAAASxSm9AAACGklEQVR42u2WP0j7UBDHT1Gn8gMHhypUsGPdKlpoCuLi4lA3EX6I0EGcgrgEFAfBbPaB4FRwKC11KlQXcSnkV2jl56KZxCF1SAQRh2aVOFxM868a/7SI3BHCu3sv9+F7790jfcfXBvTQ+qG3RjziEY94v4U3MPqH6kk84hGvO/eL3eEi5uDfXZf1cZE2zOuirc0thu4fGoI4cHrORaAhiA1BDN0/rM0tdreetdr/z9eTG9QBADSfOW7Q4cpSfjL1FwBWZ6YxctS4OFq+kKU8gO5YGg6ZA03/kj5ZygNAMjnlijhIFszrfq6emf1DFNf1fsB65jbWASAjMSvSNk33eTr1w7sw+bbMtGYdIIFCX5Huqna2PkNtBYRhdgDIpXiw8TASENnr+yWoPpdEuwUX59DXFCqOmUvNu3m+KfTdJdepeStVVlWyqqKsFAy1pawU0DVObgy1Zb7VViyaNgwjqyqxaDoWTeMauzteLMWiaVzcKRW6pr6ymGwKlbKYRJfFh+BSg3jYKiPTmq4a2l1+NmGp9E3F4kPuek6Fb+wpRmoFBo+OpGdP8tYObqH1lrd2+LMnVq3zswkAwE+8qdr9x6p1y8ExfmlG4BGvzYzE2Pywd/PMYBVyKd73NLnP53ixFORchbZLmO55s2gFDxYmrFl9dylQPwTkYVJ7j9s3MiDsY7zv+Z8Y27ui/zPiEY94xCMe8YhHvJ/DewEe5xOlQYpG7AAAAABJRU5ErkJggg=="
+  ]
+ },
+ {
+  "id": "0723",
+  "date": "FRI 23 JUL",
+  "tag": "Mitski",
+  "headline": "Slow song, slow climb",
+  "body": "My Love Mine All Mine was Mitski's first hit on the main US chart. It took her seven albums.",
+  "pet": {
+   "move": "hop",
+   "trick": "rocket",
+   "say": "To number one!",
+   "cut": [
+    15,
+    5,
+    14,
+    3
+   ],
+   "dup": [
+    15,
+    5
+   ],
+   "cols": [
+    3,
+    15
+   ],
+   "mouth": 56,
+   "mx": 0,
+   "tall": 17,
+   "sea": 0,
+   "shade": 0
+  },
+  "mid": [
+   18.5,
+   32.5
+  ],
+  "art": [
+   "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAgCAIAAADbtmxLAAAApUlEQVR42mP0m/yMYTABJoZBBkYdNOogSgHjysv/R0NoEDsoTPjLIHIQxDVobhpIB616ywMn4YAFxck6MKVX6OomlFx2ctt/BgYGM08sqk9tH81l8CgbkMCARwuy7SwDEgxoKQTChThrsEYZnQGeFMJi9vf2aNUx6qDh1UD7/x+1gbYFNY37qGLRREs1GA4ajbJBX7nSrekzZHOZlU7VaAgNKQcBAB6bLe7RBxu1AAAAAElFTkSuQmCC",
+   "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEQAAAARCAYAAABkUAr2AAABsklEQVR42u2VsUvDQBTGv5T8Cy4uFVoQ7G3FzcG9Swu6+Bc41qWT4J7Fjh0Fx3bIUMGxQxcpbmlBSsEsLnZw6XwOyZ3X5lrvci9QwQchyePul+9793IHKME55+p7rdLk/OuZ1yrNtXzRQaGD1Eut0uQCwDmXIBV2//HOixbiosOZIZJysnq9PMpnU2N5hVDooPaSBaUQAdjsgiKLmkeHC6OkW1U1x+o94PgAePuUY1i1pf34zeGRBwDTReixek87htV7mC5Cb5cZVx0uDF8FRN0A8WCCxrgPYSgxBwmWYwA+XYSeToiuCNHrtZEZCh0uDN+k5Ww2QYqiuupwYWQKUr44RfRwlbwM5yTHaB4zFDryMLQdIto56gY/uXYnkyvSDNmCDOdg7U5Gty6X2VS1xUkLYRus2sLmPsHaHSueOl692zKibiDniUvkfu+Q5QrR7R3i0QzxYIKns0t5L5+fAMuVfXG2rMbOoNAhGOm8bfydBYlHMzTGff0Hxma/DIUZCh15GFtPGdMjtSgzFDryMLQFSQQHTsec9S9SqA5zhm+7kZoa/asMf19adV8YJfzHWnwDKDeSh58btqEAAAAASUVORK5CYII=",
+   "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACUAAABACAIAAAASxSm9AAABk0lEQVR42mP0m/yMgY6AiYG+YNS+UftG7UMAxpWX/4+G56h9o/aN2kcLwKLweDQ8h4x9ZgZf6GcfxDI0K4m1z8wTwU7KDTSz2pmUG4hfy6kLPHASUf+d3PYf09BT27EbAbHjytkMBn53ho87dYxnMDAwzJu8noGB4ZjBQ6sL8oTrW4h9yM5HOBBmK8SspNzAK2czENI3XzOoizIwMOgYz4BYSbX0AnH4vMnrIR5CBhDLsDoXe37HH4BoIYlszZWzGQw3X8OlML2INXYY/2++RdBROgVlVyZ0PVxz2vvIaojIlQldOgVlcDZE6sqELqgGH1Uspmy5TX5+gFtGcvlJvFL5ENMrC6LgLsUHcCsgzX86KoE6KoHIviTVo4M4PBnefL1SU//wwLWHa05vtQmFkPIOWgxvvtLEvocHrsHTJwIcYUAkSyr7D5b6KQlYFvS8gpa0ILIF2C1DF0E2Cqs5WPyHNavi9Q328MRhDunheWc9Wg4Z7f8NpP+sdKpG24Oj9o3aN2rfqH2j9o3aN2rfqH24AQCpGpKPc8cHkwAAAABJRU5ErkJggg=="
+  ]
+ },
+ {
+  "id": "0724",
+  "date": "SAT 24 JUL",
+  "tag": "Space",
+  "headline": "Anything to declare?",
+  "body": "On 24 July 1969, Apollo 11's crew got home. Their customs form listed moon rock and moon dust.",
+  "pet": {
+   "move": "hop",
+   "trick": "poof",
+   "say": "Stamp!",
+   "cut": [
+    3,
+    4,
+    6,
+    2
+   ],
+   "dup": [
+    3,
+    4
+   ],
+   "cols": [
+    2,
+    9
+   ],
+   "mouth": 48,
+   "mx": 8,
+   "tall": 17,
+   "sea": 0,
+   "shade": 1
+  },
+  "mid": [
+   19.0,
+   32.5
+  ],
+  "art": [
+   "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAgCAIAAADbtmxLAAABSElEQVR42mP8v/mWTkEZw6ABTAPomisTurA4iFJD76wnWy/WsGDUVg5gGEyAiRYBgDUuqOMgHZVACKNuw3riHUFJuhxqUUZ/wMLPqUVF4462J1hXLiCoLH9568TIauxRZqVTRakjLrda61bTJMqOXm4lPiTgbDJcg6wdi4Pg7oAbTdBlxMQLftfgchMTVi+iicDdl7+8lfJIgXgGl5eokIaGebbH4qDQXWkD6CDGKPt1yHzT5UYQxunIc7S2e2mJTnTPFQIOgriJDq4hIcoKzv6idcBgRgg+B0GC0X9KII0cBI8miGvQ3IQlyugJMJMHnbI9cngjszETKxVCyH9K4Mac9VTL9v8338LMewNZDlX5X8Cv4sGHe8QYpCCgRKSVaAaiaWShok1EAvwGsmB1ONUdgSeQcIYQrR1BZCCxEJlERpsfow7CBQAXG3OwtK18mwAAAABJRU5ErkJggg==",
+   "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEQAAAARCAYAAABkUAr2AAABkElEQVR42tWYP06EQBTGvx0xFm7hETah2BiMtjRGOhOrbUxovAMHcLMFF9g72Gxpa6ex8QBaUGwyrbGlIcRgBRlZBubNPDQ7CSHMn9987+MxQ2YCAIG/qD5vLwAAx+enSKIQALB+foOuTJcbfGwfJ2AsHDpcGV5Xh/Zg6ZeYbQ+b5yQKsU6BYImqBo1hqo0OV4boe2Py5mQHoE7y/vqAwF9UOiGqGOmXv9qTKESextrxXDqoDNEHQPbl/Bm4BsOhg8LQZwiTGc4cBh0UhjAKTEn3duqPHgyHDgJDa0g7xaVfdqb+2MFw6KAwBAVENYPLVFcdFIZHBdkIUTPClueqw5Qh+v4RpsvNYJ2pkPr6r9Klu6tO2MJMx7maqvZX71RGnsbNuPqq6wY/GVnMgfsVZkcZACBP4+YuizlQoGmjiiItxAw6GgYy5GmMl6dvXF0f7LT1GtI3iakRHMFw6Gj3q83QMTyTbdJmceIIhkMHleGNuapzlL/aXYy23S5nVfjZ5d3gEcC+MTxbZ03PQ/aN8QNA2lecZiT9rQAAAABJRU5ErkJggg==",
+   "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACUAAABACAIAAAASxSm9AAACJklEQVR42mP8v/mWTkEZA70AE6mW1W1YT6odV+4gtDBqKwdQ3RN1G9Y3BQRi9x9pLp3QRYwyXJYRtg/NAszARw4rYgBNwhNfemGgLxgW9uFJVkzEZx3iAZ48TcA+HZVAknIC1cIT2clwT+P3PVYnEs4PVyZ0UbGAZfz//7+1bjWtk+XR9gTrygUMDAyMVjpVo/lv1D462nf0civN7TvangBnk5SdmMhzKSQzURqexLg0f3krSRagqWfC6i08Hp0YSVphhKaecPny8fu1l6H6DAwM3HqaBQ4WDAwMEw6cwFTGU7uCn1MLrfSiNL1MOHACbtkD5d9w8QIHiy/NER+/X4MnJeQEheK/KPt1+O24+GQR3H9Qm7wEGG6+VrjLiqbygYO3jm2svkzc0hKd6J4raLJLDwRGO6wnOT9ALMOvBtMyBgaGaIf1ZOU/QpaRnN9NlxsR5VFY/CFHJMn2QSzDYyVytD1Q/v1A+TdmRJJg3+nIc3CSGCtJsgx7eOK3DG4NBOFXhhlOJKcXntoVPLUrcHEJRg359REua/BHDQtpme+nOkNNvQL7TQYGhi/NERDywU91hp8MEEGCUYPFf0tLdHBGG/tNTHOxCuICLESWDpjZDleKJWCfgoASofKTNKPxG8hCRkpB8yLcBTq2sf46DcSG54MP94h0I1Yv8tSugFuGxyjGKv8L9GwPsiC7ZbS9O2rfqH2j9o3aN2rfqH2j9o3aN+D2AQB15cxnogYU+gAAAABJRU5ErkJggg=="
+  ]
+ },
+ {
+  "id": "0725",
+  "date": "SUN 25 JUL",
+  "tag": "Alien Stage",
+  "headline": "In Alien Stage, humans are pets",
+  "body": "The aliens own them and make them sing to survive. Each video averages over 9 million views.",
+  "pet": {
+   "move": "hop",
+   "trick": "sing",
+   "say": "Sing or else",
+   "cut": [
+    3,
+    9,
+    4,
+    5
+   ],
+   "dup": [
+    3,
+    9
+   ],
+   "cols": [
+    1,
+    8
+   ],
+   "mouth": 24,
+   "mx": 0,
+   "tall": 17,
+   "sea": 0,
+   "shade": 1
+  },
+  "mid": [
+   18.5,
+   32.5
+  ],
+  "art": [
+   "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAgCAIAAADbtmxLAAABSElEQVR42mP8v/mWTkEZw6ABTAPomisTurA4iFJD76wnWy/WsGDUVg5gGEyAiRYBgDUuqOMgHZVACKNuw3riHUFJuhxqUUZ/wMLPqUVF4462J1hXLiCoLH9568TIauxRZqVTRakjLrda61bTJMqOXm4lPiTgbDJcg6wdi4Pg7oAbTdBlxMQLftfgchMTVi+iicDdl7+8lfJIgXgGl5eokIaGebbH4qDQXWkD6CDGKPt1yHzT5UYQxunIc7S2e2mJTnTPFQIOgriJDq4hIcoKzv6idcBgRgg+B0GC0X9KII0cBI8miGvQ3IQlyugJMJMHnbI9cngjszETKxVCyH9K4Mac9VTL9v8338LMewNZDlX5X8Cv4sGHe8QYpCCgRKSVaAaiaWShok1EAvwGsmB1ONUdgSeQcIYQrR1BZCCxEJlERpsfow7CBQAXG3OwtK18mwAAAABJRU5ErkJggg==",
+   "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEQAAAARCAYAAABkUAr2AAACDUlEQVR42t2WvU7DMBSFj1EfgIW5Q4sQ1BIDYssbhKEoZIkYOnXgGUCoohMTE6o6MVRe2gqWvEG3TpVcUKUyZO7CExAGmshu/kzsIoSnRPE9/c691+4lEFaj1gyjZ99y0f9oxN/au3PYk2H8Pn9/IdjSMsFRVqMiCvCHewBAMJqmgvqWGz/bQJgGo2vGBIeOBhEFgtFUAs5akZg9GUqm0kA2EyKurHgdDl0N0qg1wyyDeS29GaMLYoIjr1iqGhUAqF6cZraW6pn3LTdOhgqIDYS+5cK3XNhAaILDhMb3HXK2D4ymEpx4zsV7QaxC9ckD6kOYMmOCQ1dDatVEFYXWL9rDl88IWiwRpwJC6+dKv6GyR1eDiC1fffIkUwPWjzdfem3JRNBiqee/LIioU5bDhBeSd0EBwID1cem1lf5hdM2Y4NDVIGkzBGcOcLAHLFaJalJvnDtD6JoxwaGjkRxocgREIdMg2+Aoo7GzjdG7CIQzB391pSaEnvTiKoqZpN4YH2/L36PLqawyx2KV8BL5SdOoFOlRb1yqovSkl+iGCGxyc6ymsd7PmRNzlNEQ48QuTUtUMiGvFPyaAkdcMsSZA7zS9agz+1lyyiTVBEekAQ7OHASPO6hefUrfaLcjhZDMyyijRa27We5o3qg1Q359+/2yNrMJCQC02ynW0eAoq0GKhKLg3cN67q3+XzS+APFsdkPAAFLpAAAAAElFTkSuQmCC",
+   "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACUAAABACAIAAAASxSm9AAACeklEQVR42u2WMWhTQRjHvxdcnMzSLRDRiNieBCpZbED3CG1oM/RVQqeuOhTBVkpRQiE4xK0EhxCaZEhiKpLdIZkC4qPPiFLEQjaXuOj4HL5yeb13uXdnXiLIfWS4XC73+77/fd93ZzjvvpLHT2BWFlKF7R23VBn26egvxsL1lcCD2DtuPV9J8+NT87SQl1k2DubPYwBe8d1aydhU9BTlC8zW/gueIK1C8qUjb4Ka9uGRWFqpEgLT0+0yDVocPddF/3qwC/kAG6zhOM7S7d1pp2X3YHPpaQkAjLtkR9ef5s2Q1z3JTZ3XPdikY6VyCv2dp1hMk+op4+mjWk4JwKwPccMSBPpqXa0ZMeul+kv3JEcvinYyUxwu4Hgr/CnVqeP4yuV5b/fi9E8Z3s/ffWz2Z40eALh5dE2qU0ckTSUu0jDvvRHDrEHZLuTPGj0aitfayQwi45EsAFS2ycZLm1lTeZ/euN/y4VmDMrPXJMuk6i+6lgiwv1zyTiVqi731D6PvD25Ao9dOZlKdMp2LR7LWoMzoGS2ZEKv73LeMnonaIg4QSYVyGz1I7k9qeiKGxhePZHH3aMmkOx5Vi/ihYPzVFyaVn0w64MxRtfjQ3OImp+hoJHmIBAC7ugo35+DLjwtPN7OJSnhhbs2U7wcu7HyeZ8zRzOK+ZWB8XmWbjH313jlE9aiSxGwOP59OdN96WxEH7KL6enmh3q+Gr4lXfB9+Ox/1if2MwLxNz8yurkKfgAMA1u7rX75bAYCxs/xRUoq39j6TGqhk8oW1TPZl3/OUN4oDYJynFImk8K0YMZtemGArhfiC6dduX/R7V/M0T/M0T/M0T/M075/z/gAIbBUR/6uciwAAAABJRU5ErkJggg=="
+  ]
+ },
+ {
+  "id": "0726",
+  "date": "MON 26 JUL",
+  "tag": "The Hunger Games",
+  "headline": "Katniss got girls into archery",
+  "body": "In a US survey, 7 in 10 girls who took up archery said she or Merida from Brave influenced them.",
+  "pet": {
+   "move": "hop",
+   "trick": "zap",
+   "say": "Bullseye!",
+   "cut": [
+    15,
+    4,
+    13,
+    3
+   ],
+   "dup": [
+    15,
+    4
+   ],
+   "cols": [
+    2,
+    8
+   ],
+   "mouth": 64,
+   "mx": 0,
+   "tall": 17,
+   "sea": 0,
+   "shade": 0
+  },
+  "mid": [
+   18.5,
+   32.5
+  ],
+  "art": [
+   "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAgCAIAAADbtmxLAAAA6UlEQVR42mNcefk/w2ACTAyDDIw6aNRBow6iNWCR4htkDkLm2MhBGUceDbSD4E5B5g6IswZfGhqQOMKTNljoHAAE08ZgjTK6AYJpg/H/s8+jJfWog6jjoIeVm1Bkzj6nna147GKawPB2AsPbh5Wb5Nv9HlZugnAZzj5nMJakkZtw2QXhMvY/ewBRF1h5dH27NVxbwdlfDMaStHDQBIa3mHZNMGZDjzITyVvI2kSPLp3A8JYWrsFqF6JgnHDgBEL1gRMMDAwFDhbI+gsYhKnrGmS7MLmM8stWjGb7odUekm67NBpCow6iBAAAR65d8JojFl8AAAAASUVORK5CYII=",
+   "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEQAAAARCAYAAABkUAr2AAACCElEQVR42u2WsU7CUBSG/xIewMQowQUTmKCbjSwOkLjXDj6Ai2EgEFdDgq8gIZG4OPgAtYObCawaSByuTDgwEUxIHNhxgFvbekpp79UE4kmaktN7Pv5z2t7+CojIpU9m/DcbmFAzhn3t7f1BAYBL/XW2c7MFALjY21fwCyFDR1gGCWAD01ekmjGgq1cIGoZoMzJ0RGGQIvTmyB/y9AGLXdlN+Q1DpBkZOqIyFD9Ao9v+Abj9zIEd78IqJ6FmDFKMaDMydIgwlFUBPCpaEQBIMaLNyNAhyoh5FzkBqett+6Cuh70rAHC+9QYA0JsjsIHp2mtk6BBlxCmQs8ibG1YnoYXw4LWNbtu+O8tCVEcURox8xw9aUA9agbkgIV4xVO4vgtLt10t8FRjrlSKLcNby3OPRaWgG1xGF4ayzrcAil/Y8qT8GkipkwQp1wBi7GmK9EmAm5oum4YcTdqgydNgMjMF6JQyrk+8n1EyA1erQp0teGauchD5NYNjpk38w7PShTxOwyslgIbW6u4nFmdXqSBWyS+tl6KAYrv3MhxHnzlHNGLaZqmhF4N69OVa0IqC5zRXlI6xyEnpzXpsytslmKlqRbEaGDlGG4rXaHEQZK94Et+GUIVp3hm1mzvKHAIC75xcE2W7nWqch2gRG3G+h8KduTRmKd6JeK32WP/TN8xoA2BRGDP/hii9LXFQF9BU55wAAAABJRU5ErkJggg==",
+   "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACUAAABACAIAAAASxSm9AAACGUlEQVR42u2WP0gbURzHvxHpJEUQG66F3pLJvu1CFWwglc4et7lkEKRkCDZrkFJB0NG0CA1dOkiLnZ7J0qVoIAq2NEPbV4dyQ6+DoYWA4E066PDOu5eLSZPYiJTfG47fv/t98nv3fr+XyLtvp7jCNYCrXcQjHvGI97/wBm/fpP0kHvGI15/5oioP7nrCzq8+83ySqjZT01OWFITNWcyTC1scwPv5L6MvhwHET/RO62u/0lOWsLmv+jKLWSZb7AQGIHJ6cNQJjCVSwubmWu0C14c/RbEoKuuBSRvyhJrbS30q7MXnbdX16vCeeHRLbHIWs0RlPSCpYIU6cBkYgMfD3wGYazVhc5ZIdXc+2y8fpj8fkYLzpC7t8/GHrTawd55KUlVJ7Uu/M6PAjEIrtY/zpVtML/upJ8dE8hms3wBENe09eRQA3O7rc3KlBk+1odWKGc10o055P/S+U9433WgxozUYW6eKrB78BGDldvWVaSdX4iuTALLVYxgaqjUYWnOz+wfVP5bFjOb1H+DkShemyhs3Ap5Eygi5vLjzFvQHWGjEyMrkLJW8POrNqSSs4fvFtR8LCIJGd98sGLNZjLBEanb8vkwqbB7aOmn3AhKpuUq+VSqPly/v+Q4pZ5MTgQX1UOpL3kcR/e1GG/fQ0w35219//OQuzajGZkso7Frc73+p79/f73eWv9L/M+IRj3jEIx7xiEe868M7A/gc46dDttUMAAAAAElFTkSuQmCC"
+  ]
+ },
+ {
+  "id": "0727",
+  "date": "TUE 27 JUL",
+  "tag": "Heathers",
+  "headline": "Heathers was a flop",
+  "body": "The film made about $177,000 on its first US weekend. Then it became a cult hit, then a musical.",
+  "pet": {
+   "move": "hop",
+   "trick": "sneeze",
+   "say": "Brain freeze!",
+   "cut": [
+    1,
+    4,
+    5,
+    2
+   ],
+   "dup": [
+    1,
+    4
+   ],
+   "cols": [
+    1,
+    15
+   ],
+   "mouth": 40,
+   "mx": 0,
+   "tall": 17,
+   "sea": 0,
+   "shade": 0
+  },
+  "mid": [
+   18.5,
+   32.5
+  ],
+  "art": [
+   "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAgCAIAAADbtmxLAAAAw0lEQVR42mM8ue0/w2ACTAyDDIw6aNRBlAIWs7+3R0NoaEXZwFgrdhLKeGU+CEII7ho09mCNMgUeetv5DZWL6oDRXDYYHcTljJ3NwMDAwMD4//KzRRvZkIXi/H8NYAgxLmx5g1VioJyFu2AU5qW13Yvm/UQPhSR2lpunn2BXnqRMZ9dABFnUTWVG6zIGBgYGXDEzYA7CFTODry5TEzyHJnTrvRGtbT2x/riaII5y6PjUXaN12ZByEKOVTtVoCI06iBIAAPyXKnLSvkcbAAAAAElFTkSuQmCC",
+   "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEQAAAARCAYAAABkUAr2AAACJklEQVR42tWXMWvbQBTH/3IyeikdgqYM502mJOBsGdTZ4MjQdqgp3k0o+gAmpiEfwNRGcxcNtQuyKZ2bwVsKhVZeggXuYuMpS/bLEKzKutNJuhOleYvsQ+/H7+nu3UlAShjEosu2S5dtl9Kvt3TZdqlBLIp/HEV4ZGHsZ4XVZ2NgNgYAzIOJllfk2+lrAMDhqxP8+XKD+mycm6PqkYWxLypi+/vw01ugMpYWUCmmCI88DC0pmdgOc3PQ70gX4y88VCvN3LkqHjIMLQ4gtoOWqeNNFTgbrtEydbjXawYmklEtpggPWUaJB9sCAISAlqlnXp7EdnAx8TA915lcYjsgtoMsG6KKhyyjFC8EAEY+mET3eh3+z1KQbDFFeCgzDGJRmYiDDGLRxmBFG4MV/fyb7lzj443Bipuv6qHK0KKgi4nH9BgvWqaOS2t3gzSIRf2Fl/vkiW+0qh6qDObYnZ7r4VLPE/NgolUrTeViVD1UGdxNNeh3wtNANCYS+Z+C551UC7NC4k806He4x2dWiWgubywpzobrnfu3HjKMaF70tAv6HcD0IHwP8bu9R9j9ATvz5c1j31994C71aO+mFSNqGVWPJMbHH9/xvvZSyGBaZlQ72pG4+/nr7xO/P8CodiTcRy6tJqblDfxuL5zF6NXv9jAtb4T7h6pHEuPd3vNURikJthV4dvyCEcorIlNMER4yjMRlnxRpM/vUGVraRxmvLfJ+2D0lxgNsw7ePsrPd4wAAAABJRU5ErkJggg==",
+   "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACUAAABACAIAAAASxSm9AAAB3ElEQVR42mM8ue0/Ax0BEwN9wah9o/aN2ocALGZ/b4+G56h9o/aN2keT8oVBgWc0PIdy/NECfNsLZXA5U8d/OgFZD3v2P+zZz/Dgy8Oe/ToBWVgsQ2NT7j/vI6sZjqxmYGC4smEarcIT7hX5BVEMKquJtwkCGP9ffkaSTcoFKBbcnZCF7j+0MESNQibiLVMumFa3Yf3GHEkGBoZoB0mIuHLBNOWCaSjxRyA8hXmJD40wHQb/Kc8ZGBiWHngOsRXCYGBgQJgjHMDweAOULRuAEZ7PPi+a9xNZKC6JHd1ztrGQYIRYgGwNnH13QtaVw4sJx9/CljdYJeC26tjGXrmznqgwVwkkaCXh9Hnl8GIdlcC6DesRQYcBoh0kmwLQLUMLNogfWG6efoLdjCRlNIGNOZKQyCMGYFoGEWRRN5UhPr1AUj88S6BxqZzfkT13d0IWfmtwBRvh9IJINTX1DAwM/l/EUQKZ5yUDA4NOSyPByCO5vF5lYgC37P35S1BPfxFfZWJAQniqCZ5DE7r13giPhvfnLwka6gka6sHZpJWfx6fuIlJpSt+0ug1YMmJTQOCcoizq2wexElOQeMtIto9ywGilUzXaPhu1b9S+UftG7Ru1b9S+UftG7Rs89gEAdQWwDZDTcIkAAAAASUVORK5CYII="
+  ]
+ },
+ {
+  "id": "0728",
+  "date": "WED 28 JUL",
+  "tag": "Avatar",
+  "headline": "Avatar's 12-year comeback",
+  "body": "In 2020, it spent at least 60 days in a row in Netflix's top 10, a record then. It ended in 2008.",
+  "pet": {
+   "move": "hop",
+   "trick": "clone",
+   "say": "Next episode?",
+   "cut": [
+    10,
+    13,
+    9,
+    11
+   ],
+   "dup": [
+    10,
+    13
+   ],
+   "cols": [
+    1,
+    15
+   ],
+   "mouth": 88,
+   "mx": 0,
+   "tall": 17,
+   "sea": 0,
+   "shade": 0
+  },
+  "mid": [
+   18.5,
+   32.5
+  ],
+  "art": [
+   "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAgCAIAAADbtmxLAAAAuUlEQVR42mP8f+QRw/sfDBAgyDHgbCaGQQZGHTTqoFEHjTpooAELAwMDg48qdskttwfIQQwM/lOeMzAwbMyRhDAg7MESZRuDeQdXGvJf+5kOFis8OsbAwPBwzWkGBoYJSv+wOIj+AeP/gIeBgeEUsyr2EKJPwAy9bM/4/8gjBmtZAtme2g2x6jnf8GZ7XBYPWMFId9CawjXahB110Mgph05u+z+4HBRlv240yvAWjA/enhkNoVEHUQIAM/JUYkwP6q8AAAAASUVORK5CYII=",
+   "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEQAAAARCAYAAABkUAr2AAABl0lEQVR42mNkgIL/m2/9Z/RVY2RgYGDQVg74ry8Tx/Dg7RkGZPDx+zWGq3c3MKKrpyaghjsoMYMJpoDRV43x/+Zb/2EGtCl8Z2BgYGBYZqwNN4SfU4tBWzngP67A+L/51n8YW1s54H+U/br/VjpVKFhbOeA/NvXUdAclZjChGwRjR529ikLjUkdtz1DDHZSYwYTNMPTkRQqghmeo4Q5yzcAaIEcvtzIcvdxKUIzWnqEWwOZuXH5hobUjrHWrMcR0VALpaoa1bjVGAFjrVjNcubOegZERNaFiFozzz/9nYGBgsO5djWl4cShEU6Ih3uSurRzw/8qd9Xg9AyvhcdY2VHAHuhnLjLXh2ReXGYzYPMPPqYXTEuTqipaeoYY7yDGDCZfi0F1pEA+0J0DoI3ZEZxedlkasgQELJJ2WRqLNosQd5JjBRMvCjBqeoTdgHCxJddBnGULVE6XV3mA1g4mQAae2U+aYoWYG3gCx1q1mMPNErTpJBUPNDCZiDKIUDCUzcAZI3vp/KB0zkfQckh0wFM0YrWXQzAAAXhSO0bDiiyQAAAAASUVORK5CYII=",
+   "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACUAAABACAIAAAASxSm9AAABtUlEQVR42mP8f+QRw/sfDBAgyEFrNhMDfcGofaP2jdo3at+ofaP2jdo3at+ofYPLPhYGBgYGH1XskltuQxmwBqROQZm+TNyDt2fgSj5+v3ZlQheyGqL85z/luf+U53AGhI0Aghxwy9oUvjMwMCwz1obI8HNq6RSUwdWQE54bg3nxaIg6exVOUif+/Nd+xqUaOSTxA4XP5xgYGB6uOc3AwDDBmA2Lffi9BQFHL7cevdyKi4vu7gc8DAwMpz7JYvcfHm8NTH64UlPPsOCCtW41XMRat5phwYUrNfXEG8L4/8gjBmtZAvlBkIPh/Q+dgjJ+Ti1MVdAsgdTvqp7zDa//ttyGoqOPUdjYQOiuNAYGhqPtCQwMDEeP2JGV36kNWkuFqNbfXO02i4GBwbpyAQMDg7XNITqVn3iyAfXtO3q59dR2Mq0kxz5r3WozTwbkjEHz8CTPMgYGBpZTn2QZmGG8TwwE2Xnr/00KZFpmrB119qpIes6bmVMYGBhOMasSo5fhEwNjlP06Ip128ckiXPldXyaO+vkPt6EmJIQn8VXMaHtp1L5R+0btG7Vv1L5R+0btG7WPDgAAhTqruGbf/M4AAAAASUVORK5CYII="
+  ]
+ },
+ {
+  "id": "0729",
+  "date": "THU 29 JUL",
+  "tag": "Wildlife",
+  "headline": "Tigers have stripy skin too",
+  "body": "It's Global Tiger Day. Shave one and the stripes are still there. Please do not check. (o_O)",
+  "pet": {
+   "move": "hop",
+   "trick": "poof",
+   "say": "Do not check!",
+   "cut": [
+    2,
+    13,
+    1,
+    12
+   ],
+   "dup": [
+    2,
+    13
+   ],
+   "cols": [
+    7,
+    8
+   ],
+   "mouth": 80,
+   "mx": 0,
+   "tall": 17,
+   "sea": 0,
+   "shade": 0
+  },
+  "mid": [
+   19.0,
+   32.5
+  ],
+  "art": [
+   "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAgCAIAAADbtmxLAAAA6UlEQVR42mNcefk/w2ACTAyDDIw6aNRBow6iNWCR4htkDkLm2MhBGUceDbSD4E5B5g6IswZfGhqQOMKTNljoHAAE08ZgjTK6AYJpg/H/s8+jJfWog6jjoIeVm1Bkzj6nna147GKawPB2AsPbh5Wb5Nv9HlZugnAZzj5nMJakkZtw2QXhMvY/ewBRF1h5dH27NVxbwdlfDMaStHDQBIa3mHZNMGZDjzITyVvI2kSPLp3A8JYWrsFqF6JgnHDgBEL1gRMMDAwFDhbI+gsYhKnrGmS7MLmM8stWjGb7odUekm67NBpCow6iBAAAR65d8JojFl8AAAAASUVORK5CYII=",
+   "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEQAAAARCAYAAABkUAr2AAACD0lEQVR42t2XMW7CMBSG/yAOwNROUQdYGjJWwAVaqRtVtohK7QkypCNSL1AGTkAlqmyobEjtAUqiLpUMLGGomNopN0gHYmQnjglNGMCL4/j58/+c52cHiEq92g5DdxiG7jCsV9shBCWLTd5ShI48DIV2EscAfpvAiQsA0M1RAkIcY/0Q2enmCLPlWGEnoTbxviw2RejIyyhzVhEAAO6bDdiWil5/talFdmnOEMeAbiKUCSEOoJsIEwuXQ0deRimNZ1uqtJ1VCHEMrs7kTBE6/sko7Qrbl5B96tiFsdkyNIwGrseHNlPoXuS+dMHOUB1ZxnChL3g/cD2hH6w/cV/KcdED00sMikPTbItYVMqmdmwCZp/ZvrgO21I39mzN5rF4P2VwEWJfXoN0dUAjQKOzHux3GBCAuQ7Mgd77JNWZvIuaV0evvwLpPgLzyLbRAfE7+L5zcPZscgzS1dHrT9IihGyPaW1tY2vqXpwpQkcagy6GjFECgNlyrCTOau9F2hbdM2xLXU+ike3OaCSRJ4rQkZehpF2a2BIsfABA5bwmvXQdA6Msy/LBwkfl6gEV5kMGb0/cpPSrHAtja4RMP0+5duvihzspbEuF0rxVjoUhjBC6t4OFj9ZNmw85ZlXp8XZMjLLsEkX3GQBMXz+iVa0B+JJejA6ZId4y0XHJZWPBO1FSO3SG8Pc86zVbluEPlfEHpUFxOLuCDHsAAAAASUVORK5CYII=",
+   "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACUAAABACAIAAAASxSm9AAACQElEQVR42u2WMWgTYRTH/5HWqUhArET52qWL4baEJuIFJKDgIhxBkNAObtku8LkEFATBLhbj1q1I41GHECiIoCBCDTbBDOpHA5LBKphaKNyQyUWH73K5u1wuJqZF5D2O5L17794v7+W9jws9+/QLxygncLxCPOIRj3j/C2/q3CnqJ/GIR7yjOV+chjpnKW+/HnF96lwP1m/m0pq6X1L3S7m05nk+wDW8Pl/JpTVhZHCQwGxNGBnFnVcYGQA4SAgDSlpbe10ZwlOnOwDQ9vGp0w5jtia/byUWuc5WH3+Tnx6vlS0yY91vd0auzyNcZ766JTbJaTqoY86nD2mM+Rwksm/rtXrvD+uKki3LJg9q4Dj7x3XmKUhiAgL+tj5+5Zq4oyAqsLgEQLSWuvMJ7CrYxeqrFxPjcZ0BYqA7KgDwKFvP1idwnontDVf36iVfXcmWxfbGCLy9wpbL02gHIesl88k9s9nyhQWkmiriEIBWqM6vXN8rbFVWLgHIN34iFkGjjVjEM6VcZ2azFb56O9ydD/PlQ4uaWgbwXL3hm6oYOwkg9Oj7FxmtFaoyQooVZ7crtezchJ33Z209Gf9hbwXXWZGl+lNJmKuf8chnZw/OVJ/K0j31ATCbraR20b7srnKdSXB/Kkc/3+zYhtTzl5O9OzjM47TnTAlfWLCqrLwDkIwvAB+cPyhAQvPG5p+sxMzdTWFk5PL1xtJtKtly5/7NyfAkMjhgKGw03mTeJ84/+EjvZ8QjHvGIRzziEY94/w7vN6ys4IeRsouMAAAAAElFTkSuQmCC"
+  ]
+ },
+ {
+  "id": "0730",
+  "date": "FRI 30 JUL",
+  "tag": "Miraculous",
+  "headline": "430,000 years of Ladybug",
+  "body": "Fans have watched 3.8 billion hours of Miraculous on YouTube. One person would need that long.",
+  "pet": {
+   "move": "hop",
+   "trick": "bubble",
+   "say": "Five more minutes",
+   "cut": [
+    12,
+    3,
+    11,
+    15
+   ],
+   "dup": [
+    12,
+    3
+   ],
+   "cols": [
+    1,
+    7
+   ],
+   "mouth": 72,
+   "mx": -8,
+   "tall": 15,
+   "sea": 0,
+   "shade": 0
+  },
+  "mid": [
+   18.5,
+   31.5
+  ],
+  "art": [
+   "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAgCAIAAADbtmxLAAAAuUlEQVR42mP8f+QRw/sfDBAgyDHgbCaGQQZGHTTqoFEHjTpooAELAwMDg48qdskttwfIQQwM/lOeMzAwbMyRhDAg7MESZRuDeQdXGvJf+5kOFis8OsbAwPBwzWkGBoYJSv+wOIj+AeP/gIeBgeEUsyr2EKJPwAy9bM/4/8gjBmtZAtme2g2x6jnf8GZ7XBYPWMFId9CawjXahB110Mgph05u+z+4HBRlv240yvAWjA/enhkNoVEHUQIAM/JUYkwP6q8AAAAASUVORK5CYII=",
+   "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEQAAAARCAYAAABkUAr2AAAB0klEQVR42u2XMUvDQBTH/5F8ADeXQocODjnoUNTFb+CQLi4dxIJot24OWugV6tJPYEVocXBx0AzuHVy0FCxcCx0cAlkLfoO49MIld23SJCKWvCUk794v//fy7nEBMstslWnijVEou1EDJ18v2m+JSkNHXIYuAkxCsbuXAwDMhk4Yx1WJSZpMGjqSMHQRYF4UYXXHkZIxCZXEJE0mDR1JGVvrtrPF6NI250JmQydKMWASulZHRdGRlLElCrK6Y1iMSgv5M4tRsFHN54+TkEpIUEdYvEqHiqF616pc9Mvqvfeg0zuTAhftBABgo5p3JSUKHtvpQSqq0IqSMB7P/Uah7C7TYRLq6eCMZTpE4wwxTmVBhnZlfnrJ3CwKfK0Y3NxnD6YAgKO3Jy8hPjPWSQYASOnWEyJusbg6VOs443x7grtvI5ThmyGk3VKK4D57MEW+X5F8fGbMhg5YownWaHovEK+s0QSed2DX57Drc19sGjpWMXgxwhh62sOKtFvKL8Z9r4fHyPcrsE8f/2Rohh7MxC0jtr7KgttBZf+d4StIZoEZkhmgGYWyW8ydxAaMnQcAwKYw9MWR160e7AMAeu8foYHiWuHovUkM+aQX9jeqWrsJjB+fBZkm83Um0QAAAABJRU5ErkJggg==",
+   "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACUAAABACAIAAAASxSm9AAAB0UlEQVR42mP8f+QRw/sfDBAgyEFrNhMDfcGofaP2jdo3at+ofaP2jdo3at9Qs4+FgYGBwUcVu+SW27Sxj4HBf8pzBgaGjTmSEAaETTP/oYKNwbz+az+jCeoUlOE36MrCSWTah8Wy+Dx/nQZ1UxkGBoabp59gNUgnPu/KhC44V+HzuQe8Rg/XnJZPtZ1gzFZw9hd6etkYzIvdoIIyf50G/3T9m6ef4LKMgYHBX6cBLQz8H/AwMDCc+iSLPX1ieotIsPFKA0XxhzXaNs68CDHXX6cBzZorZzN0jBsg4joFZcihigkY/x95xGAtiys/LLooBGF2zU+Bh9vGKw0QEmIZ1GXGM8oS5zAwMMTpv6ue8w2v/+D5DK1fg5Q6rtTUMzAwVG9ghHvRX6ehNeA/w3qGhweuQdRAFetzkR+eiIBtaYSHJLLgVptQ+QVRDxOWIYu3lgrh6o+x0ChdUOo/SNxgAu/5KQwqq5HTEXXsw5XziLRmYOsHvHGmLxNHvHEXnyxqZcCb/05u+4/fiKTcwERzMwYGhvknT+FSA1cwb/J6/KYxRtmvI8bVDAwMeDxKUAFp9lEz/h68PTPaXhq1b9S+UftG7Ru1b9S+UftG7Ru1j14AACuxs2KXDFxGAAAAAElFTkSuQmCC"
+  ]
+ },
+ {
+  "id": "0731",
+  "date": "SAT 31 JUL",
+  "tag": "Harry Potter",
+  "headline": "Happy birthday, Harry Potter",
+  "body": "At 11, he got one squashed cake from Hagrid. At 14, he got four. Things were looking up. Briefly.",
+  "pet": {
+   "move": "hop",
+   "trick": "spin",
+   "say": "Pop! Oh, rain",
+   "cut": [
+    13,
+    14,
+    15,
+    12
+   ],
+   "dup": [
+    13,
+    14
+   ],
+   "cols": [
+    2,
+    13
+   ],
+   "mouth": 72,
+   "mx": 0,
+   "tall": 17,
+   "sea": 0,
+   "shade": 0
+  },
+  "mid": [
+   18.5,
+   32.5
+  ],
+  "art": [
+   "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAgCAIAAADbtmxLAAABFklEQVR42mP0m/yMYUDBxhxJ/ynP4VwmUjVT3UH+U54jG8s44CGEBpgGlWs25kgy0S1qiIw+JvzxSn+XMeFxLJykZxAykR22VEw3yFzG2m2fkPlNnrx12z+Taih5urACdAcNumzf5MlLTHjQzkGDO4TweJ2moYJsBYqD8CRMaqVZSrM9HQIGzc9MxCiiJ2DRkaUoDMJ0GFZdGUy1PXVdQ4/mR5jO4HAQ3B3wIMTqsjAdKEIUjCsv/8dlBJ0DD2IvE6YcqYFMHlB4jF2ECY8cPV0DF2fCI0dn10DLISxiz7+YGTAwMDCYIUfwWx5yUonwFyyiwgynLuA0jfH/M3qXxUOpGzQYHcSCJzoHBDBa6VSNRtmQchAAs5Ra3oMpeqoAAAAASUVORK5CYII=",
+   "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEQAAAARCAYAAABkUAr2AAACAElEQVR42t2XsU4CQRCG/yV0tPQUxIqjRBvfQBMxwZjYGN/gKgpjJLGwIBa8AZUFkcRL0DewERoTjkZDIr2t9VjAbOaWXTi8tZBJLnu3N/PdP7N3t7uAwyrlOlXKdbo8eiM+N316YyL8sfnQsTFDXnAADd6JiObt4nDBfAnxocNbLjL48/x+CaD7DRgL8CUkq46sjHxvTHRTP0bcaQMAZv0RSo2aVWypUcOsP9K+QQg6rSoFAKdVpRgcd9qY9UfA4Q7w9JFgPO+foNSoIQhBADCZRoqTyarDRy6qUq5TGoA06ReETVxHj/ZkLAWxxU+mkRcdPBhZGDmzamnM9HOOiqUYcnQ4AfMT+q0OH4ycTIQtCJu64q4+mZAPITYdaUzqcDHMXMw+ycite6ANZprvotr8ZZtGk2TEnbaO44P7TFM0eE/+8b++522xsEw37jF43TdtCkj1nWfQ4fJLPM/ByMmRCsLm3KFYSPaxz+IeV3kyjZSssnxYfNXSImUbX7W0mPlss/zGZNGxinHw8rCewfM1/9j0+mHRd3d2S2afORDmvG6b6+W1Of/LdUMWHT4YigMn00hJMJ9f7O2i+zrUAbxu4PWHjNkWhnNPIKuadv+wNQwXeBVoGxl62rW9epvuTLeBkXdV8mJvF13g19v7/8pQ60AA0H0dQv6oNhXznxg/+FKT4STQGNYAAAAASUVORK5CYII=",
+   "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACUAAABACAIAAAASxSm9AAACbklEQVR42u2Xv28aMRTHv1hsF6bc0gHBks1DFi5S1f4BSFUCFWUrUvYiMTFUKgMjE1K6dEJqpyAUiNQ2f0AnjiVSb6tUgZDC0i4NHat0MHKc+4HPdz6U4Z4YbL+zP35fv+c7MsdnN/DY5ZsnJ+9XvA2Ad2NaxpfnQmo0EuQICWPRa+CFNNe2pHiiVy6pKkRVkJDyBi0bmC8JGYl88nF54bM/zs5IEkmxu/yURq+ftz16ov2EJPfnu69/VOd0y7nO1W2y59ct53g7MkzO45g4DAWeLkwi+SlqrsALMy2yGGQHGiZb7xp4kRWOyNOocFJ6BklCRHcY3S6ajYtm49+Hn6whumhefgfJ70+azznLW0YC4PR7eHGAzz823lYbwMuzjyHjzoqb2hITIy1GMxEG4MuzV4VaiTYbADqTsZwnP4lK1en3ACxGs0Kt5PIWaqXFaMYeoJWqFEmUYUJwIpIJ0K1U9eSnN7LwXgUeD45nB0sQb5eHmEj9iVS174nz73e+jjrF0EF9LpzWr78AYBoPnhMGaavt9HvD4kGU+IYORKFoqw3TgGncd5nLNGAaTNjOZOyKu043P5/4+Cgn8fxka/Fcpa326ZE1mNq861sGIoYvu+H5+jiSL8fTnfE2V5cfrLiEVX4wYl9hnkeW+UDdT8/z8C7H2pwaVN3FJYLGyRZf4OtpMh5M7dMjy7e6t0wMuM9Wa+sQACxR4d97XnnlsNWaN9maWetwDQCyfzz1/TUA+vy1Kyw2fm/7Isyv/u5u1N7dDAlgMLWdb5+U612VF9Oy9vXeLnmZp/Tto/seTHkpL+WlvJSX8lJeyntEvP8Jyg0nDeo66gAAAABJRU5ErkJggg=="
+  ]
+ }
+]
