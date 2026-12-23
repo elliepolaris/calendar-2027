@@ -12,7 +12,7 @@ const SLOTS = {
 // Widget sizes by iPhone screen height, from Apple's Human Interface Guidelines (844 and 874 measured on a Home Screen): [small, medium width, large height].
 const PHONES = { 874: [161, 345, 360], 932: [170, 364, 382], 926: [170, 364, 382], 896: [169, 360, 379], 736: [159, 348, 357], 852: [158, 338, 354], 844: [162, 342, 358], 812: [155, 329, 345], 780: [155, 329, 345], 667: [148, 321, 324], 568: [141, 292, 311] };
 const DAY = 86400000;
-const CODE = 10; // raise together with "code" in info.json, so phones fetch the new version by themselves
+const CODE = 11; // raise together with "code" in info.json, so phones fetch the new version by themselves
 
 const files = FileManager.local();
 const folder = files.joinPath(files.documentsDirectory(), "pixel-calendar");
@@ -86,6 +86,13 @@ async function getPicture(base, name, version) {
   return path && files.readImage(path);
 }
 
+// The countdown floors opened so far, and the best Echo score, as last seen on the tower page.
+// Without a file yet: the first floor was played before the phone could save it here.
+function getTower() {
+  const path = saved("tower.json");
+  return files.fileExists(path) ? JSON.parse(files.readString(path)) : { open: ["c23"], best: 0 };
+}
+
 // The day to show: today, moved by the arrows. A move lasts until midnight. Days after today stay closed.
 function pickDay(info, family, action) {
   const now = new Date(), today = dayNumber(`${now.getFullYear()}-${two(now.getMonth() + 1)}-${two(now.getDate())}`);
@@ -99,15 +106,18 @@ function pickDay(info, family, action) {
     day = action === "today" ? clamp(sample ? 0 : today) : clamp(day + (action === "next" ? 1 : -1));
     files.writeString(path, JSON.stringify({ today, day }));
   }
+  const opened = getTower().open;
   const idOf = (n, dated = !sample) => {
-    const date = new Date(n * DAY);
-    if (dated && n < first) return "c" + two(date.getUTCDate()) + (n < today ? "-open" : ""); // a countdown day shows its creature once the day is over
+    const date = new Date(n * DAY), floor = "c" + two(date.getUTCDate());
+    if (dated && n < first) return floor + (n < today || opened.includes(floor) ? "-open" : ""); // a countdown day shows its creature once it is free, or the day is over
     return !dated ? "s" + (n + 1) : two(date.getUTCMonth() + 1) + two(date.getUTCDate());
   };
   const near = [];
   for (let n = Math.max(min, day - 7); n <= Math.min(max, day + 7); n++) near.push(idOf(n));
   if (today + 1 >= start && today < last) near.push(idOf(today + 1, true)); // saved for midnight, in case there is no internet then; never shown early
-  return { id: idOf(day), near, prev: day > min ? idOf(day - 1) : null, next: day < max ? idOf(day + 1) : null };
+  const sealed = !sample && today < first && !idOf(today).endsWith("-open");
+  if (sealed) near.push(idOf(today) + "-open"); // ready for when today's creature is freed
+  return { id: idOf(day), near, sealed, prev: day > min ? idOf(day - 1) : null, next: day < max ? idOf(day + 1) : null };
 }
 
 function addClock(row, width, height, font) {
@@ -167,11 +177,11 @@ function build(family, picture, arrows, day, base) {
   const widget = new ListWidget(), slots = SLOTS[family], [width, height] = widgetSize(family);
   widget.setPadding(0, 0, 0, 0);
   widget.backgroundColor = new Color("#3A2C7A");
-  // Only Large opens the page. iOS always starts Scriptable first, which then passes the link on to Safari.
+  // Only Large opens the page. iOS always starts Scriptable first, which then shows the tower itself or passes the link on to Safari.
   if (family === "large") widget.url = pageUrl(base, day.id);
   const midnight = new Date();
   midnight.setHours(24, 0, 1, 0);
-  widget.refreshAfterDate = new Date(Math.min(midnight.getTime(), Date.now() + 30 * 60000));
+  widget.refreshAfterDate = new Date(Math.min(midnight.getTime(), Date.now() + (day.sealed ? 15 : 30) * 60000));
   if (!picture) {
     const text = widget.addText("No internet yet. Tap to open the calendar.");
     text.textColor = new Color("#FFE6F3");
@@ -210,14 +220,38 @@ function build(family, picture, arrows, day, base) {
   return widget;
 }
 
+// Shows the tower inside Scriptable. Safari keeps what was opened to itself, but here the script can read it and save it for the widgets.
+async function playTower(url) {
+  const web = new WebView(), path = saved("tower.json");
+  let playing = true, timer, last = JSON.stringify(getTower());
+  const wait = () => new Promise(done => { timer = Timer.schedule(700, false, done); });
+  const save = async () => {
+    const [open, best] = JSON.parse(await web.evaluateJavaScript(`JSON.stringify([localStorage.getItem("tower-open"), localStorage.getItem("tower-echo")])`));
+    const old = getTower(), floors = JSON.parse(open ?? "[]").filter(id => /^c\d\d$/.test(id));
+    const text = JSON.stringify({ open: [...new Set([...old.open, ...floors])].sort(), best: Math.max(old.best, Number(best) || 0) });
+    if (text !== last) files.writeString(path, last = text);
+  };
+  const loaded = web.loadURL(url).catch(error => console.log("No page: " + error));
+  const closed = web.present(true).then(() => { playing = false; });
+  await Promise.race([loaded, closed]);
+  // Saved while the page is open, since a swipe to the Home Screen never closes it.
+  while (playing) {
+    try { await Promise.race([save(), closed]); } catch (error) { console.log("Not ready: " + error); }
+    if (playing) await Promise.race([wait(), closed]);
+  }
+  timer?.invalidate();
+}
+
 module.exports.run = async base => {
   if (!files.fileExists(folder)) files.createDirectory(folder, true);
   if (!config.runsInWidget) {
-    // Opened in Scriptable itself, by a tap or by hand: go straight on to the page.
+    // Opened in Scriptable itself, by a tap or by hand: go straight on to the page. What was opened in the tower goes along, for the page to show.
     const path = saved("info.json");
     const id = files.fileExists(path) ? pickDay(JSON.parse(files.readString(path)), "large").id : "";
     const buttons = typeof new ListWidget().addStack().setAction === "function" ? 1 : 0;
-    Safari.open(`${pageUrl(base, id)}&b=${buttons}`);
+    const { open, best } = getTower(), url = `${pageUrl(base, id)}&b=${buttons}&open=${open.join(".")}&best=${best}`;
+    if (id[0] === "c") await playTower(url);
+    else Safari.open(url);
     return;
   }
   const family = SLOTS[config.widgetFamily] ? config.widgetFamily : "large";

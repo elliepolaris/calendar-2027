@@ -791,6 +791,14 @@ async function openMonth(month, id, newest) {
     if (!kept && open === month) { $('title').textContent = 'NO INTERNET'; $('date').textContent = 'Try again later'; }
   }
 }
+// The widget sends along the floors opened in the countdown tower, because this page can't see what was kept inside Scriptable.
+function keepTower() {
+  const query = new URLSearchParams(location.search), sent = (query.get('open') ?? '').split('.').filter(id => /^c\d\d$/.test(id));
+  try {
+    if (sent.length) localStorage.setItem('tower-open', JSON.stringify([...new Set([...JSON.parse(localStorage.getItem('tower-open') ?? '[]'), ...sent])]));
+    if (+query.get('best') > +localStorage.getItem('tower-echo')) localStorage.setItem('tower-echo', +query.get('best'));
+  } catch {}
+}
 function start(again) {
   const date = opened = dateOf(new Date());
   const asked = again ? '' : new URLSearchParams(location.search).get('d') ?? '';
@@ -817,6 +825,7 @@ function bar(scene) {
 for (const b of document.querySelectorAll('[data-do]')) b.onclick = () => pet.start(b.dataset.do);
 $('lamp').onclick = () => { pet.sleep(!pet.night); $('night').hidden = !pet.night; $('lamp').lastChild.textContent = pet.night ? 'Wake' : 'Sleep'; };
 clock(); setInterval(clock, 250);
+keepTower();
 start();
 </script>
 </body>

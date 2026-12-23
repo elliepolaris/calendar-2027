@@ -666,6 +666,10 @@ function say(text) { $('say').textContent = text; $('say').hidden = !text; }
 let today = dateOf(new Date()), at = 0, broken = [], best = +(keep('tower-echo') ?? 0) || 0;
 try { broken = JSON.parse(keep('tower-open') ?? '[]'); } catch {}
 if (!Array.isArray(broken)) broken = [];
+// The widget sends along what it saved, in case this page was last played somewhere else on the phone.
+const sent = new URLSearchParams(location.search);
+for (const f of FLOORS) if (sent.get('open')?.split('.').includes(f.id) && !broken.includes(f.id)) { broken.push(f.id); keep('tower-open', JSON.stringify(broken)); }
+if (+sent.get('best') > best) { best = +sent.get('best'); keep('tower-echo', best); }
 const isOpen = i => broken.includes(FLOORS[i].id), newest = () => FLOORS.findLastIndex(f => f.day <= today);
 
 $('runes').innerHTML = RUNES.map((r, i) => `<button type="button" data-r="${i}" style="--c1:${r.c};--c2:${r.dark}"><svg viewBox="0 0 5 5" shape-rendering="crispEdges" aria-hidden="true"><path d="${r.art.map((row, y) => [...row].map((q, x) => q === '#' ? `M${x} ${y}h1v1h-1z` : '').join('')).join('')}"/></svg><span>${r.name}</span></button>`).join('');
