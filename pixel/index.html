@@ -30,6 +30,9 @@ h1 { flex: 1; margin: 0; font-size: 26px; line-height: 40px; font-weight: 600; w
 #bar { flex: none; display: flex; gap: 14px; padding: 15px 19px; background: #D6CBFA; }
 #bar button { flex: 1; height: 58px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 5px; background: var(--paper); --c: var(--ink); font-size: 15px; line-height: 1; font-weight: 600; touch-action: manipulation; }
 #bar svg { width: 27px; height: 27px; }
+#bar span { white-space: nowrap; }
+#bar [data-act] { font-size: 12px; padding-left: 0; padding-right: 0; }
+@media (max-width: 374px) { #bar { gap: 9px; padding-left: 11px; padding-right: 11px; } #bar [data-act] { font-size: 11px; letter-spacing: -0.3px; } }
 #bar button:active, .month:active { transform: translateY(3px); }
 @media (max-height: 600px) { #bar { padding: 9px 19px; } #bar button { height: 48px; gap: 3px; } #bar svg { width: 22px; height: 22px; } }
 /* plain font: 5 and 6 look alike in Pixelify Sans */
@@ -45,7 +48,7 @@ h1 { flex: 1; margin: 0; font-size: 26px; line-height: 40px; font-weight: 600; w
 .off { padding: 4px 8px; font-size: 14px; line-height: 1; font-weight: 600; white-space: nowrap; }
 .card .off { align-self: flex-start; }
 .card .off:not(.public, .school) { padding: 0; color: #5B35B0; }
-#clock { right: 18px; width: 94px; background: var(--ink); color: var(--aqua); --c: var(--aqua); }
+#clock { right: 18px; width: 104px; background: var(--ink); color: var(--aqua); --c: var(--aqua); }
 #mute { left: 18px; top: 65px; z-index: 2; width: 44px; height: 40px; background: var(--paper); }
 #mute svg { width: 27px; fill: var(--ink); }
 #mute[aria-pressed=true] { background: #C9B6FF; }
@@ -111,13 +114,14 @@ const TRICK_TIME = { ink: 3500, bubble: 3300, roll: 2700, spin: 2700, rocket: 32
 const TIME = { hello: 900, hearts: 1100, dizzy: 1500, flip: 1100, dash: 1500, snack: 2500, play: 2700 };
 // Festive days: what drifts through the air (every so many frames) and what a poke sends flying. In pixels and frames: [x, y, vx, vy, pull, life].
 const R = n => Math.floor(Math.random() * n), PEACH = '#FFD9A0', CREAM = '#FFF3D6';
-const BITS = { dot: ['#'], drop: ['#', '#'], petal: ['##', '#.'], ball: ['##', '##'], plus: ['.#.', '###', '.#.'], love: ['#.#', '###', '.#.'] };
+const BITS = { dot: ['#'], drop: ['#', '#'], petal: ['##', '#.'], ball: ['##', '##'], plus: ['.#.', '###', '.#.'], bats: ['.#.#.', '#####', '#.#.#'], candy: ['###.', '.###'], love: ['#.#', '###', '.#.'] };
 const FESTIVE = {
   cny: { every: 7, air: ['petal', () => [R(48), 0, 0.15, 0.4, 0, 75]], burst: ['plus', 22], cols: ['#FFB3DA', PEACH, '#FFE6F3'] },
   valentine: { every: 12, air: ['love', () => [R(46), 30, 0, -0.45, 0, 60]], burst: ['love', 12], cols: ['#E05FA5', '#FF9FCF', '#FFE6F3'] },
   chapgohmeh: { every: 9, air: ['dot', () => [R(48), 24, 0.1, -0.35, 0, 50]], burst: ['ball', 16], cols: [PEACH, '#FFC9A3', '#EFA07F'] },
   dragonboat: { every: 4, air: ['drop', () => [R(48), 27, -0.6, -0.5, 0.09, 14]], burst: ['drop', 34], cols: ['#FFFFFF', '#A9D3FF'] },
   midautumn: { every: 8, air: ['dot', () => [R(48), 22 - R(10), 0.2 - Math.random() * 0.4, -0.15, 0, 30]], burst: ['plus', 14], cols: [PEACH, CREAM] },
+  halloween: { every: 26, air: ['bats', () => [-4, 3 + R(12), 0.8, Math.random() * 0.2 - 0.1, 0, 66]], burst: ['candy', 9], cols: ['#C9B6FF', '#FFC9A3', '#8FE6E0', '#FFB3DA'] },
   dongzhi: { every: 6, air: ['dot', () => [R(2) ? 3 + R(4) : 41 + R(4), 18, 0.1, -0.4, 0, 16]], burst: ['petal', 18], cols: ['#FFFFFF', '#FFE6F3'] },
   xmas: { every: 2, air: ['dot', () => [R(48), 0, 0.12, 0.45, 0, 70]], burst: ['plus', 18], cols: ['#FFFFFF', '#E6DFFF'] },
 };
@@ -142,7 +146,7 @@ class Pet {
     if (!this.day) return;
     Object.assign(this, { act, t0: this.now(), done: {}, x0: this.x, walk: null, ink: [], side: this.x > 0 ? -1 : 1 });
     if (act === 'trick') this.roll = 1 + Math.floor(Math.random() * 6);
-    this.heard?.(act === 'trick' ? this.day.pet.trick : act);
+    this.heard?.(act === 'trick' ? this.day.pet.trick : ACTS[act]?.sound ?? act);
   }
   poke() { this.start(['hearts', 'dizzy', 'flip', 'dash'][this.pokes++ % 4]); this.party = this.day && FESTIVE[this.day.scene] && !this.still ? this.t0 + 320 : 0; }
   bit(k, c, [x, y, vx, vy, pull, life]) { this.add({ k, c, x: x * 8.125, y: y * 8.125, vx: vx * 101.6, vy: vy * 101.6, gy: pull * 1270, life: life * 0.08 }); }
@@ -188,10 +192,10 @@ class Pet {
     const { ctx, night } = this, { move, trick, say: word, mouth, mx: mouthX, tall, sea, shade } = this.day.pet;
     ctx.imageSmoothingEnabled = false; ctx.clearRect(0, 0, 48, 32);
     const lerp = (a, b, p) => a + (b - a) * Math.max(0, Math.min(1, p)), arc = p => Math.max(0, 4 * p * (1 - p));
-    const beat = ms => Math.floor(now / ms), length = this.act === 'trick' ? TRICK_TIME[trick] : TIME[this.act];
+    const beat = ms => Math.floor(now / ms), length = this.act === 'trick' ? TRICK_TIME[trick] : TIME[this.act] ?? ACTS[this.act]?.ms;
     const T = now - this.t0; if (this.act && T > length) { this.act = ''; this.rest = now + 500; this.ink = []; }
     const act = this.act;
-    let x = this.x, y = 0, sx = 1, sy = 1, rot = 0, lean = 0, f = 0, say = '', over = null, hide = false, twins = [];
+    let x = this.x, y = 0, sx = 1, sy = 1, rot = 0, lean = 0, f = 0, say = '', over = null, under = null, hide = false, twins = [];
     const cheer = (from, ms, h) => { f = 3; y = h * arc(((T - from) % ms) / ms); };
 
     // air: bubbles in the sea, twinkles elsewhere
@@ -211,6 +215,7 @@ class Pet {
       f = act ? 3 : asleep ? 2 : 0; x = this.x = 0;
       if (act === 'trick') say = trick === 'roll' ? 'Rolled a ' + this.roll : word;
       if (act === 'snack') say = 'nom nom';
+      if (ACTS[act]) over = () => { const a = ART[ACTS[act].icon]; this.picture(a, 35, GROUND - a.length); };
     } else if (asleep) {
       sy = now % 1280 < 640 ? 1 : 0.9; f = move === 'sleep' ? 0 : 2;
       x = this.x = lerp(this.x, 0, dt * 3); this.walk = null;
@@ -236,6 +241,9 @@ class Pet {
       if (m && p >= 1) { this.x = m.to; this.walk = null; this.rest = now + 250 + Math.random() * 900; if (!drifts) { this.land = now; this.dust(195 + this.x); } }
       if (now - this.land < 140) { sy = 0.8; sx = 1.16; }
       if (now % 2300 < 130) f = 2;
+    } else if (ACTS[act]) { // festive days, in party.js
+      const s = { x, y, sx, sy, rot, lean, f, say, over, under, hide, twins }; ACTS[act].draw(this, T, s); ({ x, y, sx, sy, rot, lean, f, say, over, under, hide, twins } = s);
+      if (T > length - 100) this.x = x;
     } else if (act === 'hello' || act === 'hearts') {
       f = 3; const p = (T % 450) / 450; if (T < 900) { y = 62 * arc(p); sy = p < 0.12 || p > 0.9 ? 0.78 : 1.1; sx = 2 - sy; }
       if (act === 'hearts' && this.once('h')) for (let j = 0; j < 9; j++) this.add({ x: 195 + x + (j - 4) * 22, y: 130, vx: (j - 4) * 28, vy: -150 - Math.random() * 90, gy: 110, life: 1.1, s: 4, c: j % 2 ? '#E05FA5' : '#FFB3DA', k: 'heart' });
@@ -363,6 +371,7 @@ class Pet {
       else if (p.k === 'z') this.shape(p.age < 0.6 ? ['##', '##'] : ['####', '..#.', '.#..', '####'], p.x, p.y, p.c);
       else { const n = p.s > 14 ? 2 : 1; ctx.fillStyle = p.c; ctx.fillRect(this.P(p.x), this.P(p.y), n, n); }
     });
+    if (under) under();
     paint(true);
     for (const [px, py] of [...twins.map(([dx, dy]) => [x + dx, dy]), ...(hide ? [] : [[x, y]])]) {
       const w = py > 90 ? 6 : py > 30 ? 9 : 13; // the shadow shrinks as it jumps
@@ -374,6 +383,224 @@ class Pet {
     if (this.said !== say) this.tell(this.said = say);
   }
 }
+
+</script>
+<script>
+// Festive days on the opened page: four special buttons take the place of Snack, Play, Trick and Sleep.
+// Same retro rules as pet.js. Here X and Y are pixels on the 48 x 32 screen; the character stands on row 28, 17 wide.
+// An act gets the pet, the time since the tap (T) and the pose (s) to change: x, y, sx, sy, rot, lean, f, say, hide, twins, over.
+Object.assign(COLS, { o: '#FFC9A3', O: '#EFA07F', g: '#FFD9A0', R: '#D93A6A', D: '#A32459', b: '#4E93E6', s: '#A9D3FF', m: '#5A3FAE', n: '#8C5A86', N: '#C795BA', y: '#FFF3D6', G: '#14787F' });
+const ART = {
+  packet: ['kkkkkkk', 'kRRRRRk', 'kRgggRk', 'kDRgRDk', 'kRDDDRk', 'kRRgRRk', 'kRRRRRk', 'kRRRRRk', 'kkkkkkk'],
+  cracker: ['..g..', '..g..', 'RRgRR', '.....', 'RRgRR', '.....', 'RRgRR', '.....', 'RRgRR'],
+  lion: ['...gg...ggg...gg...', '..gRRg.gRRRg.gRRg..', '..gRRRgRRgRRgRRRg..', '.kRRRRRRRgRRRRRRRk.', 'kRgggggRRRRRgggggRk', 'kRgwwwgRRgRRgwwwgRk', 'kRgwkwgRRRRRgwkwgRk', 'kRgggggRkkkRgggggRk', 'ywywywywRRRwywywywy', '.y.y.y.y...y.y.y.y.'],
+  lionIcon: ['.g..g..g.', 'gRggRggRg', 'gRRRgRRRg', 'RwwRRRwwR', 'RwkRgRkwR', 'RRRRkRRRR', 'pRkkkkkRp', 'yRwwwwwRy', '.y.y.y.y.'],
+  rocket: ['....r....', '...rrr...', '...www...', '...lll...', '...www...', '...lll...', '..k.g.k..', '....g....', '...g.g...'],
+  choc: ['.kk.kk.', 'knnknnk', 'knpnpnk', 'knnnnnk', '.knnnk.', '..knk..', '...k...'],
+  balloon: ['..kk.kk..', '.kcckcck.', 'kcwccccck', 'kccccccck', '.kccccck.', '..kccck..', '...kck...', '....k....', '....w....', '...w.....', '....w....', '....w....'],
+  arrow: ['kk.k......kk..', 'kwkwk.....krk.', '.kwkkkkkkkkrrk', '..kgggggggrrrk', '.kwkkkkkkkkrrk', 'kwkwk.....krk.', 'kk.k......kk..'],
+  bow: ['.kk......', '..kk..r..', '...kk.rr.', '....kk...', 'wwwwwkrrr', '....kk...', '...kk.rr.', '..kk..r..', '.kk......'],
+  letter: ['kkkkkkkkk', 'kwpwwwpwk', 'kwwprpwwk', 'kwwrrrwwk', 'kwwwrwwwk', 'kwwwwwwwk', 'kkkkkkkkk'],
+  bowl: ['..w.p.w..', '.wwpppww.', 'kkkkkkkkk', 'kbsbsbsbk', '.kbbbbbk.', '..kkkkk..'],
+  mandarin: ['..tG.', '.oto.', 'owooO', 'ooooO', '.oOO.'],
+  lamp: ['...k...', '..ggg..', '.kRRRk.', 'kRpRRRk', 'kRpRRRk', 'kRpRRRk', '.kRRRk.', '..ggg..', '...g...'],
+  sky: ['.ggg.', 'gyyyg', 'gyyyg', 'gyoyg', '.OoO.'],
+  riddle: ['kkkkkkk', 'kwRRRwk', 'kwwwRwk', 'kwwRwwk', 'kwwwwwk', 'kwwRwwk', 'kkkkkkk'],
+  zong: ['....k....', '...ktk...', '..kttGk..', '..ktgtk..', '.ktgggGk.', '.kttgtGk.', 'kttttttGk', 'kkkkkkkkk'],
+  drum: ['.kkkkkkkkk.', 'kyyyyyyyyyk', 'kkkkkkkkkkk', 'kRgRgRgRgRk', 'kRRRRRRRRRk', 'kRRRgggRRRk', 'kRRRRRRRRRk', 'kRgRgRgRgRk', '.kkkkkkkkk.'],
+  drumIcon: ['n.......n', '.n.....n.', '..n...n..', '.kkkkkkk.', 'kyyyyyyyk', 'kkkkkkkkk', 'kRgRgRgRk', 'kRRRRRRRk', '.kkkkkkk.'],
+  paddle: ['.n', '.n', '.n', '.n', '.n', 'gg', 'gg', 'gg'],
+  oar: ['......ggg', '......ggg', '.....ngg.', '....n....', '...n.....', '..n......', '.n.......', 'n........'],
+  splash: ['....s....', '.s.....s.', '...w.w...', 's..w.w..s', '.w.www.w.', '.wwwwwww.', 'sbwbbbwbs', '.sssssss.'],
+  cake: ['..kkkkk..', '.kgOgOgk.', 'kgOgggOgk', 'kOggOggOk', 'kgOgggOgk', '.kgOgOgk.', '..kkkkk..'],
+  rabbit: ['...kk.kk.', '..kwkkwk.', '..kpkkpk.', '..kwwwwk.', '.kkwkwkwk', 'kwwwwpwwk', 'kwwwwwwwk', '.kwwkkwwk', '..kk..kk.'],
+  moon: ['..yyyyy..', '.yyyyyyy.', 'yyygyyyyy', 'yyyyyyyyy', 'yyyyyygyy', 'yygyyyyyy', 'yyyyyyyyy', '.yyyyyyy.', '..yyyyy..'],
+  sweet: ['r......r.', 'rrkkkkrr.', '.kaawapk.', '.kawaapk.', 'rrkkkkrr.', 'r......r.'],
+  broom: ['.....................gg', 'O.OO................gg.', 'OOOOOknnnnnnnnnnnnnnn..', 'OOOOOknnnnnnnnnnnnnnn..', 'O.OO...................'],
+  broomIcon: ['.......nn', '......nn.', '.....nn..', '....nn...', '.kkn.....', '.OOkk....', 'OOOOk....', 'OOO.O....', 'O.O......'],
+  sheet: ['.....kkkkkkk.....', '...kkwwwwwwwkk...', '..kwwwwwwwwwwwk..', '.kwwwwwwwwwwwwwk.', '.kwwwwwwwwwwwwwk.', '.kwwkkwwwwwkkwwk.', 'kwwwkkwwwwwkkwwwk', 'kwwwkkwwwwwkkwwwk', 'kwppwwwkkkwwwppwk', 'kwwwwwwkkkwwwwwwk', 'kwwwwwwwkwwwwwwwk', 'kwwwwwwwwwwwwwwwk', 'kwwwwwwwwwwwwwwwk', 'kwwwwwwwwwwwwwwwk', 'kwwwkwwwkwwwkwwwk', 'kwwk.kwk.kwk.kwwk', '.kk...k...k...kk.'],
+  ghost: ['..www..', '.wwwww.', '.wkwkw.', '.wwwww.', '.wwkww.', '.wwwww.', '.w.w.w.'],
+  bat: ['..k...k..', '..kk.kk..', 'kkkrkrkkk', 'k.kkkkk.k', '...k.k...'],
+  balls: ['...kkk...', '..kpppk..', '..kpwpk..', '..kpppk..', '.kkkkkkk.', 'kwwwkaaak', 'kwywkawak', 'kwwwkaaak', '.kkk.kkk.'],
+  ball: ['.kkk.', 'kxxxk', 'kxxxk', 'kxxxk', '.kkk.'],
+  tea: ['.w..w....', '..w..w...', '.w..w....', 'kkkkkkk..', 'kaaaaakkk', 'kwaaaak.k', 'kaaaaakkk', '.kaaak...', '..kkk....'],
+  hug: ['.kk...kk.', 'kaak.kppk', 'kaakkkppk', '.krrkrrk.', '.krrrrrk.', '..krrrk..', '...krk...', '....k....'],
+  cookie: ['...kkk...', '..kOOOk..', '..kOkOk..', '.kkOOOkk.', 'kwOOrOOwk', '.kkOOOkk.', '..kOrOk..', '.kwOkOwk.', '.kkk.kkk.'],
+  snowball: ['.sww.', 'swwww', 'swwww', 'sswww', '.sss.'],
+  snowman: ['..kkkkk..', '...kkk...', '..swwws..', '..wkwkw..', '..wwoow..', '.rrrrrrr.', '.wwwwrww.', 'swwkwwwws', '.swwwwws.'],
+  gift: ['...rr.rr...', '....rrr....', 'kkkkkrkkkkk', 'kaaaarraaak', 'kkkkkrkkkkk', '.kttrrrttk.', '.kttrrrttk.', '.kttrrrttk.', '.kttrrrttk.', '.kkkkkkkkk.'],
+  giftOpen: ['.kkkkkkkkk.', '.kttrrrttk.', '.kttrrrttk.', '.kttrrrttk.', '.kttrrrttk.', '.kkkkkkkkk.'],
+  lid: ['...rr.rr...', '....rrr....', 'kkkkkrkkkkk', 'kaaaarraaak', 'kkkkkkkkkkk'],
+  sleigh: ['kk..................g.', 'kRk................g.g', 'kRRkkkkkkkkkkkkkkk...g', 'kRRRRRRRRRRRRRRRRk..g.', '.kRRgRRgRRgRRgRRk..g..', '..kkkkkkkkkkkkkk..g...', '...g..g..g..g..gg.....', '.gggggggggggggggg.....'],
+  sleighIcon: ['.........', 'kk.....rr', 'kRk...kkk', 'kRRkkkRRk', 'kRRRRRRRk', '.kRRRRRk.', '..g...g.g', '.g.....gg', '.ggggggg.'],
+};
+COLS.c = '#FF9FCF';
+const GOLD = ['#FFD9A0', '#FFF3D6', '#FFC9A3'], CANDY = ['#E05FA5', '#FFB3DA', '#8FE6E0', '#C9B6FF', '#FFFFFF'], WATER = ['#FFFFFF', '#A9D3FF', '#4E93E6'];
+const mix = (a, b, p) => a + (b - a) * Math.max(0, Math.min(1, p)), bow = p => Math.max(0, 4 * p * (1 - p)), px = v => v * 8.125, mid = s => 24 + Math.round(s.x / 8.125);
+const tick = (T, ms) => Math.floor(T / ms), cheer = (s, T, ms, h) => { s.f = 3; s.y = h * bow((T % ms) / ms); }, shiver = (s, T) => { s.x += tick(T, 80) % 2 ? 4 : -4; };
+const home = (p, s, T, ms = 350) => { s.x = mix(p.x0, 0, T / ms); };
+const hearts = (p, X, Y, n) => { for (let j = 0; j < n; j++) p.add({ x: px(X) + (Math.random() - 0.5) * 60, y: px(Y), vx: (Math.random() - 0.5) * 190, vy: -90 - Math.random() * 130, gy: 60, life: 1, s: 4, c: j % 2 ? '#E05FA5' : '#FFB3DA', k: 'heart' }); };
+
+// eat: a treat drops in and goes in four bites
+const eat = (art, say, crumbs) => ({ ms: 2500, icon: art, sound: 'snack', draw(p, T, s) {
+  const food = ART[art], w = food[0].length, { mouth, mx } = p.day.pet, bites = T < 800 ? 0 : Math.min(4, 1 + tick(T - 800, 260)), Y = p.P(222 - mouth) - 3;
+  home(p, s, T); const X = mid(s) + p.P(mx) - Math.floor(w / 2);
+  if (T < 420) { s.f = 3; s.sy = 1.1; } else if (T < 800) { s.f = 3; s.y = 18 * bow((T - 420) / 380); }
+  else if (T < 1840) { const q = ((T - 800) % 260) / 260; s.f = q < 0.5 ? 0 : 3; s.sy = q < 0.4 ? 0.84 : 1.06; s.sx = 2 - s.sy; s.say = 'nom nom'; } else { cheer(s, T - 1840, 330, 30); s.say = say; }
+  if (bites && T < 1840 && p.once('b' + bites)) p.burst(9, px(X + w / 2), px(Y + 3), crumbs, 170, { life: 0.5 });
+  if (bites < 4) s.over = () => p.picture(food, X, T < 420 ? Math.round(mix(-9, Y - 2, (T / 420) ** 2)) : Y - (T < 800 ? Math.round(6 * bow((T - 420) / 380)) : 0), [99, w - 3, Math.ceil(w / 2), 3][bites]);
+} });
+// open: a surprise drops down, shakes and bursts open
+const open3 = (art, icon, say, go) => ({ ms: 2900, icon, sound: 'open', draw(p, T, s) {
+  home(p, s, T, 300); s.x = mix(p.x0, -70, T / 350); const X = 30, w = ART[art][0].length, h = ART[art].length, fall = Math.min(1, T / 420), hop3 = T > 420 && T < 620 ? Math.round(3 * bow((T - 420) / 200)) : 0;
+  const wob = T > 750 && T < 1300 ? [-1, 0, 1, 0][tick(T, 80) % 4] : 0; s.f = T < 1300 ? 0 : 3; if (T > 600 && T < 1300) { s.lean = 1; s.sy = tick(T, 160) % 2 ? 0.9 : 1; s.say = '...?'; }
+  if (T >= 1300) { cheer(s, T - 1300, 400, 34); s.say = say; if (p.once('o')) go(p, X + w / 2, 28 - h); }
+  s.over = () => {
+    if (art !== 'gift' || T < 1300) return T < 1300 || art !== 'packet' ? p.picture(ART[art], X + wob, Math.round(mix(-h, 28 - h, fall * fall)) - hop3) : p.picture(ART.packet.slice(3), X, 22);
+    p.picture(ART.giftOpen, X, 22); const q = (T - 1300) / 700; if (q < 1) p.picture(ART.lid, X + Math.round(q * 9), Math.round(17 - 40 * bow(q * 0.6)));
+  };
+} });
+// ride: off one side and back in from the other
+const ride = (art, icon, say, trail, dy) => ({ ms: 3000, icon, sound: 'ride', draw(p, T, s) {
+  const lift = 34 + 8 * (tick(T, 240) % 2);
+  if (T < 400) { s.x = p.x0; s.y = mix(0, lift, T / 400); s.sy = T < 120 ? 0.8 : 1; } else if (T < 1250) { s.x = mix(p.x0, 340, ((T - 400) / 850) ** 2); s.y = lift; s.lean = 2; }
+  else if (T < 2450) { s.x = mix(-340, 0, 1 - (1 - (T - 1250) / 1200) ** 2); s.y = lift; s.lean = 1; } else { s.y = mix(lift, 0, (T - 2450) / 300); if (T > 2750 && p.once('d')) p.dust(195); }
+  s.f = 3; if (T > 300 && T < 2500) { s.say = say; p.add({ x: 195 + s.x - 90, y: 215 - s.y + Math.random() * 14, vx: -60 - Math.random() * 60, vy: (Math.random() - 0.5) * 30, gy: 40, life: 0.6, c: trail[tick(T, 80) % trail.length] }); }
+  if (T < 2650) s.over = () => p.picture(ART[art], mid(s) - 11, 28 - p.P(s.y) - dy);
+} });
+// sky: lanterns let go one by one
+const sky = { ms: 3300, icon: 'sky', sound: 'lanterns', draw(p, T, s) {
+  home(p, s, T); s.f = T > 500 ? 3 : 0; s.lean = T > 500 ? [-1, 0, 1, 0][tick(T, 320) % 4] : 0; s.say = T > 900 ? 'So pretty' : ''; s.y = T < 500 ? 24 * bow(T / 500) : 0;
+  s.over = () => [[2, 0], [38, 250], [10, 600], [32, 850], [21, 1150], [5, 1500], [41, 1750]].forEach(([X, at], j) => { const t = T - at; if (t > 0) p.picture(ART.sky, X + [0, 1, 1, 0][tick(t + j * 90, 300) % 4], Math.round(27 - t / 62)); });
+} };
+const ACTS = {
+  packet: open3('packet', 'packet', 'Huat ah!', (p, X, Y) => p.burst(34, px(X), px(Y), GOLD, 300, { life: 1.1 })),
+  crackers: { ms: 3000, icon: 'cracker', sound: 'crackers', draw(p, T, s) {
+    s.x = mix(p.x0, 60, T / 300); const left = Math.max(0, 8 - Math.max(0, tick(T - 500, 210))), X = 9;
+    if (T > 500 && left > 0) { s.f = 2; s.lean = 2; shiver(s, T); s.y = tick(T, 160) % 2 ? 8 : 0; s.say = 'Pop pop!'; for (let k = 0; k < 8 - left; k++) if (p.once('c' + k)) p.burst(9, px(X + 2), px(4 + (8 - k) * 2), ['#FFD9A0', '#D93A6A', '#FFFFFF'], 210, { life: 0.45 }); } else if (T > 500) { cheer(s, T, 380, 34); s.say = 'Again!'; if (p.once('end')) p.burst(26, px(X + 2), px(6), ['#D93A6A', '#FFB3DA', '#FFD9A0'], 260, { life: 0.9 }); }
+    s.over = () => {
+      p.ctx.fillStyle = COLS.k; p.ctx.fillRect(X + 1, 0, 3, 4); if (left) p.ctx.fillRect(X - 1, 3, 7, left * 2 + 2); p.ctx.fillStyle = COLS.g; p.ctx.fillRect(X + 2, 0, 1, 4 + left * 2);
+      for (let k = 0; k < left; k++) { p.ctx.fillStyle = k % 2 ? COLS.R : COLS.r; p.ctx.fillRect(X, 4 + k * 2, 2, 2); p.ctx.fillRect(X + 3, 4 + k * 2, 2, 2); }
+      if (T > 150 && left && T < 2200) p.shape(tick(T, 80) % 2 ? ['#..#..#', '.#.#.#.', '..###..', '#######', '..###..', '.#.#.#.', '#..#..#'] : ['..#..', '.###.', '#####', '.###.', '..#..'], px(X - (tick(T, 80) % 2 ? 1 : 0)), px(2 + left * 2), tick(T, 80) % 2 ? '#FFFFFF' : '#FFD9A0');
+    };
+  } },
+  lion: { ms: 3300, icon: 'lionIcon', sound: 'drums', draw(p, T, s) {
+    const b = tick(T - 400, 340), q = ((T - 400) % 340) / 340;
+    if (T < 400) { s.x = mix(p.x0, 0, T / 300); s.f = 3; } else if (T < 3060) { s.x = [0, -50, -90, -50, 0, 50, 90, 50][b % 8] + ([-50, -40, 40, 50, 50, 40, -40, -50][b % 8]) * q; s.y = 26 * bow(q); s.lean = [-1, 1][b % 2]; s.sy = q < 0.2 ? 0.8 : 1; s.f = 3; s.say = 'Dong dong chang!'; if (b % 2 === 0 && p.once('g' + b)) p.burst(6, 195 + s.x, 80, GOLD, 180, { life: 0.5 }); } else { s.x = 0; s.f = 3; }
+    const drop = T < 400 ? Math.round(mix(-22, 0, T / 400)) : 0;
+    s.over = () => p.picture(ART.lion, mid(s) - 10 + s.lean, 28 - p.day.pet.tall - p.P(s.y) - 3 + drop + (tick(T, 170) % 2 && T > 400 ? 1 : 0));
+  } },
+  fireworks: { ms: 3400, icon: 'rocket', sound: 'fireworks', draw(p, T, s) {
+    home(p, s, T); s.f = 3; s.sy = T < 300 ? 0.8 : 1;
+    const dark = Math.min(21, tick(Math.min(T, 3400 - T), 80) * 6); s.under = () => { for (let Y = 0; Y < dark; Y++) for (let X = 0; X < 48; X++) if (Y < dark - 4 || (X + Y) % 2) { p.ctx.fillStyle = Y < 14 ? '#2B2350' : '#3A2C7A'; p.ctx.fillRect(X, Y, 1, 1); } };
+    [[8, 7, 0], [39, 8, 550], [15, 4, 1100], [32, 5, 1500], [24, 6, 2000]].forEach(([X, Y, at], j) => {
+      const t = T - at; if (t < 0) return; if (t < 480) p.add({ x: px(X), y: px(mix(27, Y, t / 480)), life: 0.22, c: '#FFFFFF' });
+      else if (p.once('f' + j)) for (let k = 0; k < 30; k++) { const a = k * Math.PI / 15, v = [150, 100, 50][k % 3]; p.add({ x: px(X), y: px(Y), vx: Math.cos(a) * v, vy: Math.sin(a) * v, gy: 45, life: 0.95, c: [CANDY[j], j % 2 ? '#FFFFFF' : '#FFD9A0', CANDY[j]][k % 3] }); }
+    }); if (T > 700) { cheer(s, T - 700, 520, 26); s.say = T > 2500 ? 'Wow!' : 'Ooh...'; }
+  } },
+  choc: eat('choc', '<3', ['#8C5A86', '#C795BA', '#FFB3DA']),
+  balloon: { ms: 3500, icon: 'balloon', sound: 'float', draw(p, T, s) {
+    home(p, s, T); const up = T < 500 ? 0 : T < 2500 ? mix(0, 42, (T - 500) / 1500) : 0, pop = T > 2500;
+    if (!pop) { s.y = up; s.f = T > 500 ? 3 : 0; s.lean = T > 500 ? [-1, 0, 1, 0][tick(T, 240) % 4] : 0; s.x += T > 500 ? 24 * Math.sin((T - 500) / 420) : 0; s.say = T > 700 ? 'Wheee' : ''; }
+    else { const q = (T - 2500) / 330; s.y = Math.max(0, 42 * (1 - q * q)); s.f = q < 1 ? 2 : 3; s.sy = q > 1 && q < 1.5 ? 0.72 : 1; s.sx = 2 - s.sy; s.say = 'Pop!'; if (p.once('p')) { hearts(p, mid(s), 4, 12); p.burst(14, 195 + s.x, 40, ['#FF9FCF', '#FFFFFF'], 220, { life: 0.5 }); } if (q > 1 && p.once('d')) p.dust(195 + s.x); }
+    if (!pop) s.over = () => p.picture(ART.balloon, mid(s) + 2, Math.round(mix(-12, 23 - p.day.pet.tall - p.P(s.y), T / 500)));
+  } },
+  cupid: { ms: 2900, icon: 'bow', sound: 'arrow', draw(p, T, s) {
+    home(p, s, T, 300); const hit = T > 900;
+    if (!hit) { s.f = 0; } else if (T < 1100) { s.f = 2; s.x += 16; s.lean = 2; s.sx = 1.2; if (p.once('h')) hearts(p, mid(s), 15, 14); } else { cheer(s, T - 1100, 450, 30); s.lean = [-1, 1][tick(T, 225) % 2]; s.say = '(*o*)'; if (tick(T, 80) % 4 === 0) hearts(p, mid(s), 12, 1); }
+    if (!hit && T > 100) s.over = () => p.picture(ART.arrow, Math.round(mix(-14, 7, (T - 100) / 800)), 15);
+  } },
+  letter: open3('letter', 'letter', 'Ooh!', (p, X, Y) => hearts(p, X, Y, 18)),
+  yuan: eat('bowl', 'Sweet!', ['#FFFFFF', '#FFB3DA', '#A9D3FF']),
+  toss: { ms: 3200, icon: 'mandarin', sound: 'toss', draw(p, T, s) {
+    s.x = mix(p.x0, -75, T / 350); const n = Math.min(2, Math.max(0, tick(T - 400, 800))), t = T - 400 - n * 800, to = [33, 38, 43][n];
+    if (T > 400 && T < 2800) { s.f = t < 160 ? 2 : 3; s.sy = t < 160 ? 0.8 : 1.1; s.lean = t < 160 ? -2 : t < 400 ? 2 : 0; s.say = 'Splash!'; if (t > 620 && p.once('s' + n)) p.burst(12, px(to), px(26), WATER, 180, { life: 0.5 }); } else if (T >= 2800) { cheer(s, T - 2800, 400, 26); s.say = 'Good luck!'; }
+    s.over = () => { for (let k = 0; k < 3; k++) { const u = T - 400 - k * 800, X = [33, 38, 43][k]; if (u > 160 && u < 620) { const q = (u - 160) / 460; p.picture(ART.mandarin, Math.round(mix(mid(s) + 6, X - 2, q)), Math.round(mix(12, 24, q) - 12 * bow(q))); } else if (u >= 620) p.picture(ART.mandarin.slice(1), X - 3 + (k ? 1 : 0), 26 + tick(T + k * 200, 400) % 2); } };
+  } },
+  riddle: { ms: 3100, icon: 'riddle', sound: 'riddle', draw(p, T, s) {
+    s.x = mix(p.x0, -60, T / 350); const know = T > 1900;
+    if (!know) { s.f = tick(T, 700) % 2 ? 2 : 0; s.lean = T > 500 ? [-1, 1][tick(T, 700) % 2] : 0; s.say = T > 500 ? 'Hmm' + '.'.repeat(1 + tick(T, 300) % 3) : ''; } else { cheer(s, T - 1900, 400, 34); s.say = 'Aha!'; if (p.once('a')) p.burst(24, px(35), px(14), GOLD, 240, { life: 0.9 }); }
+    s.over = () => { const Y = Math.round(mix(-14, 6, T / 500)), X = 31 + (know ? 0 : [0, 0, 1, 1][tick(T, 260) % 4]); p.ctx.fillStyle = COLS.g; p.ctx.fillRect(X + 3, 0, 1, Math.max(0, Y)); p.picture(ART.lamp, X, Y); if (know && tick(T, 160) % 2) p.picture(ART.lamp.map(r => r.replace(/R/g, 'o')), X, Y); if (Y + 9 > 0) p.picture(know ? ART.riddle.map((r, j) => ['kkkkkkk', 'kwwwwwk', 'kwwwtwk', 'kwtwtwk', 'kwwtwwk', 'kwwwwwk', 'kkkkkkk'][j]) : ART.riddle, X, Y + 9); };
+  } },
+  sky,
+  zong: eat('zong', 'Yum!', ['#1FA6A8', '#FFD9A0', '#FFFFFF']),
+  drum: { ms: 3000, icon: 'drumIcon', sound: 'drumming', draw(p, T, s) {
+    s.x = mix(p.x0, -65, T / 350); const beats = [500, 800, 1100, 1250, 1400, 1700, 2000, 2150, 2300, 2600], n = beats.filter(b => T >= b).length, t = n ? T - beats[n - 1] : 999;
+    s.f = 3; s.lean = t < 90 ? 2 : 0; s.sy = t < 90 ? 0.8 : 1.06; if (t >= 90) s.y = 12 * bow(Math.min(1, (t - 90) / 150)); s.say = n ? ['Dong!', 'Dong dong!'][n % 2] : '';
+    if (n && p.once('d' + n)) for (const d of [-1, 1]) p.add({ x: px(34 + d * 5), y: px(16), vx: d * 90, vy: -130, life: 0.35, c: '#FFFFFF' });
+    s.over = () => { p.picture(ART.drum, 29, 19 + (t < 90 ? 1 : 0)); p.ctx.fillStyle = COLS.n; const D = t < 90 ? 0 : 3; for (let k = 0; k < 5; k++) p.ctx.fillRect(26 + k * 1 + (n % 2 ? 3 : 0), 14 - D + k, 1, 1); if (t < 160) { p.ctx.fillStyle = '#FFFFFF'; p.ctx.fillRect(27, 17, 1, 1); p.ctx.fillRect(41, 17, 1, 1); p.ctx.fillRect(34, 14, 1, 2); } };
+  } },
+  race: { ms: 3200, icon: 'oar', sound: 'race', draw(p, T, s) {
+    const on = T > 350 && T < 2700, q = tick(T, 160) % 4; home(p, s, T, 300); s.f = 3;
+    if (on) { s.lean = [2, 1, -1, 0][q]; s.x += [6, 0, -6, 0][q]; s.sy = q === 2 ? 0.9 : 1; s.say = 'Go go go!'; for (let j = 0; j < 2; j++) p.add({ x: px(30 + Math.random() * 12), y: px(26), vx: -330, vy: -60 - Math.random() * 130, gy: 420, life: 0.5, c: WATER[j] }); } else if (T >= 2700) { cheer(s, T - 2700, 500, 34); s.say = 'First!'; }
+    s.over = () => { if (!on) return; p.ctx.fillStyle = '#FFFFFF'; for (let j = 0; j < 5; j++) p.ctx.fillRect(47 - (tick(T, 40) * 3 + j * 23) % 60, 7 + j * 4, 5, 1); for (let k = 0; k < 10; k++) { const X = mid(s) + 7 + Math.round(k * [0.9, 0.3, -0.5, 0.2][q]), Y = 16 + k - (q === 3 ? 4 : 0); p.ctx.fillStyle = COLS.k; p.ctx.fillRect(X - 1, Y, k > 5 ? 5 : 3, 1); p.ctx.fillStyle = COLS.g; p.ctx.fillRect(X, Y, k > 5 ? 3 : 1, 1); } };
+  } },
+  splash: { ms: 2900, icon: 'splash', sound: 'splash', draw(p, T, s) {
+    home(p, s, T, 300); if (T < 250) { s.sy = 0.72; s.sx = 1.2; s.f = 2; } else if (T < 1000) { const q = (T - 250) / 750; s.y = 105 * bow(q); s.rot = 720 * q; s.f = 3; s.say = 'Cannonball!'; }
+    else if (T < 1700) { s.hide = true; s.say = 'Splash!'; if (p.once('w')) for (let j = 0; j < 60; j++) p.add({ x: 195 + (Math.random() - 0.5) * 120, y: 215, vx: (Math.random() - 0.5) * 300, vy: -130 - Math.random() * 270, gy: 520, life: 1, c: WATER[j % 3], s: j % 4 ? 8 : 16 }); s.over = () => { for (let j = 0; j < 3; j++) if (T > 1250) p.shape(['#'], px(20 + j * 4), px(25 - tick(T + j * 120, 120) % 4), '#FFFFFF'); }; }
+    else { const q = (T - 1700) / 350; s.y = q < 1 ? mix(-140, 0, q) : 24 * bow(((T - 2050) % 400) / 400); s.f = 3; s.say = 'Phew!'; if (p.once('u')) p.burst(14, 195, 212, WATER, 180, { life: 0.5 }); }
+  } },
+  cake: eat('cake', 'Mmm!', ['#FFD9A0', '#EFA07F', '#FFF3D6']),
+  rabbit: { ms: 3300, icon: 'rabbit', sound: 'rabbit', draw(p, T, s) {
+    home(p, s, T); const hops = [-8, 2, 24, 43, 56], n = Math.min(3, tick(T - 300, 620)), q = ((T - 300) % 620) / 620, live = T > 300 && T < 2780;
+    const X = live ? mix(hops[n], hops[n + 1], q) : -20, over = n === 1 || n === 2, H = [6, 15, 15, 7][n < 0 ? 0 : n];
+    s.f = T > 2200 ? 3 : 0; if (n === 1 && q > 0.7 || n === 2 && q < 0.3) { s.sy = 0.72; s.sx = 1.2; s.f = 2; } else if (live && n < 2) s.lean = -1; else if (T > 2200) { cheer(s, T - 2200, 370, 32); s.say = 'Boing!'; }
+    if (live) s.over = () => { const base = 28 - 9, top = 28 - p.day.pet.tall - 8, y0 = n === 2 ? top : base, y1 = n === 1 ? top : base; p.picture(ART.rabbit, Math.round(X) - 4, Math.round(mix(y0, y1, q) - (over ? 5 : H) * bow(q))); };
+  } },
+  moon: { ms: 3500, icon: 'moon', sound: 'moon', draw(p, T, s) {
+    home(p, s, T, 300); const q = (T - 300) / 2700; if (T < 300) { s.sy = 0.72; s.sx = 1.2; } else if (q < 1) { s.y = 84 * bow(q); s.x += 42 * Math.sin(q * Math.PI); s.rot = q > 0.3 && q < 0.7 ? 90 * tick((q - 0.3) * 2700, 270) : 0; s.f = 3; s.say = q > 0.25 && q < 0.8 ? 'Low gravity' : ''; if (tick(T, 80) % 2) p.add({ x: 195 + s.x + (Math.random() - 0.5) * 90, y: 215 - s.y, vy: 20, life: 0.7, c: GOLD[tick(T, 80) % 3] }); } else { if (p.once('d')) p.dust(195 + s.x); s.sy = T < 3150 ? 0.76 : 1; s.f = 3; }
+  } },
+  sweet: eat('sweet', 'Treat!', ['#8FE6E0', '#E05FA5', '#FFFFFF']),
+  spook: { ms: 3100, icon: 'ghost', sound: 'spook', draw(p, T, s) {
+    home(p, s, T); if (T > 350 && T < 2350) { s.f = 2; s.sy = 0.8; shiver(s, T); s.say = tick(T, 700) % 2 ? 'Eek!' : 'Oooooo'; } else if (T >= 2350) { cheer(s, T - 2350, 370, 26); s.say = 'Heh heh'; }
+    s.over = () => [[0, 4, 1], [450, 17, -1], [900, 9, 1]].forEach(([at, Y, d], j) => { const t = T - at - 200; if (t > 0 && t < 1500) p.picture(ART.ghost, Math.round(d > 0 ? mix(-8, 50, t / 1500) : mix(50, -8, t / 1500)), Y + [0, 1, 2, 1][tick(t + j * 90, 160) % 4]); });
+  } },
+  sheet: { ms: 3100, icon: 'bat', sound: 'boo', draw(p, T, s) {
+    home(p, s, T); const on = T > 500 && T < 2500, drop = Math.round(mix(-30, 0, T / 500));
+    if (on) { s.y = [8, 16, 24, 16][tick(T, 240) % 4]; if (T > 900) { s.say = 'BOO!'; if (T < 1250) s.y = 40; } s.x += 22 * Math.sin((T - 500) / 320); } else if (T >= 2500) { cheer(s, T - 2500, 300, 24); s.say = 'Ta-da!'; if (p.once('p')) p.burst(18, 195 + s.x, 130, ['#FFFFFF', '#C9B6FF'], 220, { life: 0.5 }); }
+    if (T < 2500) { s.hide = on; s.over = () => p.picture(ART.sheet, mid(s) - 9, 11 - p.P(s.y) + drop); }
+  } },
+  broom: ride('broom', 'broomIcon', 'Hee hee!', ['#C9B6FF', '#FFC9A3', '#8FE6E0'], 3),
+  tang: eat('bowl', 'So warm', ['#FFFFFF', '#FFB3DA', '#A9D3FF']),
+  juggle: { ms: 3200, icon: 'balls', sound: 'juggle', draw(p, T, s) {
+    home(p, s, T); s.f = 3; const live = T > 300 && T < 2700, top = 11; s.lean = live ? [-1, 1][tick(T, 300) % 2] : 0; s.sy = live && tick(T, 150) % 2 ? 0.92 : 1; s.say = live ? 'Hup hup!' : T > 2700 ? 'Caught it!' : '';
+    if (T > 2700 && p.once('e')) p.burst(20, 195, 80, ['#FFFFFF', '#FFB3DA', '#8FE6E0'], 230, { life: 0.7 }); if (T > 2700) cheer(s, T - 2700, 480, 24);
+    if (live) s.over = () => { for (let j = 0; j < 4; j++) { const q = ((T + j * 300) % 1200) / 1200, out = q < 0.65, u = out ? q / 0.65 : (q - 0.65) / 0.35, X = out ? mix(-10, 10, u) : mix(10, -10, u), Y = top + 1 - (out ? 11 : 3) * bow(u); p.picture(ART.ball.map(r => r.replace(/x/g, 'wpaw'[j])), Math.round(22 + X), Math.round(Y) - 3); } };
+  } },
+  tea: { ms: 3000, icon: 'tea', sound: 'tea', draw(p, T, s) {
+    s.x = mix(p.x0, -40, T / 350); const sip = T > 900 && T < 1700; s.f = T > 600 ? 2 : 0; s.sy = tick(T, 480) % 2 ? 0.92 : 1; if (sip) s.lean = 1; if (T > 1800) { s.say = 'Ahhh...'; s.f = 3; s.lean = [-1, 0, 1, 0][tick(T, 320) % 4]; }
+    if (T > 400 && tick(T, 80) % 3 === 0) p.add({ x: px(32 + Math.random() * 5), y: px(sip ? 14 : 20), vy: -55, vx: (Math.random() - 0.5) * 24, life: 1.1, c: '#FFFFFF' });
+    if (T > 1700 && p.once('w')) hearts(p, mid(s), 10, 5); s.over = () => p.picture(ART.tea.slice(3), sip ? 29 : 32, Math.round(T < 400 ? mix(-6, 22, (T / 400) ** 2) : sip ? 18 : 22));
+  } },
+  gather: { ms: 3300, icon: 'hug', sound: 'gather', draw(p, T, s) {
+    home(p, s, T, 400); s.f = 3; const inn = T < 1000 ? 240 - 120 * Math.min(1, Math.max(0, T - 200) / 800) : T < 2700 ? 120 : 120 + 130 * (T - 2700) / 600, hop3 = k => T < 1000 || T > 2700 ? 14 * bow(((T + k * 90) % 300) / 300) : 26 * bow(((T + k * 160) % 480) / 480);
+    s.twins = [[-inn, hop3(0)], [inn, hop3(2)]]; s.y = T > 1000 ? hop3(1) : 0; if (T > 900) s.say = T < 2700 ? 'All together!' : 'Bye bye!'; if (T > 1000 && T < 2600 && tick(T, 80) % 5 === 0) hearts(p, 14 + Math.random() * 20, 11, 1);
+  } },
+  cookie: eat('cookie', 'Ho ho!', ['#EFA07F', '#FFFFFF', '#E05FA5']),
+  snowfight: { ms: 3200, icon: 'snowball', sound: 'snowball', draw(p, T, s) {
+    s.x = mix(p.x0, -30, T / 350); const hits = [900, 1450], n = hits.filter(h => T >= h).length, t = n ? T - hits[n - 1] : 999;
+    if (t < 260) { s.f = 2; s.x -= 10; s.lean = -2; s.sx = 1.16; } else s.f = T > 1700 ? 3 : 0; if (n && p.once('h' + n)) p.burst(16, 195 + s.x + 40, 150, ['#FFFFFF', '#A9D3FF'], 210, { life: 0.6 }); if (n && T < 1900) s.say = n === 1 ? 'Hey!' : 'Oi!';
+    if (T > 1900) { const u = T - 1900; s.lean = u < 250 ? -2 : u < 500 ? 3 : 0; s.say = 'Take that!'; if (u > 700) cheer(s, u - 700, 300, 26); if (u > 760 && p.once('w')) p.burst(26, px(45), px(16), ['#FFFFFF', '#A9D3FF', '#E6DFFF'], 300, { life: 0.7 }); }
+    s.over = () => { hits.forEach(h => { const q = (T - h + 450) / 450; if (q > 0 && q < 1) p.picture(ART.snowball, Math.round(mix(49, mid(s) + 5, q)), Math.round(15 - 6 * bow(q))); }); const u = (T - 2150) / 510; if (u > 0 && u < 1) p.picture(ART.snowball, Math.round(mix(mid(s) + 6, 46, u)), Math.round(14 - 8 * bow(u))); };
+  } },
+  gift: open3('gift', 'gift', 'Yay!', (p, X, Y) => { p.burst(40, px(X), px(Y + 2), CANDY, 320, { life: 1.2 }); hearts(p, X, Y, 5); }),
+  sleigh: ride('sleigh', 'sleighIcon', 'Ho ho ho!', ['#FFFFFF', '#FFD9A0', '#A9D3FF'], 4),
+};
+// The four buttons of each festive day. The last one is the day's big trick.
+const PARTY = {
+  cny: [['Ang pow', 'packet'], ['Crackers', 'crackers'], ['Lion', 'lion'], ['Fireworks', 'fireworks']],
+  valentine: [['Choc', 'choc'], ['Letter', 'letter'], ['Cupid', 'cupid'], ['Balloon', 'balloon']],
+  chapgohmeh: [['Tangyuan', 'yuan'], ['Riddle', 'riddle'], ['Toss', 'toss'], ['Lanterns', 'sky']],
+  dragonboat: [['Zongzi', 'zong'], ['Drum', 'drum'], ['Race', 'race'], ['Dive', 'splash']],
+  midautumn: [['Mooncake', 'cake'], ['Rabbit', 'rabbit'], ['Lanterns', 'sky'], ['Moon hop', 'moon']],
+  halloween: [['Sweets', 'sweet'], ['Spook', 'spook'], ['Dress up', 'sheet'], ['Broom', 'broom']],
+  dongzhi: [['Tangyuan', 'tang'], ['Hot tea', 'tea'], ['Juggle', 'juggle'], ['Gather', 'gather']],
+  xmas: [['Cookie', 'cookie'], ['Snowball', 'snowfight'], ['Present', 'gift'], ['Sleigh', 'sleigh']],
+};
+// Pale things get a dark outline on their button, so that they show on the pale key.
+const PALE = ['sky', 'moon', 'ghost', 'snowball'];
+const outline = rows => { const at = (x, y) => (rows[y]?.[x] ?? '.') !== '.'; return Array.from({ length: rows.length + 2 }, (_, Y) => Array.from({ length: rows[0].length + 2 }, (_, X) => at(X - 1, Y - 1) ? rows[Y - 1][X - 1] : at(X - 2, Y - 1) || at(X, Y - 1) || at(X - 1, Y - 2) || at(X - 1, Y) ? 'k' : '.').join('')); };
+const icon = name => { const rows = PALE.includes(name) ? outline(ART[name]) : ART[name]; const w = Math.max(...rows.map(r => r.length)), n = Math.max(w, rows.length); let out = ''; rows.forEach((r, y) => [...r].forEach((c, x) => { if (COLS[c]) out += `<path fill="${COLS[c]}" d="M${x + Math.floor((n - w) / 2)} ${y + Math.floor((n - rows.length) / 2)}h1v1h-1z"/>`; })); return `<svg viewBox="0 0 ${n} ${n}" shape-rendering="crispEdges" aria-hidden="true">${out}</svg>`; };
 
 </script>
 <script>
@@ -404,6 +631,31 @@ const SCORE = {
   sneeze: () => [[0, 330, 440, 300, 0.3, 'triangle'], [640, 392, 660, 420, 0.35, 'triangle'], [1200, 380, 0.6, 3, 'noise'], [1200, 900, 120, 300, 0.45, 'square'], thud(1600)],
   dig: () => [...[240, 380, 520, 660, 840, 1000, 1160, 1320].map((t, i) => [t, 90, 0.4, 7 + (i % 2) * 4, 'noise']), [1440, 200, 1000, 200, 0.45, 'square'], thud(1840)],
 };
+// Festive days. Short new phrases, not songs.
+const drum = (at, v = 0.6) => [at, 170, 55, 130, v, 'triangle'], pop = (at, v = 0.45) => [at, 60, v, 2, 'noise'];
+Object.assign(SCORE, {
+  open: () => [land(400), ...[760, 920, 1080, 1220].map((t, i) => [t, 300 + i * 90, 360 + i * 90, 70, 0.35, 'square']), [1300, 160, 0.4, 3, 'noise'], ...run(1310, 75, [784, 988, 1175, 1319, 1568, 1976], 90, 0.42)],
+  crackers: () => [[100, 380, 0.15, 2, 'noise'], ...Array.from({ length: 16 }, (_, i) => pop(710 + i * 105, 0.26 + (i % 3) * 0.09)), [2180, 300, 0.42, 5, 'noise'], ...run(2300, 80, [784, 1047, 1319])],
+  drums: () => [...Array.from({ length: 8 }, (_, i) => drum(400 + i * 340)), ...Array.from({ length: 4 }, (_, i) => drum(570 + i * 680, 0.4)), ...Array.from({ length: 4 }, (_, i) => [740 + i * 680, 150, 0.22, 1, 'noise'])],
+  fireworks: () => [0, 550, 1100, 1500, 2000].flatMap((t, i) => [[t, 400 + i * 60, 1600, 440, 0.2, 'square'], [t + 480, 380, 0.45, 5, 'noise'], [t + 480, 300, 80, 200, 0.4, 'triangle']]),
+  float: () => [...run(500, 220, [392, 440, 523, 587, 659, 784, 880, 1047], 200, 0.35, 'triangle'), pop(2500, 0.6), [2510, 1200, 200, 300, 0.4, 'square'], thud(2830)],
+  arrow: () => [[100, 500, 0.15, 1, 'noise'], [100, 400, 1400, 780, 0.3, 'square'], [900, 200, 100, 90, 0.5, 'triangle'], ...run(980, 90, [659, 784, 988, 1319, 1568], 110, 0.4)],
+  lanterns: () => run(0, 330, [523, 659, 784, 1047, 880, 784, 1047, 1319], 300, 0.32, 'triangle'),
+  toss: () => [...[0, 1, 2].flatMap(i => [[560 + i * 800, 300, 900, 200, 0.35, 'square'], [1020 + i * 800, 220, 0.45, 4, 'noise']]), ...run(2820, 80, [784, 1047, 1319])],
+  riddle: () => [...[500, 850, 1200, 1550].map((t, i) => [t, i % 2 ? 330 : 392, i % 2 ? 330 : 392, 150, 0.35, 'triangle']), ...run(1900, 80, [784, 988, 1175, 1568], 100, 0.45)],
+  drumming: () => [500, 800, 1100, 1250, 1400, 1700, 2000, 2150, 2300, 2600].map(t => drum(t, 0.65)),
+  race: () => [...Array.from({ length: 7 }, (_, i) => drum(350 + i * 320, 0.5)), ...Array.from({ length: 14 }, (_, i) => [350 + i * 160, 90, 0.2, 5, 'noise']), ...run(2720, 80, [784, 988, 1175, 1568])],
+  splash: () => [[250, 300, 1100, 380, 0.4, 'square'], [630, 1100, 300, 360, 0.35, 'square'], [1000, 620, 0.6, 5, 'noise'], ...[1250, 1370, 1490].map(t => [t, 300, 600, 70, 0.3, 'triangle']), hop(1700), ...run(2060, 80, [784, 1047])],
+  rabbit: () => [...[300, 920, 1540, 2160].map((t, i) => [t, 330 + (i % 3) * 110, 990 + (i % 3) * 110, 180, 0.42, 'square']), land(1500), hop(2580)],
+  moon: () => [[300, 200, 800, 500, 0.35, 'triangle'], ...run(850, 190, [784, 988, 1175, 1480, 1568, 1480, 1175, 988], 170, 0.25, 'triangle'), [2450, 800, 200, 500, 0.35, 'triangle'], thud(3000)],
+  spook: () => [[200, 300, 620, 700, 0.35, 'triangle'], [900, 620, 280, 700, 0.35, 'triangle'], [1600, 350, 700, 600, 0.35, 'triangle'], ...run(2360, 90, [523, 494, 523])],
+  boo: () => [[0, 700, 250, 480, 0.3, 'triangle'], [900, 160, 420, 320, 0.55, 'square'], [900, 120, 0.35, 6, 'noise'], ...run(2510, 80, [659, 784, 1047])],
+  ride: () => [[0, 200, 700, 400, 0.35, 'square'], [400, 850, 0.22, 2, 'noise'], [1250, 900, 0.2, 2, 'noise'], ...run(500, 150, [784, 988, 1175, 988, 784, 988, 1175, 1568, 1175, 988, 784, 1175, 1568], 90, 0.3), thud(2760)],
+  juggle: () => [...run(300, 300, [523, 659, 784, 659, 587, 698, 880, 698], 110, 0.42), ...run(2700, 75, [784, 1047, 1319])],
+  tea: () => [land(400), [900, 350, 420, 180, 0.25, 'triangle'], [1150, 370, 440, 180, 0.25, 'triangle'], [1400, 390, 470, 180, 0.25, 'triangle'], ...run(1800, 200, [659, 523, 587, 784], 190, 0.35, 'triangle')],
+  gather: () => [...run(200, 150, [392, 440, 523, 587, 659], 120, 0.32), ...run(1000, 240, [784, 659, 784, 1047, 880, 784, 1047], 170, 0.4), [2700, 784, 392, 400, 0.3, 'triangle']],
+  snowball: () => [...[900, 1450].flatMap(t => [[t - 450, 900, 400, 430, 0.22, 'triangle'], [t, 160, 0.5, 4, 'noise']]), [2150, 400, 1000, 480, 0.3, 'square'], [2660, 260, 0.55, 5, 'noise'], ...run(2720, 80, [784, 1047, 1319])],
+});
 const LOUD = 0.4;
 
 class Sound {
@@ -455,6 +707,7 @@ function load(day) {
 function show(id, scroll) {
   const day = days.find(d => d.id === id) ?? days[0];
   today = day;
+  bar(day.scene);
   const swap = () => { if (today === day) { $('date').textContent = day.date; $('date').className = 'chip ' + (day.kind ?? ''); $('off').textContent = day.label ?? ''; $('off').className = 'off ' + (day.kind ?? ''); $('off').hidden = !day.label; pen.drawImage(day.images[0], 0, 0); pet.show(day, day.images[1]); } };
   if (day.images) swap(); else load(day).then(swap);
   [...$('list').querySelectorAll('.card:not(.closed)')].forEach((li, i) => {
@@ -555,6 +808,12 @@ document.addEventListener('visibilitychange', () => { if (document.hidden) sound
 $('mute').onclick = () => { sound.set(!sound.on); muted(); };
 muted();
 $('poke').onclick = () => pet.poke();
+// Festive days bring their own four buttons.
+const usual = [...$('bar').children];
+function bar(scene) {
+  if (PARTY[scene] && pet.night) $('lamp').click();
+  $('bar').replaceChildren(...PARTY[scene]?.map(([name, act]) => { const b = document.createElement('button'), s = document.createElement('span'); b.type = 'button'; b.dataset.act = act; b.innerHTML = icon(ACTS[act].icon); s.textContent = name; b.append(s); b.onclick = () => pet.start(act); return b; }) ?? usual);
+}
 for (const b of document.querySelectorAll('[data-do]')) b.onclick = () => pet.start(b.dataset.do);
 $('lamp').onclick = () => { pet.sleep(!pet.night); $('night').hidden = !pet.night; $('lamp').lastChild.textContent = pet.night ? 'Wake' : 'Sleep'; };
 clock(); setInterval(clock, 250);
