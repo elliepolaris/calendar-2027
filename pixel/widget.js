@@ -12,7 +12,7 @@ const SLOTS = {
 // Widget sizes by iPhone screen height, from Apple's Human Interface Guidelines (844 and 874 measured on a Home Screen): [small, medium width, large height].
 const PHONES = { 874: [161, 345, 360], 932: [170, 364, 382], 926: [170, 364, 382], 896: [169, 360, 379], 736: [159, 348, 357], 852: [158, 338, 354], 844: [162, 342, 358], 812: [155, 329, 345], 780: [155, 329, 345], 667: [148, 321, 324], 568: [141, 292, 311] };
 const DAY = 86400000;
-const CODE = 12; // raise together with "code" in info.json, so phones fetch the new version by themselves
+const CODE = 13; // raise together with "code" in info.json, so phones fetch the new version by themselves
 
 const files = FileManager.local();
 const folder = files.joinPath(files.documentsDirectory(), "pixel-calendar");
@@ -142,9 +142,9 @@ function addArrow(row, name, size, image, day, base) {
   box.size = new Size(size, size);
   if (image) box.backgroundImage = image; // as a background, the way the Small widget's working tap area is made
   box.addSpacer();
-  if (!day[name]) return;
+  // A grey arrow is a button too, and pickDay keeps it on the same day. Without an action, a tap on it would open the page.
   if (typeof box.setAction === "function") box.setAction(name === "prev" ? "Previous day" : "Next day", { id: name });
-  else box.url = pageUrl(base, day[name]); // older Scriptable: opens that day's page instead
+  else if (day[name]) box.url = pageUrl(base, day[name]); // older Scriptable: opens that day's page instead
 }
 
 // Medium is four solid tiles that cover the whole widget, each its own button: the two arrows, and "back to today" around them.
@@ -163,7 +163,7 @@ function addTiles(widget, picture, arrows, day, slots, scale, width, height) {
     tile.size = new Size(w, h);
     tile.backgroundImage = pen.getImage();
     tile.addSpacer();
-    const action = arrow && day[arrow] ? arrow : "today";
+    const action = arrow ?? "today";
     if (typeof tile.setAction === "function") tile.setAction({ prev: "Previous day", next: "Next day", today: "Back to today" }[action], { id: action });
   };
   const top = widget.addStack();
