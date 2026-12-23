@@ -12,7 +12,7 @@ const SLOTS = {
 // Widget sizes by iPhone screen height, from Apple's Human Interface Guidelines (844 and 874 measured on a Home Screen): [small, medium width, large height].
 const PHONES = { 874: [161, 345, 360], 932: [170, 364, 382], 926: [170, 364, 382], 896: [169, 360, 379], 736: [159, 348, 357], 852: [158, 338, 354], 844: [162, 342, 358], 812: [155, 329, 345], 780: [155, 329, 345], 667: [148, 321, 324], 568: [141, 292, 311] };
 const DAY = 86400000;
-const CODE = 11; // raise together with "code" in info.json, so phones fetch the new version by themselves
+const CODE = 12; // raise together with "code" in info.json, so phones fetch the new version by themselves
 
 const files = FileManager.local();
 const folder = files.joinPath(files.documentsDirectory(), "pixel-calendar");
@@ -177,8 +177,7 @@ function build(family, picture, arrows, day, base) {
   const widget = new ListWidget(), slots = SLOTS[family], [width, height] = widgetSize(family);
   widget.setPadding(0, 0, 0, 0);
   widget.backgroundColor = new Color("#3A2C7A");
-  // Only Large opens the page. iOS always starts Scriptable first, which then shows the tower itself or passes the link on to Safari.
-  if (family === "large") widget.url = pageUrl(base, day.id);
+  // Only Large opens the page. It has no link of its own: a link would open Safari and skip this script, whatever "When Interacting" says.
   const midnight = new Date();
   midnight.setHours(24, 0, 1, 0);
   widget.refreshAfterDate = new Date(Math.min(midnight.getTime(), Date.now() + (day.sealed ? 15 : 30) * 60000));
@@ -220,8 +219,10 @@ function build(family, picture, arrows, day, base) {
   return widget;
 }
 
-// Shows the tower inside Scriptable. Safari keeps what was opened to itself, but here the script can read it and save it for the widgets.
-async function playTower(url) {
+// Shows the page or the tower inside Scriptable. Safari may be limited on the phone, and it keeps what was opened in the tower to itself.
+// Here the script can read that and save it for the widgets.
+const NO_PAGE = `<meta name="viewport" content="width=device-width"><body style="margin:0;height:100vh;display:flex;align-items:center;justify-content:center;text-align:center;background:#3A2C7A;color:#FFE6F3;font:600 20px ui-monospace,monospace"><p>No internet.<br>Close this and try again later.</p>`;
+async function openPage(url) {
   const web = new WebView(), path = saved("tower.json");
   let playing = true, timer, last = JSON.stringify(getTower());
   const wait = () => new Promise(done => { timer = Timer.schedule(700, false, done); });
@@ -231,7 +232,11 @@ async function playTower(url) {
     const text = JSON.stringify({ open: [...new Set([...old.open, ...floors])].sort(), best: Math.max(old.best, Number(best) || 0) });
     if (text !== last) files.writeString(path, last = text);
   };
-  const loaded = web.loadURL(url).catch(error => console.log("No page: " + error));
+  const loaded = web.loadURL(url).catch(async error => {
+    console.log("No page: " + error);
+    const empty = await web.evaluateJavaScript("!document.body || !document.body.childElementCount").catch(() => true);
+    if (empty) await web.loadHTML(NO_PAGE);
+  });
   const closed = web.present(true).then(() => { playing = false; });
   await Promise.race([loaded, closed]);
   // Saved while the page is open, since a swipe to the Home Screen never closes it.
@@ -250,8 +255,7 @@ module.exports.run = async base => {
     const id = files.fileExists(path) ? pickDay(JSON.parse(files.readString(path)), "large").id : "";
     const buttons = typeof new ListWidget().addStack().setAction === "function" ? 1 : 0;
     const { open, best } = getTower(), url = `${pageUrl(base, id)}&b=${buttons}&open=${open.join(".")}&best=${best}`;
-    if (id[0] === "c") await playTower(url);
-    else Safari.open(url);
+    await openPage(url);
     return;
   }
   const family = SLOTS[config.widgetFamily] ? config.widgetFamily : "large";
