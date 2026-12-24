@@ -99,6 +99,15 @@ h1 { flex: 1; margin: 0; font-size: 26px; line-height: 40px; font-weight: 600; w
 </div>
 <ul id="list" aria-label="All days"></ul>
 <script>
+// Inside Scriptable this page has no web address, because Downtime blocks web addresses even in an allowed app.
+// So the widget script sends along what the page would load or remember (window.SENT), and reads back what changed. In a browser SENT is missing.
+const SENT = window.SENT_ALONG ?? null, ASK = new URLSearchParams(SENT ? SENT.ask : location.search);
+const store = SENT ? { getItem: k => SENT.kept[k] ?? null, setItem: (k, v) => { SENT.kept[k] = String(v); } } : { getItem: k => localStorage.getItem(k), setItem: (k, v) => localStorage.setItem(k, v) };
+// Goes to the other page: "tower" or "calendar".
+const leave = (to, instead) => { if (SENT) SENT.go = to; else location[instead ? 'replace' : 'assign'](to === 'tower' ? 'tower/' : '../'); };
+
+</script>
+<script>
 // The moving character on the opened page.
 // Retro rules: a 48 x 32 pixel screen, about 12 frames a second, whole pixels only, quarter turns only,
 // squash by taking out rows, and things blink out instead of fading.
@@ -659,8 +668,8 @@ Object.assign(SCORE, {
 const LOUD = 0.4;
 
 class Sound {
-  constructor() { this.on = true; try { this.on = localStorage.getItem('pixel-sound') !== 'off'; } catch {} }
-  set(on) { this.on = on; try { localStorage.setItem('pixel-sound', on ? 'on' : 'off'); } catch {} if (on) { this.wake(); this.play('hello'); } else this.hush(); }
+  constructor() { this.on = true; try { this.on = store.getItem('pixel-sound') !== 'off'; } catch {} }
+  set(on) { this.on = on; try { store.setItem('pixel-sound', on ? 'on' : 'off'); } catch {} if (on) { this.wake(); this.play('hello'); } else this.hush(); }
   // Phones allow sound only after a tap, so this is called from every tap.
   wake() {
     if (!this.on) return;
@@ -755,11 +764,10 @@ function fill(title, list, id) {
   id = days.some(d => d.id === id) ? id : days[0].id;
   $('title').textContent = title;
   $('list').replaceChildren(...list.map(d => days.includes(d) ? card(d) : closedCard(d)));
-  const query = new URLSearchParams(location.search);
-  if (query.has('v')) {
+  if (ASK.has('v')) {
     const note = document.createElement('li');
     note.id = 'version';
-    note.textContent = `Widget version ${parseInt(query.get('v'))}` + (query.has('b') ? `, buttons ${query.get('b') === '1' ? 'yes' : 'no'}` : '');
+    note.textContent = `Widget version ${parseInt(ASK.get('v'))}` + (ASK.has('b') ? `, buttons ${ASK.get('b') === '1' ? 'yes' : 'no'}` : '');
     $('list').append(note);
   }
   $('list').scrollTop = 0;
@@ -770,22 +778,23 @@ function fill(title, list, id) {
 let open = '';
 async function openMonth(month, id, newest) {
   const first = INFO.first.slice(0, 7), key = 'pixel-' + month, name = MONTHS[+month.slice(5) - 1] + ' ' + month.slice(0, 4);
-  let kept = null; try { kept = localStorage.getItem(key); } catch {}
+  let kept = SENT?.months[month] ?? null; if (!SENT) try { kept = store.getItem(key); } catch {}
   open = month;
   $('title').textContent = name;
   for (const [button, by, end] of [['back', -1, first], ['forward', 1, newest]]) {
     const tower = by < 0 && month === end; // before the first month is the countdown tower
     $(button).hidden = month === end && !(tower && INFO.countdown);
-    $(button).onclick = () => { if (tower) location.href = 'tower/'; else openMonth(step(month, by), '', newest); };
+    $(button).onclick = () => { if (tower) leave('tower'); else openMonth(step(month, by), '', newest); };
   }
   // Shows the copy kept on this phone straight away, then checks for a newer one.
   if (kept) fill(name, JSON.parse(kept), id);
+  if (kept && SENT) return; // the widget script checks for newer ones
   try {
-    const answer = await fetch(`m/${month}.json`, { cache: 'no-cache' }), text = await answer.text();
+    const answer = await fetch(`${SENT?.base ?? ''}m/${month}.json`, { cache: 'no-cache' }), text = await answer.text();
     if (!answer.ok) throw new Error(answer.status);
     if (text === kept) return;
     const list = JSON.parse(text);
-    try { localStorage.setItem(key, text); } catch {}
+    if (SENT) SENT.months[month] = text; else try { store.setItem(key, text); } catch {}
     if (open === month) fill(name, list, kept ? today.id : id);
   } catch {
     if (!kept && open === month) { $('title').textContent = 'NO INTERNET'; $('date').textContent = 'Try again later'; }
@@ -793,16 +802,16 @@ async function openMonth(month, id, newest) {
 }
 // The widget sends along the floors opened in the countdown tower, because this page can't see what was kept inside Scriptable.
 function keepTower() {
-  const query = new URLSearchParams(location.search), sent = (query.get('open') ?? '').split('.').filter(id => /^c\d\d$/.test(id));
+  const sent = (ASK.get('open') ?? '').split('.').filter(id => /^c\d\d$/.test(id));
   try {
-    if (sent.length) localStorage.setItem('tower-open', JSON.stringify([...new Set([...JSON.parse(localStorage.getItem('tower-open') ?? '[]'), ...sent])]));
-    if (+query.get('best') > +localStorage.getItem('tower-echo')) localStorage.setItem('tower-echo', +query.get('best'));
+    if (sent.length) store.setItem('tower-open', JSON.stringify([...new Set([...JSON.parse(store.getItem('tower-open') ?? '[]'), ...sent])]));
+    if (+ASK.get('best') > +store.getItem('tower-echo')) store.setItem('tower-echo', +ASK.get('best'));
   } catch {}
 }
 function start(again) {
   const date = opened = dateOf(new Date());
-  const asked = again ? '' : new URLSearchParams(location.search).get('d') ?? '';
-  if (date < INFO.first && date >= INFO.countdown) return location.replace('tower/');
+  const asked = again ? '' : ASK.get('d') ?? '';
+  if (date < INFO.first && date >= INFO.countdown) return leave('tower', true);
   if (date < INFO.first) return fill('SAMPLE DAYS', SAMPLES, asked);
   const newest = date > INFO.last ? INFO.last : date, year = INFO.first.slice(0, 4);
   let day = /^\d{4}$/.test(asked) ? `${year}-${asked.slice(0, 2)}-${asked.slice(2)}` : newest;
@@ -830,3 +839,4 @@ start();
 </script>
 </body>
 </html>
+<!-- page fbd6818e -->

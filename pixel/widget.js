@@ -12,7 +12,7 @@ const SLOTS = {
 // Widget sizes by iPhone screen height, from Apple's Human Interface Guidelines (844 and 874 measured on a Home Screen): [small, medium width, large height].
 const PHONES = { 874: [161, 345, 360], 932: [170, 364, 382], 926: [170, 364, 382], 896: [169, 360, 379], 736: [159, 348, 357], 852: [158, 338, 354], 844: [162, 342, 358], 812: [155, 329, 345], 780: [155, 329, 345], 667: [148, 321, 324], 568: [141, 292, 311] };
 const DAY = 86400000;
-const CODE = 13; // raise together with "code" in info.json, so phones fetch the new version by themselves
+const CODE = 14; // raise together with "code" in info.json, so phones fetch the new version by themselves
 
 const files = FileManager.local();
 const folder = files.joinPath(files.documentsDirectory(), "pixel-calendar");
@@ -31,9 +31,10 @@ const recent = (path, minutes) => {
   return age >= 0 && age < minutes * 60000; // a date in the future (clock set back) does not count
 };
 
+const readInfo = () => files.fileExists(saved("info.json")) ? JSON.parse(files.readString(saved("info.json"))) : null;
 async function getInfo(base, quick) {
   const path = saved("info.json");
-  if (quick && files.fileExists(path)) return JSON.parse(files.readString(path));
+  if (quick && files.fileExists(path)) return readInfo();
   try {
     const request = new Request(`${base}info.json?t=${Date.now()}`);
     request.timeoutInterval = 8;
@@ -42,7 +43,7 @@ async function getInfo(base, quick) {
   } catch (error) {
     console.log("Offline: " + error);
   }
-  return files.fileExists(path) ? JSON.parse(files.readString(path)) : null;
+  return readInfo();
 }
 
 // Saves a newer version of this file for the next run. Returns true if there was one.
@@ -86,11 +87,56 @@ async function getPicture(base, name, version) {
   return path && files.readImage(path);
 }
 
-// The countdown floors opened so far, and the best Echo score, as last seen on the tower page.
+// A page's HTML, kept on the phone so it opens at once and without internet. Downloaded again only when info.json names a newer one.
+async function getPage(base, name, info) {
+  const path = saved(`page-${name}.html`), mark = `<!-- page ${info?.pages?.[name]} -->`, old = files.fileExists(path) ? files.readString(path) : null;
+  if (old?.includes(mark)) return old;
+  try {
+    const request = new Request(`${base}${name === "tower" ? "tower/" : ""}index.html?t=${Date.now()}`);
+    request.timeoutInterval = 10;
+    const html = await request.loadString();
+    if (request.response.statusCode !== 200 || !html.includes("</html>")) return old;
+    files.writeString(path, html);
+    return html;
+  } catch (error) {
+    console.log("No page: " + error);
+    return old;
+  }
+}
+// The days of one month, as text, kept in the same way. Returns null if there is none yet.
+async function getMonth(base, month, info) {
+  const version = info?.months?.[month], path = saved(`month-${month}-${version}.json`);
+  if (!version) return null;
+  if (files.fileExists(path)) return files.readString(path);
+  try {
+    const request = new Request(`${base}m/${month}.json?v=${version}`);
+    request.timeoutInterval = 10;
+    const text = await request.loadString();
+    if (request.response.statusCode !== 200) return null;
+    JSON.parse(text);
+    files.writeString(path, text);
+    return text;
+  } catch (error) {
+    console.log("No month: " + error);
+    return null;
+  }
+}
+const monthOf = date => `${date.getFullYear()}-${two(date.getMonth() + 1)}`;
+
+// What the pages remember: the countdown floors opened so far, the best Echo score, and the sound setting.
 // Without a file yet: the first floor was played before the phone could save it here.
 function getTower() {
   const path = saved("tower.json");
   return files.fileExists(path) ? JSON.parse(files.readString(path)) : { open: ["c23"], best: 0 };
+}
+// Adds what a page has kept. An opened floor stays open, and a best score never goes down.
+function keepTower(kept) {
+  const old = getTower();
+  let floors = [];
+  try { floors = JSON.parse(kept["tower-open"] ?? "[]").filter(id => /^c\d\d$/.test(id)); } catch (error) { console.log("Not a list: " + error); }
+  const sound = kept["pixel-sound"] ?? old.sound;
+  const text = JSON.stringify({ open: [...new Set([...old.open, ...floors])].sort(), best: Math.max(old.best, Number(kept["tower-echo"]) || 0), ...(sound && { sound }) });
+  if (text !== JSON.stringify(old)) files.writeString(saved("tower.json"), text);
 }
 
 // The day to show: today, moved by the arrows. A move lasts until midnight. Days after today stay closed.
@@ -219,26 +265,48 @@ function build(family, picture, arrows, day, base) {
   return widget;
 }
 
-// Shows the page or the tower inside Scriptable. Safari may be limited on the phone, and it keeps what was opened in the tower to itself.
-// Here the script can read that and save it for the widgets.
 const NO_PAGE = `<meta name="viewport" content="width=device-width"><body style="margin:0;height:100vh;display:flex;align-items:center;justify-content:center;text-align:center;background:#3A2C7A;color:#FFE6F3;font:600 20px ui-monospace,monospace"><p>No internet.<br>Close this and try again later.</p>`;
-async function openPage(url) {
-  const web = new WebView(), path = saved("tower.json");
-  let playing = true, timer, last = JSON.stringify(getTower());
-  const wait = () => new Promise(done => { timer = Timer.schedule(700, false, done); });
+// Puts everything a page needs into its HTML: what was asked for, what it remembers, and the month it opens on.
+async function makePage(base, name, info, id) {
+  const now = monthOf(new Date()), asked = /^\d{4}$/.test(id) ? `${info?.first.slice(0, 4)}-${id.slice(0, 2)}` : now;
+  const month = info?.months?.[asked] ? asked : info?.last.slice(0, 7);
+  const [html, days] = await Promise.all([getPage(base, name, info), name === "calendar" && now >= (info?.first.slice(0, 7) ?? "") ? getMonth(base, month, info) : null]);
+  if (!html) return NO_PAGE;
+  const { open, best, sound } = getTower(), buttons = typeof new ListWidget().addStack().setAction === "function" ? 1 : 0;
+  const sent = { base, ask: `?d=${id.replace("-open", "")}&v=${CODE}&b=${buttons}`, kept: { "tower-open": JSON.stringify(open), "tower-echo": String(best), ...(sound && { "pixel-sound": sound }) }, months: days ? { [month]: days } : {}, go: null };
+  return html.replace("<head>", () => `<head><script>window.SENT_ALONG=${JSON.stringify(sent).replace(/</g, "\\u003c")}</script>`);
+}
+// Until version 13 the pages had a web address, and the sound setting was kept under it. Fetched once; nothing of it is shown.
+async function moveIn(base, web) {
+  const done = saved("moved-in.json");
+  if (files.fileExists(done)) return;
+  const old = new WebView();
+  await old.loadURL(`${base}info.json`);
+  const kept = JSON.parse(await old.evaluateJavaScript(`JSON.stringify({ "tower-open": localStorage.getItem("tower-open"), "tower-echo": localStorage.getItem("tower-echo"), "pixel-sound": localStorage.getItem("pixel-sound") })`));
+  if (getTower().sound) kept["pixel-sound"] = null; // chosen again since
+  keepTower(kept);
+  files.writeString(done, "{}");
+  if (kept["pixel-sound"] === "off") await web.evaluateJavaScript("sound.set(false); muted(); 0");
+}
+// Shows the calendar or the tower inside Scriptable, without a web address: with one, Downtime would block it, even though Scriptable is allowed.
+// The page can't load or keep things by itself then, so this script hands it everything and saves what it changes.
+async function openPage(base, info, id) {
+  const web = new WebView(), today = monthOf(new Date());
+  let playing = true, timer, given = [];
+  const wait = () => new Promise(done => { timer = Timer.schedule(200, false, done); });
+  const show = async (name, id) => { given = name === "calendar" ? Object.keys(info?.months ?? {}).filter(month => month <= today).sort().reverse() : []; await web.loadHTML(await makePage(base, name, info, id)); };
   const save = async () => {
-    const [open, best] = JSON.parse(await web.evaluateJavaScript(`JSON.stringify([localStorage.getItem("tower-open"), localStorage.getItem("tower-echo")])`));
-    const old = getTower(), floors = JSON.parse(open ?? "[]").filter(id => /^c\d\d$/.test(id));
-    const text = JSON.stringify({ open: [...new Set([...old.open, ...floors])].sort(), best: Math.max(old.best, Number(best) || 0) });
-    if (text !== last) files.writeString(path, last = text);
+    const seen = JSON.parse(await web.evaluateJavaScript(`JSON.stringify(window.SENT_ALONG ? { kept: SENT_ALONG.kept, go: SENT_ALONG.go } : null)`));
+    if (!seen) return;
+    keepTower(seen.kept);
+    if (seen.go) return show(seen.go, "");
+    // The other months follow one by one, so the page is there first and the month arrows need no waiting.
+    const month = given.shift(), days = month && await getMonth(base, month, info);
+    if (days) await web.evaluateJavaScript(`SENT_ALONG.months[${JSON.stringify(month)}] ??= ${JSON.stringify(days)}; 0`);
   };
-  const loaded = web.loadURL(url).catch(async error => {
-    console.log("No page: " + error);
-    const empty = await web.evaluateJavaScript("!document.body || !document.body.childElementCount").catch(() => true);
-    if (empty) await web.loadHTML(NO_PAGE);
-  });
+  await show(id[0] === "c" ? "tower" : "calendar", id);
   const closed = web.present(true).then(() => { playing = false; });
-  await Promise.race([loaded, closed]);
+  moveIn(base, web).catch(error => console.log("Not moved yet: " + error));
   // Saved while the page is open, since a swipe to the Home Screen never closes it.
   while (playing) {
     try { await Promise.race([save(), closed]); } catch (error) { console.log("Not ready: " + error); }
@@ -250,12 +318,9 @@ async function openPage(url) {
 module.exports.run = async base => {
   if (!files.fileExists(folder)) files.createDirectory(folder, true);
   if (!config.runsInWidget) {
-    // Opened in Scriptable itself, by a tap or by hand: go straight on to the page. What was opened in the tower goes along, for the page to show.
-    const path = saved("info.json");
-    const id = files.fileExists(path) ? pickDay(JSON.parse(files.readString(path)), "large").id : "";
-    const buttons = typeof new ListWidget().addStack().setAction === "function" ? 1 : 0;
-    const { open, best } = getTower(), url = `${pageUrl(base, id)}&b=${buttons}&open=${open.join(".")}&best=${best}`;
-    await openPage(url);
+    // Opened in Scriptable itself, by a tap or by hand: go straight on to the page.
+    const info = await getInfo(base, Boolean(readInfo()?.pages));
+    await openPage(base, info, info ? pickDay(info, "large").id : "");
     return;
   }
   const family = SLOTS[config.widgetFamily] ? config.widgetFamily : "large";
@@ -280,4 +345,8 @@ module.exports.run = async base => {
   const names = day.near.map(id => id + SLOTS[family].key + ".png");
   if (SLOTS[family].arrow) for (const name of ["prev", "next", "prev-off", "next-off"]) names.push(`${name}-${SLOTS[family].key}.png`);
   await Promise.all(names.map(name => savePicture(base, name, info.pictures)));
+  // And the page itself, so a tap opens it at once.
+  const now = new Date(), next = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1);
+  await getPage(base, monthOf(now) < info.first.slice(0, 7) ? "tower" : "calendar", info);
+  for (const month of new Set([monthOf(now), monthOf(next)])) await getMonth(base, month, info);
 };
