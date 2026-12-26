@@ -7,7 +7,7 @@
   "body": "When hurt or starving, the immortal jellyfish can turn back into a baby polyp and start over.",
   "pet": {
    "move": "swim",
-   "trick": "poof",
+   "trick": "scramble",
    "say": "Respawned!",
    "cut": [
     4,
@@ -49,7 +49,7 @@
   "body": "Sci-fi legend Isaac Asimov never knew his real one. 2 January was just the latest it could be.",
   "pet": {
    "move": "hop",
-   "trick": "zap",
+   "trick": "magnet",
    "say": "Beep boop!",
    "cut": [
     2,
@@ -133,8 +133,8 @@
   "body": "Bored of marking exams, Tolkien scrawled The Hobbit's first line on a blank page. No idea why.",
   "pet": {
    "move": "hop",
-   "trick": "poof",
-   "say": "Knock knock!",
+   "trick": "shrink",
+   "say": "Hobbit size!",
    "cut": [
     15,
     3,
@@ -216,7 +216,7 @@
   "body": "Charli XCX told Vogue Singapore it was meant to be \"an offensive, off-trend shade of green\".",
   "pet": {
    "move": "hop",
-   "trick": "clone",
+   "trick": "melt",
    "say": "Squish!",
    "cut": [
     6,
@@ -258,8 +258,8 @@
   "body": "On 7 January 1610 he saw three \"stars\" beside Jupiter. They turned out to be moons.",
   "pet": {
    "move": "float",
-   "trick": "spin",
-   "say": "So dizzy!",
+   "trick": "yoyo",
+   "say": "Round and round",
    "cut": [
     14,
     3,
@@ -342,8 +342,8 @@
   "body": "Sokka reviews cactus juice. Do not trust this review. (Avatar: The Last Airbender)",
   "pet": {
    "move": "hop",
-   "trick": "spin",
-   "say": "Spiky!",
+   "trick": "flower",
+   "say": "Not a spike!",
    "cut": [
     3,
     11,
@@ -384,8 +384,8 @@
   "body": "As a boy, its creator climbed a mountain and found a big lake near the top. It inspired the game.",
   "pet": {
    "move": "hop",
-   "trick": "bubble",
-   "say": "Splash!",
+   "trick": "fish",
+   "say": "Got one!",
    "cut": [
     4,
     14,
@@ -506,8 +506,8 @@
   "body": "An octopus has three hearts, but its heartbeat can stop for a moment mid-swim. Nobody is sure why.",
   "pet": {
    "move": "swim",
-   "trick": "ink",
-   "say": "Splat!",
+   "trick": "stone",
+   "say": "Just a rock",
    "cut": [
     5,
     4,
@@ -546,8 +546,8 @@
   "body": "On 14 January 2005, a probe landed on this moon of Saturn and sent back data for over an hour.",
   "pet": {
    "move": "float",
-   "trick": "rocket",
-   "say": "Blast off!",
+   "trick": "umbrella",
+   "say": "Methane rain!",
    "cut": [
     4,
     15,
@@ -586,8 +586,8 @@
   "body": "Avatar's creators first pictured a muscular teenage boy. The head writer talked them out of it.",
   "pet": {
    "move": "tumble",
-   "trick": "dig",
-   "say": "Peekaboo!",
+   "trick": "weight",
+   "say": "So strong!",
    "cut": [
     8,
     6,
@@ -665,8 +665,8 @@
   "body": "Wombats leave the cubes on rocks and logs as messages for other wombats. Basically texting.",
   "pet": {
    "move": "hop",
-   "trick": "dig",
-   "say": "Peekaboo!",
+   "trick": "blocks",
+   "say": "Cubes!",
    "cut": [
     13,
     5,
@@ -705,8 +705,8 @@
   "body": "One Season 2 scene was hand-drawn in charcoal. Its co-creator said that one was really hard.",
   "pet": {
    "move": "hop",
-   "trick": "ink",
-   "say": "Smudge!",
+   "trick": "shadow",
+   "say": "Shadow art",
    "cut": [
     4,
     12,
@@ -745,8 +745,8 @@
   "body": "New Horizons took off in 2006 with ashes of Pluto's finder. Seven months later, it wasn't a planet.",
   "pet": {
    "move": "float",
-   "trick": "sneeze",
-   "say": "Brrr-choo!",
+   "trick": "freeze",
+   "say": "Brrr!",
    "cut": [
     12,
     4,
@@ -785,7 +785,7 @@
   "body": "Nesting chinstrap penguins sleep about 4 seconds at a time, over 10,000 times a day. (-_-) zzz",
   "pet": {
    "move": "sleep",
-   "trick": "bubble",
+   "trick": "cloud",
    "say": "Five more naps",
    "cut": [
     11,
@@ -825,8 +825,8 @@
   "body": "\"Stay alive.\" Then he laughs. Very helpful. (The Hunger Games)",
   "pet": {
    "move": "hop",
-   "trick": "rocket",
-   "say": "Whoosh!",
+   "trick": "disguise",
+   "say": "Nobody here",
    "cut": [
     2,
     1,
@@ -907,7 +907,7 @@
   "body": "The whole singing-contest nightmare fits in 12 short episodes, released over nearly three years.",
   "pet": {
    "move": "float",
-   "trick": "sing",
+   "trick": "ceiling",
    "say": "Zorp zorp",
    "cut": [
     14,
@@ -988,7 +988,7 @@
   "pet": {
    "move": "hop",
    "trick": "dig",
-   "say": "Peekaboo!",
+   "say": "Space loot!",
    "cut": [
     14,
     15,
@@ -1067,7 +1067,7 @@
   "body": "Steven Universe borrowed from Bauhaus art: Garnet is a square, Amethyst a circle, Pearl a cone.",
   "pet": {
    "move": "hop",
-   "trick": "clone",
+   "trick": "rainbow",
    "say": "Sparkle!",
    "cut": [
     7,
@@ -1107,8 +1107,8 @@
   "body": "The film's writer made up his own slang so it would feel timeless. The musical came later.",
   "pet": {
    "move": "tumble",
-   "trick": "spin",
-   "say": "Whirl!",
+   "trick": "swing",
+   "say": "Wheee!",
    "cut": [
     6,
     5,
@@ -1147,8 +1147,8 @@
   "body": "A co-worker wore a ladybug top, sticky-note jokes followed, and a superhero was born.",
   "pet": {
    "move": "hop",
-   "trick": "poof",
-   "say": "Lucky!",
+   "trick": "paper",
+   "say": "Flat as a tee",
    "cut": [
     6,
     4,
@@ -1187,8 +1187,8 @@
   "body": "When Perseus beheaded Medusa, out sprang Pegasus the winged horse and his brother, Chrysaor.",
   "pet": {
    "move": "hop",
-   "trick": "rocket",
-   "say": "Fly!",
+   "trick": "skate",
+   "say": "Horsepower!",
    "cut": [
     13,
     3,
@@ -1227,8 +1227,8 @@
   "body": "It was squeezed into about 300 bytes at the very end, after the team was told not to touch a thing.",
   "pet": {
    "move": "hop",
-   "trick": "zap",
-   "say": "Glitch!",
+   "trick": "level",
+   "say": "Level up!",
    "cut": [
     13,
     15,
