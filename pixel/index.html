@@ -26,7 +26,7 @@ h1 { flex: 1; margin: 0; font-size: 26px; line-height: 40px; font-weight: 600; w
 #stage { flex: none; position: relative; width: 100%; height: calc(260 * var(--u)); overflow: hidden; background: #3A2C7A; }
 #stage canvas, #night { position: absolute; inset: 0; width: 100%; height: 100%; image-rendering: pixelated; }
 #night { background: #1B1640; opacity: 0.6; }
-#say { position: absolute; right: 14px; top: 64px; max-width: calc(104 * var(--u)); padding: 7px 9px; background: var(--paper); --c: var(--ink); font-size: 17px; line-height: 1.1; font-weight: 600; text-align: center; }
+#say { position: absolute; right: 14px; top: 64px; max-width: calc(106 * var(--u)); padding: 7px 8px; background: var(--paper); --c: var(--ink); font-size: 17px; line-height: 1.1; font-weight: 600; text-align: center; }
 #bar { flex: none; display: flex; gap: 14px; padding: 15px 19px; background: #D6CBFA; }
 #bar button { flex: 1; height: 58px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 5px; background: var(--paper); --c: var(--ink); font-size: 15px; line-height: 1; font-weight: 600; touch-action: manipulation; }
 #bar svg { width: 27px; height: 27px; }
@@ -48,6 +48,8 @@ h1 { flex: 1; margin: 0; font-size: 26px; line-height: 40px; font-weight: 600; w
 .off { padding: 4px 8px; font-size: 14px; line-height: 1; font-weight: 600; white-space: nowrap; }
 .card .off { align-self: flex-start; }
 .card .off:not(.public, .school) { padding: 0; color: #5B35B0; }
+#say.left { left: 14px; right: auto; top: 114px; }
+#say.above { right: auto; top: 13px; transform: translateX(-50%); }
 #clock { right: 18px; width: 104px; background: var(--ink); color: var(--aqua); --c: var(--aqua); }
 #mute { left: 18px; top: 65px; z-index: 2; width: 44px; height: 40px; background: var(--paper); }
 #mute svg { width: 27px; fill: var(--ink); }
@@ -119,8 +121,8 @@ const BALL = ['..kkk..', '.kwatk.', 'kwaattk', 'kaattpk', 'kattppk', '.ktppk.', 
 const BALLTURN = [...BALL[0]].map((_, c) => [...BALL].reverse().map(r => r[c]).join(''));
 const HEART = ['.#.#.', '#####', '.###.', '..#..'], NOTE = ['..##', '..#.', '..#.', '###.', '###.'], BOLT = ['..##', '.##.', '####', '..#.', '.#..'];
 const CHUTE = ['....kkkkk....', '..kkpppwakk..', '.kpppppwaaak.', 'kppplllwwaaak', 'kkkkkkkkkkkkk', '.k.........k.', '..k.......k..'];
-const TRICK_TIME = { ink: 3500, bubble: 3300, roll: 2700, spin: 2700, rocket: 3200, poof: 2500, zap: 2700, clone: 3100, sing: 3000, sneeze: 2700, dig: 2700 };
-const TIME = { hello: 900, hearts: 1100, dizzy: 1500, flip: 1100, dash: 1500, snack: 2500, play: 2700 };
+const TRICK_TIME = { ink: 3500, bubble: 3300, roll: 2700, spin: 2700, rocket: 3200, poof: 2500, zap: 2700, clone: 3100, sing: 3000, sneeze: 2700 };
+const TIME = { hello: 900, dizzy: 1500, snack: 2500, play: 2700 };
 // Festive days: what drifts through the air (every so many frames) and what a poke sends flying. In pixels and frames: [x, y, vx, vy, pull, life].
 const R = n => Math.floor(Math.random() * n), PEACH = '#FFD9A0', CREAM = '#FFF3D6';
 const BITS = { dot: ['#'], drop: ['#', '#'], petal: ['##', '#.'], ball: ['##', '##'], plus: ['.#.', '###', '.#.'], bats: ['.#.#.', '#####', '#.#.#'], candy: ['###.', '.###'], love: ['#.#', '###', '.#.'] };
@@ -138,7 +140,7 @@ const FRAME = 80, GROUND = 28;
 
 class Pet {
   constructor(canvas, tell) {
-    this.canvas = canvas; this.ctx = canvas.getContext('2d'); this.tell = tell; this.said = '';
+    this.canvas = canvas; this.ctx = canvas.getContext('2d'); this.tell = tell; this.said = ''; this.wordSide = 'right';
     this.still = matchMedia('(prefers-reduced-motion: reduce)').matches;
     this.night = false; this.pokes = 0; this.last = 0; this.day = null; this.poses = new Map();
     const loop = now => { requestAnimationFrame(loop); const q = Math.floor(now / FRAME) * FRAME; if (q !== this.last) this.draw(q); };
@@ -157,7 +159,7 @@ class Pet {
     if (act === 'trick') this.roll = 1 + Math.floor(Math.random() * 6);
     this.heard?.(act === 'trick' ? this.day.pet.trick : ACTS[act]?.sound ?? act);
   }
-  poke() { this.start(['hearts', 'dizzy', 'flip', 'dash'][this.pokes++ % 4]); this.party = this.day && FESTIVE[this.day.scene] && !this.still ? this.t0 + 320 : 0; }
+  poke() { this.start(['hearts', 'dizzy', 'puff', 'box'][this.pokes++ % 4]); this.party = this.day && FESTIVE[this.day.scene] && !this.still ? this.t0 + 320 : 0; }
   bit(k, c, [x, y, vx, vy, pull, life]) { this.add({ k, c, x: x * 8.125, y: y * 8.125, vx: vx * 101.6, vy: vy * 101.6, gy: pull * 1270, life: life * 0.08 }); }
   sleep(on) { this.night = on; this.act = ''; this.walk = null; this.ink = []; if (on) this.heard?.('sleep'); else this.start('hello'); }
 
@@ -201,7 +203,7 @@ class Pet {
     const { ctx, night } = this, { move, trick, say: word, mouth, mx: mouthX, tall, sea, shade } = this.day.pet;
     ctx.imageSmoothingEnabled = false; ctx.clearRect(0, 0, 48, 32);
     const lerp = (a, b, p) => a + (b - a) * Math.max(0, Math.min(1, p)), arc = p => Math.max(0, 4 * p * (1 - p));
-    const beat = ms => Math.floor(now / ms), length = this.act === 'trick' ? TRICK_TIME[trick] : TIME[this.act] ?? ACTS[this.act]?.ms;
+    const beat = ms => Math.floor(now / ms), scene = this.act === 'trick' ? TRICKS[trick] : TRICKS[this.act] ?? ACTS[this.act], length = scene?.ms ?? (this.act === 'trick' ? TRICK_TIME[trick] : TIME[this.act]);
     const T = now - this.t0; if (this.act && T > length) { this.act = ''; this.rest = now + 500; this.ink = []; }
     const act = this.act;
     let x = this.x, y = 0, sx = 1, sy = 1, rot = 0, lean = 0, f = 0, say = '', over = null, under = null, hide = false, twins = [];
@@ -232,7 +234,7 @@ class Pet {
     } else if (!act) {
       const drifts = move === 'swim' || move === 'float';
       if (!this.walk && now > this.rest) {
-        let to = Math.round((Math.random() * 2 - 1) * 115); if (Math.abs(to - this.x) < 50) to = this.x > 0 ? this.x - 90 : this.x + 90;
+        let to = Math.round(Math.random() * 177) - 62; if (Math.abs(to - this.x) < 50) to = this.x > 28 ? this.x - 90 : this.x + 90; // never under the sound button
         this.walk = { from: this.x, to, t: now, len: { tumble: 620, float: 1500 }[move] ?? 900 };
       }
       const m = this.walk, p = m ? (now - m.t) / m.len : 0, way = m && m.to > m.from ? 1 : -1;
@@ -250,25 +252,14 @@ class Pet {
       if (m && p >= 1) { this.x = m.to; this.walk = null; this.rest = now + 250 + Math.random() * 900; if (!drifts) { this.land = now; this.dust(195 + this.x); } }
       if (now - this.land < 140) { sy = 0.8; sx = 1.16; }
       if (now % 2300 < 130) f = 2;
-    } else if (ACTS[act]) { // festive days, in party.js
-      const s = { x, y, sx, sy, rot, lean, f, say, over, under, hide, twins }; ACTS[act].draw(this, T, s); ({ x, y, sx, sy, rot, lean, f, say, over, under, hide, twins } = s);
+    } else if (scene && act) { // festive days in party.js, the newer tricks in tricks.js
+      const s = { x, y, sx, sy, rot, lean, f, say, over, under, hide, twins }; scene.draw(this, T, s); ({ x, y, sx, sy, rot, lean, f, say, over, under, hide, twins } = s);
       if (T > length - 100) this.x = x;
-    } else if (act === 'hello' || act === 'hearts') {
+    } else if (act === 'hello') {
       f = 3; const p = (T % 450) / 450; if (T < 900) { y = 62 * arc(p); sy = p < 0.12 || p > 0.9 ? 0.78 : 1.1; sx = 2 - sy; }
-      if (act === 'hearts' && this.once('h')) for (let j = 0; j < 9; j++) this.add({ x: 195 + x + (j - 4) * 22, y: 130, vx: (j - 4) * 28, vy: -150 - Math.random() * 90, gy: 110, life: 1.1, s: 4, c: j % 2 ? '#E05FA5' : '#FFB3DA', k: 'heart' });
     } else if (act === 'dizzy') {
       f = 2; const k = 1 - T / 1500, w = Math.floor(T / 80) % 4; x = this.x + (k > 0.3 ? [-8, 0, 8, 0][w] : 0); lean = k > 0.3 ? [-3, 0, 3, 0][w] : 0; say = '(@_@)';
       over = () => { for (let j = 0; j < 4; j++) { const a = now / 150 + j * Math.PI / 2; this.shape(['.#.', '###', '.#.'], 187 + x + Math.cos(a) * 66, 74 + Math.sin(a) * 12, j % 2 ? '#FFE6F3' : '#8FE6E0'); } };
-    } else if (act === 'flip') {
-      f = 3;
-      if (T < 180) { sy = 0.68; sx = 1.24; } else if (T < 850) { const p = (T - 180) / 670; y = 78 * arc(p); rot = 720 * p; }
-      else { sy = T < 960 ? 0.72 : 1.06; sx = 2 - sy; if (this.once('d')) { this.dust(195 + x); this.burst(12, 195 + x, 110, ['#8FE6E0', '#FFB3DA', '#FFE6F3'], 170, { life: 0.6 }); } }
-      if (T > 800) say = 'Ta-da!';
-    } else if (act === 'dash') {
-      f = 3;
-      if (T < 220) { x = this.x - 26 * (T / 220); sy = 0.8; lean = -2; } else if (T < 620) { x = lerp(this.x - 26, 330, (T - 220) / 400); lean = 3; }
-      else { x = lerp(-330, 0, (T - 700) / 480); lean = T < 1180 ? 3 : T < 1300 ? -2 : 0; if (T > 1180) { say = 'zoom!'; } }
-      if (T > 220 && T < 1180) for (let j = 0; j < 3; j++) { ctx.fillStyle = '#FFE6F3'; ctx.fillRect(this.P(195 + x) - 16 - (j % 2) * 2, 15 + j * 4, 6, 1); }
     } else if (act === 'snack') {
       const mx = 195 + x + mouthX, my = 222 - mouth, bites = T < 800 ? 0 : Math.min(4, 1 + Math.floor((T - 800) / 260));
       if (T < 420) { f = 3; sy = 1.08; sx = 0.95; } else if (T < 800) { y = 18 * arc((T - 420) / 380); f = 3; }
@@ -289,12 +280,12 @@ class Pet {
       if (T < 2400) over = () => this.picture(Math.floor(T / 160) % 2 ? BALL : BALLTURN, this.P(bx) - 3, this.P(by - y * 0.3) - 1);
     } else if (trick === 'ink') {
       const INK = '#2B2350';
-      if (T < 750) { x = lerp(this.x0, -70, T / 750) + (T > 250 && now % 160 ? 8 : 0); sy = T < 250 ? 0.8 : 1.2; sx = 1.2; f = 2; }
+      if (T < 750) { x = lerp(this.x0, -62, T / 750) + (T > 250 && now % 160 ? 8 : 0); sy = T < 250 ? 0.8 : 1.2; sx = 1.2; f = 2; }
       else if (T < 1450) {
-        const p = (T - 750) / 700; x = -70 - 42 * Math.min(1, p * 3); f = 3; sy = now % 160 ? 0.9 : 1; lean = -3;
+        const p = (T - 750) / 700; x = -62; f = 3; sy = now % 160 ? 0.9 : 1; lean = -3;
         for (let j = 0; j < 5; j++) this.add({ x: 205 + x + mouthX, y: 216 - mouth, vx: 380 + Math.random() * 330, vy: -190 + Math.random() * 260, gy: 260, life: 0.75, s: 10 + Math.random() * 14, c: j ? INK : '#5A3FAE' });
         const want = Math.floor(p * 16); while (this.ink.length < want) { const q = this.ink.length; this.ink.push({ x: 178 + ((q * 67) % 215), y: 70 + ((q * 43) % 150), r: 26 + (q * 13) % 30, t: now + 160, d: 20 + (q * 29) % 70 }); }
-      } else { x = lerp(-112, 0, (T - 2700) / 700); f = 3; y = T < 2700 ? 22 * arc(((T - 1450) % 310) / 310) : 0; }
+      } else { x = lerp(-62, 0, (T - 2700) / 700); f = 3; y = T < 2700 ? 22 * arc(((T - 1450) % 310) / 310) : 0; }
       if (T > 1100 && T < 2800) say = word;
       over = () => this.ink.forEach(b => {
         const a = (now - b.t) / 1000; if (a < 0) return;
@@ -352,18 +343,11 @@ class Pet {
       const home = lerp(this.x0, -20, T / 400);
       if (T < 1200) { x = home; f = 2; lean = -Math.min(3, Math.floor(T / 300)); sy = 1 + Math.min(0.2, T / 6000); say = T < 640 ? 'Ah...' : 'Ah... ah...'; }
       else {
-        const p = (T - 1200) / 400; x = lerp(home, -85, p); say = word;
+        const p = (T - 1200) / 400; x = lerp(home, -62, p); say = word;
         if (p < 0.8) { f = 3; lean = 3; sy = 0.8; for (let j = 0; j < 5; j++) this.add({ x: 215 + x + mouthX, y: 218 - mouth, vx: 200 + Math.random() * 330, vy: -120 + Math.random() * 170, gy: 90, life: 0.7, s: j ? 8 : 16, c: ['#FFFFFF', '#A9D3FF', '#FFE6F3'][j % 3] }); }
-        else { f = T < 2100 ? 2 : 3; sy = T < 1760 ? 0.8 : 1; x = lerp(-85, -20, (T - 1900) / 600); }
+        else { f = T < 2100 ? 2 : 3; sy = T < 1760 ? 0.8 : 1; x = lerp(-62, -20, (T - 1900) / 600); }
       }
-    } else if (trick === 'dig') { // under the ground and up on the other side
-      const to = 95 * this.side, dirt = at => { for (let j = 0; j < 3; j++) this.add({ x: 195 + at + (Math.random() * 2 - 1) * 45, y: 218, vx: (Math.random() * 2 - 1) * 90, vy: -110 - Math.random() * 70, gy: 420, life: 0.5, c: ['#C9B6FF', '#C795BA', '#E6DFFF'][j] }); };
-      if (T < 240) { sy = 0.8; sx = 1.2; }
-      else if (T < 800) { y = -145 * (T - 240) / 560; x += beat(80) % 2 ? 4 : -4; dirt(this.x0); }
-      else if (T < 1440) { hide = true; const at = lerp(this.x0, to, (T - 800) / 560); dirt(at); over = () => { const X = this.P(195 + at); ctx.fillStyle = '#2B2350'; ctx.fillRect(X - 5, GROUND - 2, 10, 2); ctx.fillRect(X - 3, GROUND - 3, 6, 1); ctx.fillStyle = '#C9B6FF'; ctx.fillRect(X - 4, GROUND - 1, 8, 1); ctx.fillRect(X - 2, GROUND - 2, 4, 1); }; }
-      else { x = to; f = 3; say = word; if (T < 1840) { const p = (T - 1440) / 400; y = p < 0.3 ? lerp(-145, 60, p / 0.3) : 60 * (1 - (p - 0.3) / 0.7); sy = 1.1; if (this.once('u')) { dirt(to); dirt(to); dirt(to); } } else { if (this.once('d')) this.dust(195 + x); cheer(1840, 380, 20); } }
     }
-    if (act === 'dash' && T > 1180) this.x = 0;
     if (act === 'trick' && T > length - 100) this.x = x;
 
     if (this.day.scene === 'dragonboat' && !this.still && y >= 0) y += 8 * (beat(400) % 2); // on the water
@@ -389,7 +373,9 @@ class Pet {
     }
     if (over) over();
     paint(false);
-    if (this.said !== say) this.tell(this.said = say);
+    // The words go where the character is not: beside it, or above when copies fill the ground.
+    const side = twins.length ? 'above' : x > 8 ? 'left' : x < -8 || this.wordSide === 'above' ? 'right' : this.wordSide;
+    if (this.said !== say || this.wordSide !== side) this.tell(this.said = say, this.wordSide = side);
   }
 }
 
@@ -613,6 +599,176 @@ const icon = name => { const rows = PALE.includes(name) ? outline(ART[name]) : A
 
 </script>
 <script>
+// More tricks for the Trick button, and three of the four pokes (hearts, puff, box). Loaded after party.js, whose helpers and rules it uses:
+// X and Y are pixels on the 48 x 32 screen, the character stands on row 28, and an act changes the pose s.
+// Words show only where nothing else is: on the right from row 8 to 17 while the character is in the middle or on the left.
+const GREYS = ['#5A5580', '#8F8AA8', '#CFCBDD'];
+Object.assign(ART, {
+  cloud: ['......wwwww......www...', '...wwwwwwwwwwwwwwwwwww.', '.wwwwwwwwwwwwwwwwwwwwww', 'wwwwwwwwwwwwwwwwwwwwwww', 'lwwwwwwwwwwwwwwwwwwwwwl', '.lllllllllllllllllllll.'],
+  flower: ['..kkk..', '.kpppk.', 'kppgppk', 'kpgggpk', 'kppgppk', '.kpppk.', '..kkk..'],
+  star: ['...k...', '..kgk..', 'kkkgkkk', 'kgggggk', '.kgggk.', 'kggkggk', 'kkk.kkk'],
+  barbell: ['.kkk...............kkk.', 'kvvvk.............kvvvk', 'kvlvkkkkkkkkkkkkkkkvlvk', 'kvlvkkkkkkkkkkkkkkkvlvk', 'kvvvk.............kvvvk', '.kkk...............kkk.'],
+  umbrella: ['..........k..........', '......kkkkkkkkk......', '...kkkppprrrpppkkk...', '..kppppprrrrrpppppk..', '.krrppprrrrrrrppprrk.', 'krrrppprrrrrrrppprrrk', 'kkkkkkkkkkkkkkkkkkkkk'],
+  cube: ['kkkkkkk', 'kaaaatk', 'kaaaatk', 'kaaaatk', 'kaaaatk', 'kttttttk'.slice(0, 7), 'kkkkkkk'],
+  glasses: ['kkkkk.kkkkk', 'kwwwkkkwwwk', 'kwkwk.kwkwk', 'kkkkk.kkkkk', '..nnn.nnn..', '.nnnnnnnnn.', '.nn..n..nn.'],
+  board: ['k...............k', 'krrrrrrrrrrrrrrrk', '.kkkkkkkkkkkkkkk.', '...ww.......ww...'],
+  crown: ['g..g..g', 'gg.g.gg', 'ggggggg', 'grgagrg'],
+  magnet: ['kkkkkk.', 'krrrwwk', 'krkkkk.', 'krk....', 'krkkkk.', 'krrrwwk', 'kkkkkk.'],
+  coin: ['.gg.', 'gyOg', 'gyOg', '.gg.'],
+  spade: ['.nnn.', '..n..', '..n..', '..n..', '.kkk.', 'kwwwk', 'kwwwk', '.kwk.', '..k..'],
+  chest: ['.kkkkkkkkk.', 'knnnnnnnnnk', 'knnnnnnnnnk', 'kgggggggggk', 'knnnkgknnnk', 'knnnnknnnnk', 'kkkkkkkkkkk'],
+  chestOpen: ['kkkkkkkkkkk', 'kDDDDDDDDDk', 'kkkkkkkkkkk', '.gygygygyg.', 'kgggggggggk', 'knnnkgknnnk', 'knnnnnnnnnk', 'kkkkkkkkkkk'],
+  yoyo: ['.kkk.', 'krprk', 'kpwpk', 'krprk', '.kkk.'],
+  box: ['kkkkkkkkkkkkkkkkkkkkk', 'kNNNNNNNNwwwNNNNNNNNk', 'kNNNNNNNNwwwNNNNNNNNk', 'kkkkkkkkkkkkkkkkkkkkk', ...Array(12).fill('kNNNNNNNNNNNNNNNNNNNk'), 'kkkkkkkkkkkkkkkkkkkkk'],
+  heart1: ['.r.r.', 'rrrrr', '.rrr.', '..r..'], heart2: ['.kk.kk.', 'krrkrrk', 'krwrrrk', 'krrrrrk', '.krrrk.', '..krk..', '...k...'],
+  heart3: ['..kk...kk..', '.krrk.krrk.', 'krwwrkrrrrk', 'krwrrrrrrrk', 'krrrrrrrrrk', '.krrrrrrrk.', '..krrrrrk..', '...krrrk...', '....krk....', '.....k.....'],
+});
+const word = p => p.day.pet.say, dab = (p, c, X, Y, w, h) => { p.ctx.fillStyle = c; p.ctx.fillRect(X, Y, w, h); };
+const chance = n => ((n * 7919 + 131) % 97) / 97; // looks random, but is the same every time
+const stand = (p, s, T, x) => { s.x = mix(p.x0, x, T / 350); };
+// The character's own pixels: [column, row, colour].
+const cells = (p, f = 0) => (p.day.cells ??= [])[f] ??= (() => {
+  const c = document.createElement('canvas'); c.width = c.height = 17; const k = c.getContext('2d'); k.drawImage(p.image, -17 * f, 0); const d = k.getImageData(0, 0, 17, 17).data, out = [];
+  for (let i = 0; i < 289; i++) if (d[i * 4 + 3]) out.push([i % 17, Math.floor(i / 17), `rgb(${d[i * 4]},${d[i * 4 + 1]},${d[i * 4 + 2]})`, d[i * 4] + d[i * 4 + 1] + d[i * 4 + 2]]);
+  return out;
+})();
+// The character in another size: w x h pixels, its middle on X and its feet on row `foot`.
+const sized = (p, f, X, foot, w, h) => { dab(p, COLS.k, X - Math.floor(w / 3), 27, Math.floor(w / 1.5), 1); p.ctx.drawImage(p.image, f * 17, 0, 17, 17, X - Math.floor(w / 2), foot - h, w, h); };
+const line = (p, c, x0, y0, x1, y1) => { const n = Math.max(1, Math.abs(Math.round(x1 - x0)), Math.abs(Math.round(y1 - y0))); for (let j = 0; j <= n; j++) dab(p, c, Math.round(mix(x0, x1, j / n)), Math.round(mix(y0, y1, j / n)), 1, 1); };
+const PARTS = ['#8FE6E0', '#FFB3DA', '#C9B6FF', '#FFFFFF'];
+
+const TRICKS = {
+  // pokes
+  hearts: { ms: 1500, draw(p, T, s) { // one big heart grows and beats
+    s.f = T > 200 ? 3 : 0; const b = tick(T, 160) % 4; s.sy = b === 0 ? 0.9 : 1;
+    s.over = () => { const art = T < 160 ? 'heart1' : T < 400 || (T > 640 && b === 1) ? 'heart2' : 'heart3', rows = ART[art]; if (T < 1340 || b % 2) p.picture(rows, mid(s) - Math.floor(rows[0].length / 2), Math.max(0, 27 - p.day.pet.tall - rows.length)); };
+  } },
+  puff: { ms: 2100, draw(p, T, s) { // a big breath, round like a balloon, and out it goes
+    if (T < 240) { s.sy = 0.8; s.f = 2; return; }
+    const n = T < 1200 ? Math.min(4, tick(T - 240, 160)) : 4 - Math.min(4, tick(T - 1200, 80)), up = T < 1200 ? n : Math.round(8 * bow((T - 1200) / 900)); if (T > 1760) { s.f = 3; s.say = 'Phew!'; return; }
+    if (T > 1200) { s.x = p.x0 + [0, 40, -40, 24, -24, 0, 0][tick(T - 1200, 80) % 7]; p.add({ x: 195 + s.x, y: 200 - up * 8, vy: 130, vx: (Math.random() - 0.5) * 90, life: 0.3 }); }
+    s.hide = true; s.over = () => sized(p, T < 1200 ? 2 : 3, mid(s), 28 - up, 17 + n * 3, 17 + n);
+  } },
+  box: { ms: 2500, draw(p, T, s) { // somebody is in there
+    const X = mid(s) - 10; if (T >= 1760) { cheer(s, T - 1760, 370, 28); s.say = 'Peekaboo!'; if (p.once('o')) { p.burst(16, 195 + s.x, 130, PARTS, 220, { life: 0.5 }); p.dust(195 + s.x); } return; }
+    if (T < 320) { s.f = 0; s.over = () => p.picture(ART.box, X, Math.round(mix(-17, 11, (T / 320) ** 2))); return; }
+    s.hide = true; const look = [0, 1, 1, 0, -1, -1, 0][tick(T - 320, 200) % 7], jog = T > 1440 ? [-1, 1][tick(T, 80) % 2] : 0;
+    s.over = () => { p.picture(ART.box, X + jog, 11); dab(p, COLS.k, X + 3 + jog, 17, 15, 5); if (T > 520 && tick(T, 80) % 13 !== 6) for (const e of [6, 13]) dab(p, COLS.w, X + e + look + jog, 18, 2, 3); };
+  } },
+  // the Trick button
+  dig: { ms: 3300, draw(p, T, s) { // finds a treasure
+    stand(p, s, T, -60); const n = tick(T - 400, 320), q = ((T - 400) % 320) / 320, digs = T > 400 && T < 1680;
+    if (digs) { s.lean = q < 0.4 ? 2 : 0; s.sy = q < 0.4 ? 0.9 : 1; if (q >= 0.4 && p.once('d' + n)) for (let j = 0; j < 7; j++) p.add({ x: px(35), y: 214, vx: 40 + Math.random() * 130, vy: -120 - Math.random() * 90, gy: 420, life: 0.6, c: ['#C9B6FF', '#C795BA', '#E6DFFF'][j % 3] }); }
+    const open = T > 2160; if (open) { cheer(s, T - 2160, 380, 30); s.say = word(p); if (p.once('o')) p.burst(26, px(36), px(20), GOLD, 260, { life: 0.9 }); } else if (T > 1680) s.f = 3;
+    s.over = () => { dab(p, COLS.k, 30, 27, 13, 2); if (digs) p.picture(ART.spade, 31, q < 0.4 ? 20 : 17); if (T > 1680) { const rows = open ? ART.chestOpen : ART.chest, Y = Math.round(mix(28, 28 - rows.length, (T - 1680) / 320)); p.picture(rows.slice(0, 28 - Y), 31, Y); } };
+  } },
+  scramble: { ms: 3000, draw(p, T, s) { // falls into loose pixels and back
+    stand(p, s, T, 0); if (T < 400) { shiver(s, T); s.f = 2; return; } if (T > 2160) { cheer(s, T - 2160, 400, 30); s.say = word(p); return; }
+    const q = T < 1000 ? (T - 400) / 600 : T < 1500 ? 1 : 1 - (T - 1500) / 660; s.hide = true;
+    s.over = () => cells(p).forEach(([x, y, c], i) => { const a = chance(i) * 6.28, far = (4 + 15 * chance(i + 40)) * q, wave = q === 1 ? [0, 1, 0, -1][tick(T + i * 60, 160) % 4] : 0; dab(p, c, mid(s) - 8 + x + Math.round(Math.cos(a) * far * 1.2), Math.min(27, 11 + y + Math.round(Math.sin(a) * far) + wave), 1, 1); });
+  } },
+  shrink: { ms: 3300, draw(p, T, s) { // tiny, then giant
+    stand(p, s, T, -36); if (T < 240) { s.sy = 0.8; s.f = 2; return; } if (T > 2720) { s.f = 3; s.sy = T < 2880 ? 0.8 : 1; return; }
+    const steps = T < 1360 ? [14, 11, 9, 8][Math.min(3, tick(T - 240, 100))] : T < 2400 ? [11, 15, 19, 23, 26][Math.min(4, tick(T - 1360, 90))] : [23, 20, 18][Math.min(2, tick(T - 2400, 100))];
+    s.hide = true; s.say = T > 1760 ? word(p) : T > 700 && T < 1360 ? 'eep!' : ''; const tiny = T > 640 && T < 1360, up = tiny ? Math.round(4 * bow(((T - 640) % 240) / 240)) : 0;
+    if (T > 1720 && p.once('g')) p.dust(195 + s.x); s.over = () => sized(p, tiny ? 0 : 3, mid(s) + (tiny ? [-3, 0, 3][tick(T - 640, 240) % 3] : 0), 28 - up, steps, steps);
+  } },
+  melt: { ms: 3200, draw(p, T, s) { // a puddle, and up again
+    stand(p, s, T, 0); if (T < 240) { s.f = 2; return; } if (T > 2400) { cheer(s, T - 2400, 380, 30); s.say = word(p); return; }
+    const q = T < 1100 ? (T - 240) / 860 : T < 1800 ? 1 : 1 - (T - 1800) / 600, wide = 17 + Math.round(12 * q); s.hide = true;
+    s.over = () => { for (let n = 0; n < wide; n++) { const col = Math.floor(n * 17 / wide), h = Math.max(3, Math.round(17 - 14 * Math.min(1, q * (1 + 0.8 * chance(col))) + (q === 1 && tick(T, 160) % 6 === col % 6 ? 1 : 0))); p.ctx.drawImage(p.image, 34 + col, 0, 1, 17, 24 - Math.floor(wide / 2) + n, 28 - h, 1, h); } if (T > 1100 && T < 1800) for (let j = 0; j < 3; j++) dab(p, COLS.w, 17 + j * 6, 24 - tick(T + j * 200, 120) % 5, 1, 1); };
+  } },
+  paper: { ms: 3100, draw(p, T, s) { // thin as paper: turns sideways and tiptoes off
+    const thin = 700, back = 1900; s.x = T < thin ? mix(p.x0, -60, T / 400) : mix(-60, 65, (T - thin) / (back - thin)); if (T < 240) return;
+    if (T > back + 400) { cheer(s, T - back - 400, 390, 28); s.say = word(p); return; }
+    const w = T < thin ? [13, 9, 5, 2][Math.min(3, tick(T - 240, 115))] : T < back ? 2 : [5, 9, 13, 17][Math.min(3, tick(T - back, 100))], up = T > thin && T < back ? tick(T, 120) % 2 : 0;
+    s.hide = true; s.over = () => { if (w === 2) { dab(p, COLS.k, mid(s) - 1, 27, 3, 1); p.ctx.drawImage(p.image, 8, 0, 1, 17, mid(s), 11 - up, 1, 17); dab(p, COLS.w, mid(s) + 1, 28 - p.day.pet.tall - up, 1, p.day.pet.tall); } else sized(p, 0, mid(s), 28, w, 17); };
+  } },
+  stone: { ms: 3200, draw(p, T, s) { // a statue, until it cracks
+    stand(p, s, T, 0); if (T < 400) { s.f = 3; s.y = 16 * bow(T / 400); return; } if (T > 2300) { cheer(s, T - 2300, 430, 32); s.say = word(p); if (p.once('c')) p.burst(30, 195, 150, GREYS, 260, { life: 0.8 }); return; }
+    const jog = T > 1800 ? [-1, 1][tick(T, 80) % 2] : 0, cracks = T < 1400 ? 0 : T < 1800 ? 1 : 2; s.hide = true; if (p.once('d')) p.dust(195);
+    s.over = () => { const top = 28 - p.day.pet.tall; cells(p, 3).forEach(([x, y, c, light]) => dab(p, light < 230 ? '#2B2350' : GREYS[light < 380 ? 0 : light < 590 ? 1 : 2], 16 + x + jog, 11 + y, 1, 1)); if (cracks) line(p, COLS.k, 25 + jog, top + 1, 22 + jog, top + 6); if (cracks > 1) { line(p, COLS.k, 22 + jog, top + 6, 26 + jog, top + 10); line(p, COLS.k, 18 + jog, top + 7, 21 + jog, top + 5); } };
+  } },
+  freeze: { ms: 3200, draw(p, T, s) { // into an ice block and out
+    stand(p, s, T, 0); if (T < 560) { shiver(s, T); s.f = 2; return; } if (T > 2300) { cheer(s, T - 2300, 430, 32); s.say = 'Phew!'; if (p.once('c')) p.burst(34, 195, 140, ['#A9D3FF', '#FFFFFF', '#8FE6E0'], 280, { life: 0.8 }); return; }
+    const top = 28 - p.day.pet.tall - 2, now = Math.max(top, Math.round(mix(28, top, (T - 560) / 350))), jog = T > 1900 ? [-1, 1][tick(T, 80) % 2] : 0, L = 13 + jog; s.x = jog * 8; s.say = word(p);
+    s.over = () => { for (let Y = now; Y < 28; Y++) for (let X = 0; X < 22; X++) if (Y === now || X === 0 || X === 21) dab(p, '#4E93E6', L + X, Y, 1, 1); else if ([9, 10, 27].includes(X + Y - now)) dab(p, '#FFFFFF', L + X, Y, 1, 1); else if (X < 3 || X > 18 || Y < top + 2 || (X % 4 === 0 && Y % 4 === X / 4 % 4)) dab(p, '#A9D3FF', L + X, Y, 1, 1); if (T > 1600) { line(p, COLS.w, L + 14, top, L + 10, top + 6); line(p, COLS.w, L + 10, top + 6, L + 13, top + 11); } };
+  } },
+  cloud: { ms: 3700, draw(p, T, s) { // a nap on a cloud
+    stand(p, s, T, 0); const inn = Math.min(1, T / 600), up = T < 600 ? 0 : T < 3000 ? Math.min(1, (T - 600) / 700) : Math.max(0, 1 - (T - 3000) / 450); s.y = up * 34 + (up === 1 ? [0, 8, 8, 0][tick(T, 400) % 4] : 0); s.f = T > 700 && T < 3000 ? 2 : 0;
+    if (up === 1) { s.x = [0, 8, 8, 0, 0, -8, -8, 0][tick(T, 300) % 8]; s.sy = tick(T, 640) % 2 ? 0.9 : 1; s.say = word(p); if (T > p.nextZ || p.nextZ - T > 700) { p.nextZ = T + 640; p.add({ x: 195 + s.x + 40, y: 66, vx: 16, vy: -30, life: 1.2, c: '#FFE6F3', k: 'z' }); } }
+    s.over = () => { if (T < 3450) p.picture(ART.cloud, mid(s) - 11 + Math.round(mix(-36, 0, inn)), 25 - p.P(s.y)); };
+  } },
+  flower: { ms: 3300, draw(p, T, s) { // plants a seed
+    stand(p, s, T, -60); if (T > 400 && T < 640) s.lean = 2; const grow = Math.floor(Math.min(5, Math.max(0, (T - 1100) / 160))), bloom = T > 2000; if (T > 900 && !bloom) s.f = tick(T, 700) % 2 ? 0 : 3;
+    if (T > 1000 && T < 2000 && tick(T, 80) % 2) p.add({ x: px(33 + Math.random() * 7), y: px(20), vy: 60, life: 0.4, c: '#A9D3FF' }); if (bloom) { cheer(s, T - 2000, 420, 30); s.say = word(p); if (p.once('b')) p.burst(18, px(37), px(20), ['#FFB3DA', '#FFD9A0', '#FFFFFF'], 200, { life: 0.7 }); }
+    s.over = () => { const q = (T - 440) / 420; if (q > 0 && q < 1) dab(p, COLS.n, Math.round(mix(mid(s) + 9, 36, q)), Math.round(mix(18, 27, q) - 5 * bow(q)), 2, 1); if (T > 860) dab(p, COLS.n, 33, 27, 8, 1); if (grow) { dab(p, COLS.t, 36, 27 - grow, 2, grow); if (grow > 2) { dab(p, COLS.t, 34, 25, 2, 1); dab(p, COLS.t, 38, 24, 2, 1); } if (!bloom) dab(p, COLS.r, 36, 26 - grow, 2, 2); } if (bloom) p.picture(ART.flower, 34, 17); };
+  } },
+  fish: { ms: 3600, draw(p, T, s) { // casts a line and pulls out a star
+    stand(p, s, T, -62); const tug = T > 1500 && T < 1960, got = T >= 1960, q = (T - 1960) / 560; if (T > 350 && T < 560) s.lean = -2; if (tug) { s.lean = tick(T, 80) % 2 ? 2 : 1; s.f = 2; s.say = '!'; } if (got) { s.f = 3; s.lean = q < 1 ? -2 : 0; if (q >= 1) { cheer(s, T - 2520, 360, 24); s.say = word(p); if (p.once('g')) p.burst(18, 195 + s.x, 70, GOLD, 190, { life: 0.7 }); } }
+    s.over = () => {
+      dab(p, '#4E93E6', 32, 27, 13, 2); dab(p, '#A9D3FF', 34 + tick(T, 240) % 3, 27, 4, 1); if (q >= 1) return p.picture(ART.star, mid(s) - 3, 20 - p.day.pet.tall - p.P(s.y));
+      const X = mid(s) + 8, tip = [X + 9, tug ? 16 : got ? 10 : 13]; line(p, COLS.n, X, 22, ...tip);
+      if (got) { const x = Math.round(mix(38, mid(s), q)), y = Math.round(mix(24, 23 - p.day.pet.tall, q) - 7 * bow(q)); p.picture(ART.star, x - 3, y - 3); } else if (T > 560) { const dip = tug ? 1 + tick(T, 80) % 2 : tick(T, 400) % 2; line(p, COLS.w, ...tip, 38, 24 + dip); dab(p, COLS.r, 37, 24 + dip, 3, 2); if (tug && p.once('s' + tick(T, 160))) p.burst(6, px(38), px(26), WATER, 140, { life: 0.4 }); }
+    };
+  } },
+  weight: { ms: 3300, draw(p, T, s) { // up it goes
+    stand(p, s, T, 0); const head = 28 - p.day.pet.tall - 6, low = 22, down = T > 2300; let Y = low; if (T < 500) Y = Math.round(mix(-7, low, (T / 500) ** 2)); else if (T < 1300) { s.f = 2; shiver(s, T); s.sy = 0.8; Y = low - tick(T, 160) % 2; }
+    else if (!down) { const q = (T - 1300) / 200; Y = Math.round(mix(low, head, q)); s.sy = q < 1 ? 1.2 : 1; s.f = q < 1 ? 2 : 3; if (q > 1) s.x = tick(T, 160) % 2 ? 4 : 0; } else { const q = (T - 2300) / 250; Y = Math.round(mix(head, low, q * q)); if (q > 1) { if (p.once('d')) { p.dust(140); p.dust(250); } cheer(s, T - 2550, 370, 0); s.y = 0; s.sy = tick(T, 185) % 2 ? 0.9 : 1; s.say = word(p); } }
+    s.over = () => p.picture(ART.barbell, 13, Y);
+  } },
+  umbrella: { ms: 3400, draw(p, T, s) { // here comes the rain
+    stand(p, s, T, 0); const open = T > 800; s.f = open ? 3 : T > 300 ? 2 : 0; if (open) { s.lean = [-1, 0, 1, 0][tick(T, 240) % 4]; s.say = word(p); } const X = mid(s), top = 28 - p.day.pet.tall - 6;
+    if (T < 2900) for (let j = 0; j < 2; j++) { const x = Math.random() * 48; if (!open || Math.abs(x - X) > 11) p.add({ x: px(x), y: 0, vx: -20, vy: 330, life: 0.62, k: 'drop', c: j ? '#A9D3FF' : '#4E93E6' }); else p.add({ x: px(x), y: 0, vy: 330, life: Math.max(0.05, px(top) / 330), k: 'drop', c: '#4E93E6' }); }
+    s.over = () => { if (!open) return T > 480 && dab(p, COLS.r, X + 9, 12, 2, 10); p.picture(ART.umbrella, X - 10, top + (T < 900 ? 2 : 0)); dab(p, COLS.n, X + 9, top + 7, 1, 22 - top - 5); };
+  } },
+  yoyo: { ms: 3300, draw(p, T, s) { // down, up, and all the way round
+    stand(p, s, T, -20); const X = mid(s) + 12, n = tick(T - 350, 480), q = ((T - 350) % 480) / 480, round = T > 1790 && T < 2590; s.f = 3; let x = X, y = 15;
+    if (T > 350 && !round && T < 1790) { y = 15 + Math.round(9 * bow(q)); s.sy = q > 0.8 ? 0.9 : 1; if (q > 0.45 && p.once('t' + n)) p.add({ x: px(X), y: px(26), vy: -60, life: 0.25 }); } else if (round) { const a = (T - 1790) / 800 * 6.28; x = X + Math.round(8 * Math.sin(a)); y = 15 + Math.round(9 * Math.cos(a)); s.lean = [1, 0, -1, 0][tick(T, 200) % 4]; } else if (T >= 2590) { cheer(s, T - 2590, 350, 26); s.say = word(p); }
+    s.over = () => { const hand = 15 - p.P(s.y); if (T >= 2590) y = 14 - p.P(s.y); line(p, COLS.w, X, hand, x, y); p.picture(ART.yoyo, x - 2, y - 1); };
+  } },
+  blocks: { ms: 3500, draw(p, T, s) { // three high, for a moment
+    stand(p, s, T, -62); const fall = T - 2100; if (T > 300 && T < 1700) { const q = ((T - 300) % 460) / 460; s.f = q < 0.3 ? 3 : 0; s.y = q < 0.3 ? 14 * bow(q / 0.3) : 0; } else if (fall < 0) { s.f = 0; s.lean = [-1, 1][tick(T, 160) % 2]; } else { s.f = fall < 500 ? 2 : 3; s.say = word(p); if (fall > 500) cheer(s, fall - 500, 450, 24); if (fall > 330 && p.once('d')) { p.dust(px(33)); p.dust(px(41)); } }
+    s.over = () => { for (let j = 0; j < 3; j++) { const t = T - 300 - j * 460; if (t < 0) continue; const sway = fall < 0 && T > 1680 ? [0, 1, 0, -1][tick(T, 100) % 4] * j : 0; let X = 33 + sway, Y = Math.round(mix(-7, 21 - j * 7, (t / 300) ** 2)); if (fall > 0 && j) { const q = Math.min(1, fall / 330); X = Math.round(mix(33, j === 1 ? 41 : 25, q)); Y = Math.round(mix(21 - j * 7, 21, q * q)); } p.picture(j === 1 ? ART.cube.map(r => r.replace(/a/g, 'p').replace(/t/g, 'r')) : j ? ART.cube.map(r => r.replace(/a/g, 'l').replace(/t/g, 'v')) : ART.cube, X, Y); } };
+  } },
+  shadow: { ms: 3600, draw(p, T, s) { // lights off: animals on the wall
+    stand(p, s, T, -62); const dark = T > 300 && T < 3000, n = tick(T - 560, 800), jog = tick(T, 200) % 2; if (dark) { s.f = 3; s.lean = [0, 1][jog]; } else if (T >= 3000) { s.f = 3; s.say = word(p); s.sy = tick(T, 160) % 2 ? 0.9 : 1; }
+    if (dark) s.under = () => { dab(p, '#2B2350', 0, 0, 48, 28); dab(p, '#3A2C7A', 0, 27, 48, 5); if (T < 560) return; for (let b = -11; b <= 11; b++) { const w = Math.round(Math.sqrt(121 - b * b)); if (w) dab(p, '#FFF3D6', 34 - w, 16 + b, w * 2, 1); } const rows = [ART.rabbit, ART.bat, ART.heart3][n % 3], big = n % 3 === 1 ? 2 : 1; rows.forEach((r, j) => [...r].forEach((c, i) => { if (c !== '.') dab(p, '#5A3FAE', 34 - Math.floor(r.length * big / 2) + i * big, 16 - Math.floor(rows.length * big / 2) + j * big - jog, big, big); })); };
+  } },
+  disguise: { ms: 3100, draw(p, T, s) { // nobody you know
+    const step3 = [0, -40, -40, 0, -40, -40, 0][Math.min(6, Math.max(0, tick(T - 600, 260)))]; stand(p, s, T, step3); if (T > 350) s.x = step3; const on = Math.min(1, T / 420); s.f = 0; if (T > 600 && T < 2400) { s.lean = [0, -2, -1, 1, -2, -1, 0][Math.min(6, tick(T - 600, 260))]; s.sy = tick(T, 260) % 2 ? 0.9 : 1; s.say = word(p); } if (T >= 2400) { cheer(s, T - 2400, 350, 24); }
+    const { mouth, mx } = p.day.pet, Y = 12 - 1 + 15 - Math.round(mouth / 8), h = s.sy < 1 ? 1 : 0;
+    s.over = () => { const X = mid(s) - 5 + Math.round(mx / 8); if (T < 2400) p.picture(ART.glasses, X, Math.round(mix(-8, Y - 1 + h, on * on))); else { const q = (T - 2400) / 500; if (q < 1) p.picture(ART.glasses, X + Math.round(18 * q), Math.round(Y - 1 - 9 * bow(q * 0.8) + 8 * q)); } };
+  } },
+  ceiling: { ms: 3500, draw(p, T, s) { // the wrong way up
+    stand(p, s, T, 0); const top = 89; if (T < 300) { s.sy = 0.72; s.sx = 1.2; } else if (T < 640) { const q = (T - 300) / 340; s.y = top * q; s.rot = q > 0.5 ? 180 : 90; s.f = 3; }
+    else if (T < 2560) { const q = (T - 640) / 1920; s.y = top - (tick(T, 160) % 2 ? 8 : 0); s.rot = 180; s.x = 24 * Math.cos(q * 12.56) - 24; s.f = tick(T, 80) % 16 === 9 ? 2 : 0; } else if (T < 2900) { const q = (T - 2560) / 340; s.y = top * (1 - q * q); s.rot = q < 0.5 ? 180 : 90; s.f = 2; } else { if (p.once('d')) p.dust(195); s.f = 3; s.sy = T < 3060 ? 0.72 : 1; s.say = word(p); }
+    if (T > 1000 && T < 2560) s.say = word(p);
+  } },
+  rainbow: { ms: 3500, draw(p, T, s) { // runs, and paints the sky
+    const start = 420, q = Math.min(1, Math.max(0, (T - start) / 1300)), n = ((T - start) % 325) / 325; s.x = T < start ? mix(p.x0, -112, T / start) : T < 1900 ? mix(-112, 112, q) : mix(112, 0, (T - 1900) / 500); s.f = 3; if (q > 0 && q < 1) { s.y = 16 * bow(n); s.lean = 2; } else if (T > 2400) { cheer(s, T - 2400, 360, 22); s.say = word(p); }
+    s.under = () => { if (T > 3300 && tick(T, 80) % 2) return; const cols = ['#E05FA5', '#FFC9A3', '#FFF3D6', '#8FE6E0', '#4E93E6', '#7A4FD0'], from = Math.PI * (1 - q); for (let Y = 5; Y < 27; Y++) for (let X = 0; X < 48; X++) { const dx = X - 23.5, dy = 28 - Y, r = Math.hypot(dx, dy); const b = Math.floor(23 - r); if (b >= 0 && b < 6 && Math.atan2(dy, dx) >= from) dab(p, cols[b], X, Y, 1, 1); } };
+  } },
+  swing: { ms: 3700, draw(p, T, s) { // on a rope
+    const go3 = T > 450 && T < 2980, a = go3 ? Math.min(1, (T - 450) / 500) * 0.95 * Math.sin((T - 450) / 400) : 0, long = 32 - p.day.pet.tall - 2; if (T <= 450) { stand(p, s, T, 0); s.f = 3; s.y = 16 * Math.min(1, T / 450); } else if (go3) { s.x = px(long * Math.sin(a)); s.y = 8.125 * Math.max(0, 28 - p.day.pet.tall + 4 - long * Math.cos(a)); s.lean = Math.round(-2 * Math.sin(a)); s.f = 3; } else { s.say = word(p); const q = (T - 2980) / 260; s.x = 0; s.y = Math.max(0, 16 * (1 - q)); s.f = 3; if (q > 1 && p.once('d')) p.dust(195); s.sy = q > 1 && q < 1.6 ? 0.8 : 1; }
+    s.under = () => { if (T > 3100) return; line(p, COLS.n, 24, 0, mid(s) + 5, 23 - p.P(s.y)); line(p, COLS.g, 25, 0, mid(s) + 6, 23 - p.P(s.y)); }; s.over = () => { if (T < 3000) dab(p, COLS.n, mid(s) - 9, 28 - p.P(s.y), 19, 1); };
+  } },
+  skate: { ms: 3600, draw(p, T, s) { // up one ramp, up the other
+    const on = T > 400 && T < 3000, w = (T - 400) / 1300 * 6.28; if (T <= 400) { s.x = mix(p.x0, 0, T / 300); s.y = 24; s.f = 3; } else if (on) { s.x = 96 * Math.sin(w); const far = Math.abs(Math.sin(w)); s.y = 24 + 48 * far ** 4; s.lean = Math.round(2 * Math.cos(w)); s.f = 3; s.sy = far > 0.95 ? 1.1 : 1; if (far < 0.4) p.add({ x: 195 + s.x, y: 216, vy: -40, vx: -60 * Math.sign(Math.cos(w)), life: 0.25 }); } else { s.x = 0; s.y = 24; s.f = 3; s.sy = tick(T, 160) % 2 ? 0.9 : 1; } if (T >= 2900) s.say = word(p);
+    s.under = () => { const up = Math.min(1, T / 300, (3600 - T) / 300); for (let k = 0; k < 12; k++) { const h = Math.round(13 * (1 - k / 12) ** 2 * up); for (const X of [k, 47 - k]) if (h) { dab(p, COLS.v, X, 28 - h, 1, h); dab(p, COLS.l, X, 28 - h, 1, 1); } } }; s.over = () => p.picture(ART.board, mid(s) - 8, 27 - p.P(s.y));
+  } },
+  level: { ms: 3200, draw(p, T, s) { // the bar fills, and a crown comes down
+    stand(p, s, T, 0); const top = 28 - p.day.pet.tall, n = Math.min(15, Math.max(0, tick(T - 350, 80))), full = T > 1600, q = (T - 1700) / 350; if (!full) { s.f = n > 9 ? 3 : 0; s.sy = tick(T, 160) % 2 ? 0.9 : 1; if (n > 9) shiver(s, T); } else { s.f = 3; if (T < 1700) s.sy = 1.2; if (p.once('z')) p.burst(30, 195, 110, ['#FFD9A0', '#FFFFFF', '#8FE6E0'], 290, { life: 0.8 }); if (q > 1) { cheer(s, T - 2050, 380, 24); s.say = word(p); } }
+    s.over = () => { if (!full) { dab(p, COLS.k, 15, top - 6, 19, 5); dab(p, COLS.w, 17, top - 5, 15, 3); dab(p, n > 9 ? COLS.r : COLS.t, 17, top - 5, n, 3); } else if (q > 0) p.picture(ART.crown, mid(s) - 3, Math.round(mix(-5, top - 3, q)) - p.P(s.y)); };
+  } },
+  magnet: { ms: 3200, draw(p, T, s) { // pulls the coins in
+    stand(p, s, T, -62); const hold = T > 350 && T < 2350, n = [900, 1150, 1400, 1650, 1900].filter(t => T > t + 300).length; if (hold) { s.lean = tick(T, 160) % 2; s.f = T > 800 ? 3 : 0; s.x += tick(T, 80) % 2 ? 4 : 0; } else if (T >= 2350) { cheer(s, T - 2350, 400, 30); s.say = word(p); if (p.once('e')) p.burst(24, 195 + s.x, 80, GOLD, 240, { life: 0.8 }); }
+    s.over = () => { const X = mid(s) + 9; if (T < 2350) { if (T > 350) p.picture(ART.magnet, X, 19); if (hold && T > 700) for (let k = 0; k < 3; k++) dab(p, COLS.a, X + 8 + (k * 3 - tick(T, 80) % 3 + 3), 21 + k % 2 * 3, 1, 2); [900, 1150, 1400, 1650, 1900].forEach((t, j) => { const q = (T - t) / 300; if (q < 1 && T > 250) p.picture(ART.coin, Math.round(mix(30 + j * 4, X + 6, q)), q > 0 ? 20 + j % 2 : 24); }); } for (let j = 0; j < n && T < 2350; j++) p.picture(ART.coin, X - 1 + j % 2 * 3, 15 - j * 1); };
+  } },
+};
+
+</script>
+<script>
 // Retro sounds for the opened page, made on the phone from square waves and crunchy noise. No sound files.
 // Each action is one short score, in milliseconds from the tap, timed to the movement in pet.js.
 // tone: [start, from Hz, to Hz, length, volume, wave]   noise: [start, length, volume, coarseness, 'noise']
@@ -621,10 +777,7 @@ const hop = (at, v = 0.4) => [at, 260, 620, 110, v, 'square'], land = (at, v = 0
 const thud = (at, v = 0.4) => [at, 70, v, 10, 'noise'];
 const SCORE = {
   hello: () => [hop(0), hop(450)],
-  hearts: () => [hop(0), hop(450), ...run(60, 80, [784, 988, 1175, 1568])],
   dizzy: () => [0, 1, 2, 3, 4, 5].map(i => [i * 200, i % 2 ? 420 : 560, i % 2 ? 560 : 420, 190, 0.32, 'triangle']),
-  flip: () => [[180, 300, 1200, 420, 0.4, 'square'], thud(850), ...run(880, 70, [1047, 1319, 1568], 80)],
-  dash: () => [[60, 160, 240, 150, 0.35, 'square'], [220, 400, 0.35, 3, 'noise'], [220, 300, 1500, 380, 0.3, 'square'], [700, 420, 0.25, 4, 'noise'], [1180, 700, 180, 130, 0.4, 'square']],
   snack: () => [[0, 1200, 400, 400, 0.3, 'square'], ...[800, 1060, 1320, 1580].flatMap(t => [[t, 80, 0.5, 6, 'noise'], [t, 240, 140, 80, 0.4, 'square']]), ...run(1850, 90, [784, 1047, 1319])],
   play: () => [...[600, 1200, 1800].map((t, i) => [t, 330 + i * 110, 880 + i * 220, 120, 0.5, 'square']), ...run(1960, 90, [784, 988, 1175, 1568])],
   sleep: () => run(0, 170, [784, 659, 523, 392], 160, 0.35, 'triangle'),
@@ -638,8 +791,35 @@ const SCORE = {
   clone: () => [[0, 300, 200, 300, 0.3, 'triangle'], ...run(400, 100, [523, 659, 784]), ...[720, 880, 1040, 1200, 1360, 1520, 1680, 1840, 2000, 2160].map((t, i) => [t, [392, 523, 659][i % 3], [523, 659, 784][i % 3], 80, 0.3, 'square']), [2720, 1047, 1047, 160, 0.45, 'square']],
   sing: () => run(0, 320, [523, 659, 784, 659, 587, 698, 880, 1047], 250, 0.4),
   sneeze: () => [[0, 330, 440, 300, 0.3, 'triangle'], [640, 392, 660, 420, 0.35, 'triangle'], [1200, 380, 0.6, 3, 'noise'], [1200, 900, 120, 300, 0.45, 'square'], thud(1600)],
-  dig: () => [...[240, 380, 520, 660, 840, 1000, 1160, 1320].map((t, i) => [t, 90, 0.4, 7 + (i % 2) * 4, 'noise']), [1440, 200, 1000, 200, 0.45, 'square'], thud(1840)],
 };
+// The tricks and pokes in tricks.js.
+Object.assign(SCORE, {
+  hearts: () => [[160, 90, 60, 90, 0.6, 'triangle'], [320, 90, 60, 90, 0.5, 'triangle'], [800, 90, 60, 90, 0.6, 'triangle'], [960, 90, 60, 90, 0.5, 'triangle'], ...run(400, 90, [784, 988, 1175])],
+  puff: () => [[240, 200, 700, 800, 0.3, 'triangle'], [1200, 1100, 180, 560, 0.35, 'square'], [1200, 480, 0.3, 3, 'noise']],
+  box: () => [thud(320, 0.5), [720, 523, 523, 70, 0.3, 'square'], [1120, 494, 494, 70, 0.3, 'square'], ...run(1760, 80, [784, 1047, 1319])],
+  dig: () => [...[520, 840, 1160, 1480].map(t => [t, 110, 0.4, 8, 'noise']), [1680, 200, 500, 300, 0.35, 'triangle'], ...run(2160, 75, [784, 988, 1175, 1568])],
+  scramble: () => [[400, 1200, 200, 500, 0.35, 'square'], ...run(1500, 80, [262, 330, 392, 494, 587, 698, 784], 70, 0.3), ...run(2160, 80, [1047, 1319])],
+  shrink: () => [[240, 700, 1600, 400, 0.3, 'square'], ...[640, 880, 1120].map(t => [t, 1500, 1900, 70, 0.25, 'square']), [1360, 160, 60, 450, 0.55, 'square'], thud(1800, 0.5)],
+  melt: () => [[240, 500, 90, 860, 0.35, 'triangle'], ...[1160, 1360, 1580].map(t => [t, 200, 420, 70, 0.35, 'triangle']), [1800, 120, 600, 580, 0.35, 'triangle'], ...run(2400, 80, [784, 1047])],
+  paper: () => [[240, 380, 0.2, 1, 'noise'], ...[740, 980, 1220, 1460, 1700].map((t, i) => [t, 900 + i * 60, 900 + i * 60, 40, 0.3, 'square']), [1900, 320, 0.2, 1, 'noise'], ...run(2300, 80, [784, 1047])],
+  stone: () => [thud(400, 0.6), [400, 160, 80, 200, 0.5, 'triangle'], [1400, 80, 0.4, 5, 'noise'], [1800, 100, 0.45, 6, 'noise'], [2300, 340, 0.5, 6, 'noise'], ...run(2340, 80, [659, 880, 1175])],
+  freeze: () => [...run(560, 60, [1976, 1760, 1568, 1397, 1175], 60, 0.3, 'triangle'), [1600, 70, 0.4, 2, 'noise'], [2300, 300, 0.5, 2, 'noise'], ...run(2340, 80, [784, 1047, 1319])],
+  cloud: () => run(600, 330, [523, 659, 587, 494, 523, 392, 523], 300, 0.32, 'triangle'),
+  flower: () => [[440, 900, 400, 400, 0.25, 'triangle'], ...run(1100, 160, [392, 440, 523, 587, 659], 120, 0.32, 'triangle'), ...run(2000, 80, [784, 988, 1175, 1568])],
+  fish: () => [[400, 400, 1100, 160, 0.3, 'square'], [560, 90, 0.35, 4, 'noise'], ...[1500, 1660, 1820].map(t => [t, 300, 200, 100, 0.4, 'square']), [1960, 300, 1300, 500, 0.35, 'square'], ...run(2520, 80, [988, 1319, 1568])],
+  weight: () => [thud(500, 0.6), [600, 90, 130, 680, 0.4, 'square'], [1300, 200, 600, 200, 0.45, 'square'], thud(2550, 0.65), ...run(2620, 80, [659, 784, 1047])],
+  umbrella: () => [...Array.from({ length: 22 }, (_, i) => [i * 130, 30, 0.13 + (i % 3) * 0.05, 1, 'noise']), [800, 300, 900, 110, 0.4, 'square'], ...run(1300, 220, [659, 784, 880, 784], 160, 0.3, 'triangle')],
+  yoyo: () => [...[0, 1, 2].flatMap(i => [[350 + i * 480, 800, 300, 220, 0.3, 'triangle'], [590 + i * 480, 300, 800, 220, 0.3, 'triangle']]), [1790, 400, 1400, 780, 0.32, 'triangle'], ...run(2600, 80, [784, 1047])],
+  blocks: () => [land(600), [1060, 200, 80, 90, 0.45, 'triangle'], [1520, 260, 100, 90, 0.45, 'triangle'], ...[1700, 1860, 2020].map(t => [t, 420, 380, 90, 0.25, 'square']), [2380, 260, 0.55, 8, 'noise'], ...run(2640, 90, [523, 440])],
+  shadow: () => [[300, 90, 0.35, 2, 'noise'], ...[560, 1360, 2160].flatMap((t, i) => run(t, 130, [[330, 392, 494], [294, 349, 440], [392, 494, 587]][i], 120, 0.32, 'triangle')), [3000, 60, 0.35, 2, 'noise'], [3020, 1047, 1047, 120, 0.4, 'square']],
+  disguise: () => [land(420), ...[600, 860, 1120, 1380, 1640, 1900, 2160].map((t, i) => [t, [220, 233, 262][i % 3], [220, 233, 262][i % 3], 110, 0.35, 'square']), [2400, 500, 1200, 200, 0.4, 'square']],
+  ceiling: () => [[300, 260, 1000, 330, 0.4, 'square'], ...Array.from({ length: 9 }, (_, i) => [720 + i * 200, i % 2 ? 500 : 620, i % 2 ? 500 : 620, 50, 0.3, 'triangle']), [2560, 1000, 200, 330, 0.35, 'square'], thud(2900, 0.5)],
+  rainbow: () => [...run(420, 160, [523, 587, 659, 784, 880, 988, 1047, 1175], 150, 0.4), ...run(2400, 80, [1047, 1319, 1568])],
+  swing: () => [0, 1, 2].map(i => [600 + i * 1250, i % 2 ? 700 : 350, i % 2 ? 350 : 700, 560, 0.28, 'triangle']).concat([0, 1].map(i => [1230 + i * 1250, i % 2 ? 350 : 700, i % 2 ? 700 : 350, 560, 0.28, 'triangle']), [thud(3240)]),
+  skate: () => [...[400, 1050, 1700, 2350].map(t => [t, 420, 0.22, 6, 'noise']), ...[720, 1370, 2020, 2670].map(t => [t, 500, 1100, 200, 0.32, 'square']), ...run(3020, 80, [784, 1047])],
+  level: () => [...Array.from({ length: 15 }, (_, i) => [430 + i * 80, 260 + i * 40, 260 + i * 40, 50, 0.3, 'square']), ...run(1640, 80, [784, 988, 1175, 1568, 1976], 90, 0.45), [2050, 1319, 1319, 200, 0.4, 'square']],
+  magnet: () => [[400, 110, 130, 1900, 0.3, 'square'], ...[1200, 1450, 1700, 1950, 2200].map((t, i) => [t, 988 + i * 110, 1319 + i * 110, 80, 0.42, 'square']), ...run(2360, 75, [1047, 1319, 1568])],
+});
 // Festive days. Short new phrases, not songs.
 const drum = (at, v = 0.6) => [at, 170, 55, 130, v, 'triangle'], pop = (at, v = 0.45) => [at, 60, v, 2, 'noise'];
 Object.assign(SCORE, {
@@ -705,7 +885,11 @@ const INFO = {"first":"2027-01-01","last":"2027-10-31","countdown":"2026-12-23"}
 const SAMPLES = [{"id":"s1","date":"SAMPLE 1","tag":"Weird fact","headline":"An octopus has three hearts.","body":"Two push blood through the gills. The third handles the rest of the body. The blood is blue, too. (o_O)","pet":{"move":"swim","trick":"ink","say":"Splat!","cut":[12,8,7,13],"dup":[8,12],"cols":[6,10],"mouth":52,"mx":0,"tall":17,"sea":1,"shade":0},"mid":[19.5,31.5],"art":["data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAgCAIAAADbtmxLAAABKElEQVR42mNcefk/w2ACTAyDDIw6aNRBow6iNWC58vjzaAiNOoiGDmry5G3y5KWpC9CsGHQhxFi77dNoGsKXGFgu3v2CJrQxR5KBgcF/ynMaO4mXgYEB03aWgQohXB5mIV4prcFF4UP6b+2gacgx+NeAJ+cCBwtoCF0UPsSw1m5gXQN3A85ctlHhCwMDw6Qz+6lrMUFjmRgYGPTf2sGjzDH4F0T1wzWnqesUXMZCrIa7ARpCEw6cQGZANFM9eLAai2Y1o9/kZ5DkDYlI65lsEOk2he9VDzgxDf0SYkGhm/JMHCFsnjUnjqb/gtgIZ7DwrDlRsNzidOQJBgaGguUWp2eew28iz5oTFIWSAooJBQ5QG+EMxij7daN1Gd429YO3Z0ZDaNRBlAAAKal5R0Ss5o8AAAAASUVORK5CYII=","data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEQAAAARCAYAAABkUAr2AAABhElEQVR42u2XsW6DMBCGfyzeIspUdWrfgbFj+wRISDwDU6Rk5hmQkPIE6cjYuWsyVCgTzXPQITE63DMGfO2A4iWGu/v838WxL8B93MfQCLiXTw9vrS3gdD4E/yVOQsdURsgFZ0lhXSAv0Y4R5JOMhI65jIACzOCorvDx+NJ99mEpK2ackNRaGAkdPgxFAVFddcEUZM6jukKWFL92geZQMRxT+9jifXT4MpT5DdEgXUlaUWqXTkZChy+jVxAuiJubW046GQkdcxnKBnIt9JfJSNjnMhR34OlDb4pNOhmJ4dLK2ZUvdGrhxhbV9DPnY5LNkqLz0zH0mdrZPiReNYg3W+wv696NQOfxqgHQ9HzGJDd0DZtDQsdxswXQALc4feDr3akZ13WYTpW7u11J0vtfx1+FYrBg1MfGmavDl6FcXeWUbjQvU+wva+fu0T7mdpXQ4ctQZjNlirQ90+ZqSYwQAL4+vwEA78cdTudDkJdoX593XaDLviRGePvt9P7kMO9cdiyF8QNPDy2MMkoL7gAAAABJRU5ErkJggg==","data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACUAAABACAIAAAASxSm9AAAB8UlEQVR42u2WMUgCYRSAnyFBkJOjCUG0Ba5CoTVFOAhFgw0Hwk2B4OQgltJ4U5QEgnDgEpEFDhVOljgISnDkEiIYKk0u6eRSw6vf3zu9OyGE4r3h5/3v/9/77r33/3dnuXr5hBnKHMxWiEc84hGPeMQjHvH+Gs9aa/X+dX5mNp3s2ADg+KEHALchQbth9zxj6DgFDwVJkWBauySFBB0qL5aj+w+TMJ7kreefVrdxHFJl0RA5Zx7mreeRxJC84q3nI8E01uBkx4aVnII31ocxMC2WHLMbnxel0Z+wZAMAflVVQF7h7Uqj70/2pz6f/uS71sh3y4ydiWIvuroedT239gb6bpIsSrJoxqiS8KZ72D/FXsSxcDNv/noYMvjkWGSD85lbHnZCcLRqsTi7FbxSi8UFRwunZ9WCwX3Ayrq6HlbPrb0Bur1lKwBwt7EvyWKm48x0nGOj4JIkiyvhC22D+Mgj+Z0+lnkFkWfVgq90bbJ0jdNDnYDq/mGiir24npqPNheizQUA8JWuI8E0Vo/vmVbHbezh+ICoAIB1MVsOX7orge8RAMKX7krqmX/M10obAHK1hGtJkGTRv5bQty9mf+IERhQAsBx4b40PWDsDAK4lQTWdZNd7X5vh/eb3r9mt0v8S8YhHPOIRj3jEIx7xZiVfYVry6ZuINZEAAAAASUVORK5CYII="]},{"id":"s2","date":"SAMPLE 2","tag":"Weird fact","headline":"A day on Venus outlasts its year.","body":"One full spin takes 243 Earth days. One lap of the Sun takes only 225. Worst Monday ever. (-_-) zzz","pet":{"move":"sleep","trick":"bubble","say":"Five more months","cut":[7,9,14,13],"dup":[9,14],"cols":[6,10],"mouth":40,"mx":0,"tall":17,"sea":0,"shade":1},"mid":[19.5,31.0],"art":["data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAgCAIAAADbtmxLAAABSElEQVR42mP8v/mWTkEZw6ABTAPomisTurA4iFJD76wnWy/WsGDUVg5gGEyAiRYBgDUuqOMgHZVACKNuw3riHUFJuhxqUUZ/wMLPqUVF4462J1hXLiCoLH9568TIauxRZqVTRakjLrda61bTJMqOXm4lPiTgbDJcg6wdi4Pg7oAbTdBlxMQLftfgchMTVi+iicDdl7+8lfJIgXgGl5eokIaGebbH4qDQXWkD6CDGKPt1yHzT5UYQxunIc7S2e2mJTnTPFQIOgriJDq4hIcoKzv6idcBgRgg+B0GC0X9KII0cBI8miGvQ3IQlyugJMJMHnbI9cngjszETKxVCyH9K4Mac9VTL9v8338LMewNZDlX5X8Cv4sGHe8QYpCCgRKSVaAaiaWShok1EAvwGsmB1ONUdgSeQcIYQrR1BZCCxEJlERpsfow7CBQAXG3OwtK18mwAAAABJRU5ErkJggg==","data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEQAAAARCAYAAABkUAr2AAABk0lEQVR42u2XoU4EMRCGp0kdSPwKUMdaEgSX7CNAAgkPwANUoe5yIaBO7QOcQJ4Dg98Eg0Qcq0CsR4JexF2h02577c6EHAmVnfab/29nuy3Af0NNhIL7u8et3ffydi9+WySHjliGDAE+rs/d/jG0KaKoZjh0pDBkCKCKQyc2gzksXu8AACDfO2lDYqhmOHSkMmTIRFk9odj2eA6pO9vXDIeOPgxhAy4ey2CS2VCtLX1fZZhCjAVxOBw6+jKECdAiY1qXEQ4zHDooDMn9N4gRoozq2LSGF+T2eTNUcejoyZDfO1tOf3rfP/0zdraWZ0A5hVyBeyASzHDooDJkcOJqAop7ErAtKlGHGctvrpZ5RhOHgWKhixkaaCX1QVjNcOiI1bbuDGmqGh6OziArBii5TrwYTaCpamiqGo3hNsOhw2bovHq+jyHNncxODxwDtvCsGOBd5zbDoaODofOaObsY+B6ikwYMm9+n+e2jMySmPFc5cnXpcgg6qAzR9RALlbMuPd+ljGqGQweFIWJfqKkv1b/K+ALBI7qJV+yv1AAAAABJRU5ErkJggg==","data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACUAAABACAIAAAASxSm9AAAB6UlEQVR42mPUVg5goCNgYqAvGLVv1L5R+0btG7VviNh3ZUIXAwMDhKQpuHJn/ZU76xkHY/1HRd8TF38+qnS1T0clkJwIwxYqpKXPug3rkeOfgCsLyjAFGf///6+jEnjlznryPEEqYLTSqaKuiUfbE6wrFyC4l1utdaspte/j92vIXH5OLbhlEAaylciAhTzLvjRHoAjVroBbg+Y/Su2DWFbgYIEsOIdhBST56KgE4rEMah8kiNECGr/PJhw4ARfkgXmOovQSuitttdssNMtSDk/AqniObQFaRJJmX+iuNAgDbuXH79cIZziVQIL2sSgIm2CKno48Z7rc6HTkObjsxSfXiAkurKYRlV5OR55DF1pwgaSUBXExOeXZxSeLrkzoYhDhZhDhxq5ChJtBhPvKhK6LTxbBLYOTZJWfb75CEZIFCOvRZGHBQ4L/lpboYEkRLY06LY1oFiAECcYIHvuie66giTw8cG2rTeiVmnq43dCKoqZ+q03owwNEJSiiyxcRbvkQU+QQg1vMwMAg76CFM2rR8l+VP1GpbuOVBqgFWM2FBay/TgN17INYieYt5HhlYGAgaBkW+x58uIfIvAJKuGxFA8g24TeBBP9RBbAgO2e0/zBq36h9o/aN2jdq36h9o/aN2jdqH40BALzQyi2lzHJXAAAAAElFTkSuQmCC"]},{"id":"s3","date":"SAMPLE 3","tag":"Quote","headline":"“May the odds be ever in your favor.”","body":"The Hunger Games, Suzanne Collins","pet":{"move":"tumble","trick":"roll","say":"","cut":[12,6,13,7],"dup":[12,6],"cols":[6,10],"mouth":48,"mx":0,"tall":17,"sea":0,"shade":0},"mid":[19.5,31.0],"art":["data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAgCAIAAADbtmxLAAABH0lEQVR42mOMsl/HMJgAE8MgA6MOGnUQpYBFQUCJSKWtG/SrAy4OohAi1TWtG/TJcBBjlf+FQZ2GyPMWDR1Eh1SCP3IJRFmawFUGBoZZH7Rp5AhM/zOe3PYflx7xlcvg7JfhUVR0jZknAwMDw6ntuKNMfOUyZOvRXIPJpR1gPLntP66QKCyrhrP7u1qpHkJYA4lpQEIC7g64yxAl9cvwKNqFBDFuIq2kPtqecLQ9ga51mdnf2xCLGRgYrCsXQLhYYh2HOKkguufK0hIdPCLoIWRduQBOQhhwNp1y2f/Nt4ixkioRF91zBcKABwmmyAhuoMEDA87GFBmMIcQov2wFmpB02yUapSE4UPh8jgQHjTbyUQtGrBE0GkKjDhrCDgIAzsJrghml2ccAAAAASUVORK5CYII=","data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEQAAAARCAYAAABkUAr2AAABhElEQVR42u2Xv0vDQBTHv4kBB927HnQoUtD+A8XRtYuk2So4i7spGYq7OBccVbp0dRT/goIdOhSyunfJIHEwV97ld+6eDqW35JJ775PPewlpD9gPZVhy0m0P4qbJy/Xc4hbi8DBhOBJw/fHQWH7aR0xlTIvh8DBlWBRw//gEALi7uVLO867J82n/Fsv13NIXyebregCAKUO7EFoQhwhlcHjoMqxuexB/XZ5pQ1qzBVsxHB6mDAcAjk5P9L+CiQh9ExqLJEcOD1OGI+eh5wIAxPNrZV5eLEcxHB6mDJvzJzP03O0NOGP/c2zfENmh4/ELAGAzGWaC5Zr4Q6E6T7UqltaSVwetRxQ1pCypDFokYtrUNIN6lPHT3vQoR/o65SgNCaMO4AcQhyslmc7DqANEUGI4m8rl8ekHv+tJ3mYyxPvbN84vDlSGH0Bgld+QOkVWxXAUw+GRty6bURZjc34QQ88FRr16sqNeIYPDQ5dhYz+yu13df6ut2QJ0U7ULDNbt/y4wfgDUKkv4WhPaNAAAAABJRU5ErkJggg==","data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACUAAABACAIAAAASxSm9AAAByklEQVR42mOMsl/HQEfAxEBfMGrfqH2j9o3aN2rfqH2j9uEASw8E0tW+aIf11HIWY5X/hYEPz9YN+nS1rzrgIrUsQHM6UeGZJnDV+8hqYkz312mA24HV0SxEWpZyeAIx9s2xLbhyZz2eEGJBM5qBgWHWB22slrVOms/AwFCdlwhno3Gr8xJTDk/QUQmEWIk9fZ7c9l985bKX4VHiK5fBRV+GR8HZSbmBRHoOzYuntmOz70H8Uqza4FYm5Qa+DCUhuYqvvgj3H6aVLC/DowrLqvu7WgvLquGi/V2tyIq49TRJSJGrL2L1GWnl54PI8AeR4ZQowGLf0faEo+0JVMzdEzvREw6L2d/bDAwMEBIOCsuqj7YnWFcugFuvsHwlAwMDT+0KBgaGL80RyIohggpIIsimoZmM4j/rygXWlQvgbDiJFUCswVfK91yBkyTkd0QM/VRnqKlXYL8J4cJ9+aU54sFPdYafDHAp6tS3Cuw3cZmIKYXsLWQ2vdMni8LncwxVehASWUK67RIlKXNpiQ728kx+2QqCmnlqVxBZxIivvoiWesmxj5jUiJaIcNpnpVM12v4ctW/UvlH7Ru0btW/UvlH7Ru0btW+42gcAhWiyq3943EYAAAAASUVORK5CYII="]}];
 const $ = id => document.getElementById(id), two = n => String(n).padStart(2, '0');
 const pen = $('scene').getContext('2d');
-const pet = new Pet($('pet'), text => { $('say').textContent = text; $('say').hidden = !text; });
+const pet = new Pet($('pet'), (text, side) => {
+  const say = $('say'), from = $('date').offsetLeft + $('date').offsetWidth, to = $('clock').offsetLeft; // above: between the date and the clock
+  say.textContent = text; say.hidden = !text; say.className = side; say.style.left = side === 'above' ? (from + to) / 2 + 'px' : ''; say.style.maxWidth = side === 'above' ? to - from - 18 + 'px' : '';
+  for (let size = 17; say.style.fontSize = size + 'px', text && size > 11 && say.scrollWidth > say.clientWidth; size--); // a long word gets smaller letters, so it stays inside
+});
 let days = [], today, opened;
 
 // The pictures come with the month's data. Each is made ready once and kept, so switching day is instant.
@@ -839,4 +1023,4 @@ start();
 </script>
 </body>
 </html>
-<!-- page 42cbab14 -->
+<!-- page 0ff5bb76 -->
