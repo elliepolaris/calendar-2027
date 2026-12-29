@@ -7,7 +7,7 @@
   "body": "Boxer crabs hold a live anemone in each claw. Lose one? They split the other and both halves regrow.",
   "pet": {
    "move": "hop",
-   "trick": "spin",
+   "trick": "weight",
    "say": "Go team!",
    "cut": [
     4,
@@ -47,8 +47,8 @@
   "body": "Meet the axolotl. It never grows up, and it can regrow legs, eyes and even parts of its brain.",
   "pet": {
    "move": "swim",
-   "trick": "bubble",
-   "say": "Blub blub",
+   "trick": "scramble",
+   "say": "Good as new!",
    "cut": [
     14,
     12,
@@ -88,7 +88,7 @@
   "pet": {
    "move": "float",
    "trick": "spin",
-   "say": "Boo!",
+   "say": "Spiralling!",
    "cut": [
     15,
     14,
@@ -126,8 +126,8 @@
   "body": "In Hamilton, Lafayette returns as Jefferson so the audience is invested the second he walks in.",
   "pet": {
    "move": "hop",
-   "trick": "poof",
-   "say": "Ta-da!",
+   "trick": "disguise",
+   "say": "Same actor?",
    "cut": [
     13,
     14,
@@ -211,8 +211,8 @@
   "body": "The Chinese word \"yang\" can mean goat, sheep or ram. Pick a favourite, nobody is wrong. ^_^",
   "pet": {
    "move": "hop",
-   "trick": "clone",
-   "say": "Baa!",
+   "trick": "sneeze",
+   "say": "Baa-choo!",
    "cut": [
     12,
     3,
@@ -297,7 +297,7 @@
   "body": "Billie Eilish says one silent look at Finneas is enough to know they're thinking the same thing.",
   "pet": {
    "move": "float",
-   "trick": "zap",
+   "trick": "clone",
    "say": "Same thought!",
    "cut": [
     14,
@@ -337,8 +337,8 @@
   "body": "Ladybug makes things, Cat Noir breaks them. They save Paris without knowing who the other one is.",
   "pet": {
    "move": "hop",
-   "trick": "spin",
-   "say": "Got it!",
+   "trick": "yoyo",
+   "say": "Mini me!",
    "cut": [
     4,
     14,
@@ -379,8 +379,8 @@
   "body": "Both gems are the same mineral, corundum. A trace of chromium makes ruby red. Garnet makes sense.",
   "pet": {
    "move": "hop",
-   "trick": "clone",
-   "say": "Fusion!",
+   "trick": "stone",
+   "say": "Rock solid!",
    "cut": [
     14,
     15
@@ -419,8 +419,8 @@
   "body": "On 11 February 2016, scientists revealed ripples from two colliding. Turned into sound, they chirp.",
   "pet": {
    "move": "float",
-   "trick": "spin",
-   "say": "Chirp!",
+   "trick": "magnet",
+   "say": "Get in here!",
    "cut": [
     12,
     13,
@@ -459,7 +459,7 @@
   "body": "\"It's just always going to be fun,\" says Arcane's co-creator. Fun for who, exactly? (o_O)",
   "pet": {
    "move": "hop",
-   "trick": "poof",
+   "trick": "rocket",
    "say": "Kaboom!",
    "cut": [
     13,
@@ -538,7 +538,7 @@
   "body": "On 14 February 1990, Voyager 1 took a solar system family photo. Earth is about one pixel.",
   "pet": {
    "move": "hop",
-   "trick": "zap",
+   "trick": "paper",
    "say": "Say cheese!",
    "cut": [
     6,
@@ -580,8 +580,8 @@
   "body": "\"Dog people are dog people, cat people are animal people.\" Case closed. :3",
   "pet": {
    "move": "hop",
-   "trick": "sing",
-   "say": "Meow! Woof!",
+   "trick": "blocks",
+   "say": "Cat did it!",
    "cut": [
     14,
     6,
@@ -620,7 +620,7 @@
   "pet": {
    "move": "hop",
    "trick": "dig",
-   "say": "Dig dig dig",
+   "say": "Look, Goby!",
    "cut": [
     2,
     13,
@@ -659,7 +659,7 @@
   "body": "Daniel Waters wrote the film Heathers. His brother Mark directed Mean Girls. Imagine those dinners.",
   "pet": {
    "move": "tumble",
-   "trick": "spin",
+   "trick": "swing",
    "say": "Good shot!",
    "cut": [
     3,
@@ -699,8 +699,8 @@
   "body": "The K/DA mask mixes K-pop airport fashion with teeth inspired by dokkaebi, Korean goblins.",
   "pet": {
    "move": "hop",
-   "trick": "zap",
-   "say": "Grrr!",
+   "trick": "level",
+   "say": "Final form!",
    "cut": [
     3,
     5,
@@ -739,8 +739,8 @@
   "body": "Grandma was upset at being recorded in her morning voice. RAYE's answer: \"Grandma, you sound great.\"",
   "pet": {
    "move": "hop",
-   "trick": "sing",
-   "say": "La la la",
+   "trick": "umbrella",
+   "say": "Mind the curls!",
    "cut": [
     1,
     13,
@@ -779,8 +779,8 @@
   "body": "On Chap Goh Meh, people in Penang toss mandarins into the sea. Some write their names on them first.",
   "pet": {
    "move": "tumble",
-   "trick": "spin",
-   "say": "Catch!",
+   "trick": "shrink",
+   "say": "So zesty!",
    "cut": [
     12,
     4,
@@ -861,8 +861,8 @@
   "body": "VIVINOS and QMENG began it on YouTube in 2022. Over 200 million views later, an anime is coming.",
   "pet": {
    "move": "float",
-   "trick": "sing",
-   "say": "Action!",
+   "trick": "shadow",
+   "say": "And... scene!",
    "cut": [
     3,
     6,
@@ -941,8 +941,8 @@
   "body": "The coyote chases whatever runs. The badger digs after whatever hides. Rodents hate this team-up.",
   "pet": {
    "move": "hop",
-   "trick": "dig",
-   "say": "Peekaboo!",
+   "trick": "fish",
+   "say": "Good hunting!",
    "cut": [
     14,
     4,
@@ -983,8 +983,8 @@
   "body": "Ariana Grande and Cynthia Erivo skipped the lip-syncing, so the film set doubled as a studio.",
   "pet": {
    "move": "float",
-   "trick": "bubble",
-   "say": "Pop!",
+   "trick": "ceiling",
+   "say": "Gravity? Nope",
    "cut": [
     4,
     3,
@@ -1023,8 +1023,8 @@
   "body": "Suzanne Collins was flipping between reality TV and war coverage, and the two began to blur.",
   "pet": {
    "move": "hop",
-   "trick": "zap",
-   "say": "Bzzt!",
+   "trick": "rainbow",
+   "say": "In colour!",
    "cut": [
     3,
     15,
@@ -1063,8 +1063,8 @@
   "body": "Happy Pokémon Day! Its creator joked that to beat Mario, every fan would have to buy two copies.",
   "pet": {
    "move": "hop",
-   "trick": "clone",
-   "say": "Trade?",
+   "trick": "freeze",
+   "say": "Game froze!",
    "cut": [
     14,
     15
@@ -1101,7 +1101,7 @@
   "body": "Early Rome had a ten-month calendar and left winter unnamed. February was added later. Rude.",
   "pet": {
    "move": "sleep",
-   "trick": "sneeze",
+   "trick": "cloud",
    "say": "Five more days",
    "cut": [
     4,
